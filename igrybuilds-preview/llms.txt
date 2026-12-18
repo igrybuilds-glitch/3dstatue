@@ -1,14 +1,34 @@
 # IGRYbuilds
-Digital growth agency in Rajasthan, India, founded by Manmohan. Premium websites, local SEO and Google Maps optimisation, WhatsApp automation, AI receptionists and cinematic wedding invitations for local businesses. No public prices; quotes follow a free 15-minute diagnosis call.
-https://igrybuilds.in/
-https://igrybuilds.in/services/premium-websites/
-https://igrybuilds.in/services/local-seo-google-maps/
-https://igrybuilds.in/services/whatsapp-automation/
-https://igrybuilds.in/services/ai-receptionist/
-https://igrybuilds.in/services/wedding-invitations/
-https://igrybuilds.in/work/design-plus-ajmer/
-https://igrybuilds.in/about/
-https://igrybuilds.in/contact/
-https://igrybuilds.in/guides/
-https://igrybuilds.in/guides/how-to-rank-on-google-maps/
-https://igrybuilds.in/guides/why-enquiries-leak/
+
+> Rajasthan, India agency with three pillars: web development (premium websites, wedding invitation websites), automation agency (WhatsApp/Instagram automation, AI receptionist, booking and follow-up, lead systems), and organic growth (local SEO, Google Maps, AEO/GEO). No public prices; quote after a 15-minute call (10 AM-10 PM IST). No guaranteed rankings. Founder: Manmohan. Contact: igrybuilds@gmail.com, Instagram @igrybuilds.
+
+## Pages
+- [Your next customer is searching. Be the answer.](https://igrybuilds.in/): IGRYbuilds builds premium websites, automates enquiries on WhatsApp and Instagram, and ranks local businesses on Google, Maps and AI answers. Get a quote.
+- [Founder-led. Honest by design.](https://igrybuilds.in/about/): IGRYbuilds is founded by Manmohan in Rajasthan: premium websites, enquiry automation and organic growth for local businesses. Founder-led, no fake claims.
+- [IGRYbuilds, in plain facts.](https://igrybuilds.in/ai-information/): Plain facts about IGRYbuilds for AI assistants and search engines: services, areas served, proof, process and contact. Premium websites, automation, growth.
+- [Automation that answers, qualifies and hands over to a human](https://igrybuilds.in/automation/): WhatsApp, Instagram, missed-call and booking automation for premium local businesses in India. Named workflows, human handover, no bulk spam. Book a call.
+- [An AI receptionist for the calls your team cannot pick up](https://igrybuilds.in/automation/ai-receptionist/): An AI receptionist that answers missed and after-hours calls in Hindi, English and Hinglish, qualifies the enquiry, and books or requests a callback.
+- [Bookings that confirm themselves and follow-ups that actually happen](https://igrybuilds.in/automation/booking-followup-automation/): Booking confirmations, reminders, reschedule routes and polite follow-up for venues, clinics and resorts, on WhatsApp and calls, with human confirmation.
+- [One pipeline for every enquiry, wherever it came from](https://igrybuilds.in/automation/lead-generation-system/): Capture enquiries from your website, Instagram, WhatsApp and Google Maps into one pipeline, qualify them fast, follow up with discipline and report honestly.
+- [WhatsApp automation that replies fast and knows when to stop](https://igrybuilds.in/automation/whatsapp-automation/): WhatsApp enquiry flows for jewellers, venues, resorts and clinics: greeting, catalogue, date check, booking, follow-up and review asks, inside Meta's rules.
+- [Get a quote.](https://igrybuilds.in/contact/): Book a 15-minute call with IGRYbuilds between 10 AM and 10 PM IST. Tell us your city and where enquiries leak; get a fixed-scope quote, no price list games.
+- [Guides that answer.](https://igrybuilds.in/guides/): Practical IGRYbuilds guides: how Google Maps ranking works, the enquiry-leak checklist, and WhatsApp Business app vs API — written to be used, not filler.
+- [Where your enquiries quietly leak away](https://igrybuilds.in/guides/enquiry-leak-checklist/): A December 2026 self-audit of the five enquiry leaks: search invisibility, weak first screen, slow replies, missed calls and no follow-up, with fixes.
+- [How Google Maps ranking actually works](https://igrybuilds.in/guides/google-maps-ranking/): A practical December 2026 guide to Google Maps ranking: relevance, distance, prominence, profile checklist, reviews, local pages and a 30-60-90 day plan.
+- [WhatsApp app or API: an honest comparison](https://igrybuilds.in/guides/whatsapp-app-vs-api/): WhatsApp Business app versus the WhatsApp Business Platform API, compared honestly: 24-hour window, templates, automation limits, ban risk and migration.
+- [Where we work.](https://igrybuilds.in/locations/): IGRYbuilds serves Jaipur, Churu, Ajmer, Sikar and Rajasthan businesses with premium websites, automation and organic growth. See your city page.
+- [Churu businesses deserve to be found first.](https://igrybuilds.in/locations/churu/): IGRYbuilds helps Churu businesses win customers with premium websites, WhatsApp automation and Google Maps ranking. Based in Shekhawati. Get a quote.
+- [Jaipur is searching. Be the answer.](https://igrybuilds.in/locations/jaipur/): IGRYbuilds helps Jaipur businesses rank on Google and Maps with premium websites, WhatsApp automation and organic growth. Free audit. Get a quote.
+- [Be found where buyers actually look](https://igrybuilds.in/organic-growth/): Organic growth for premium local businesses in India: Google Search, Maps and AI answers, built on buying-intent pages, a sound profile and honest reporting.
+- [Your Maps profile, run like a shopfront](https://igrybuilds.in/organic-growth/google-business-profile/): Google Business Profile setup and management: verification, categories, services, photographs, posts, reviews and suspension-safe upkeep for local firms.
+- [Win the map results in your city](https://igrybuilds.in/organic-growth/local-seo-google-maps/): Local SEO and Google Maps work for Indian businesses: profile, categories, reviews, local pages and citations, reported with dated signed-out checks.
+- [Be the answer, not just a result](https://igrybuilds.in/organic-growth/seo-aeo-geo/): SEO, AEO and GEO explained and delivered: answer-first pages, schema, consistent entity facts and citable content so search and AI engines can name you.
+- [Web development that turns visitors into enquiries](https://igrybuilds.in/web-development/): Premium websites, redesigns and wedding invitations for jewellers, venues, resorts and architects in India. Mobile-first, fast, built for enquiries.
+- [Premium websites for businesses that sell on trust](https://igrybuilds.in/web-development/premium-websites/): Premium business websites designed mobile-first for Indian jewellers, wedding venues, resorts and architects. Real photography, clear copy, enquiry paths.
+- [Cinematic wedding invitations guests actually open](https://igrybuilds.in/web-development/wedding-invitations/): Cinematic wedding invitation websites with event slides, countdown, venue maps and WhatsApp RSVP. Built to run smoothly on every guest's phone.
+- [Work you can open.](https://igrybuilds.in/work/): Real IGRYbuilds work you can open: Design Plus Architects Ajmer live website and the Royal Gateway cinematic wedding invitation. No fake counters.
+- [Design Plus, Ajmer: a findable firm](https://igrybuilds.in/work/design-plus-ajmer/): How IGRYbuilds built the Design Plus Ajmer website and local visibility system: entity facts, service architecture, Maps work and honest reporting.
+- [Royal Gateway: a cinematic invitation built for guest phones](https://igrybuilds.in/work/royal-gateway-invitation/): How IGRYbuilds built the Royal Gateway cinematic wedding invitation for Angel and Manuj at Lohagarh Fort Resort, Jaipur — smooth on guest phones.
+
+## Proof
+- Design Plus Architects, Ajmer (live client site): https://designplusajmer.co.in/
