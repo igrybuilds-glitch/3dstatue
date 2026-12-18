@@ -1,366 +1,123 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sonu — Eighteen</title><meta name="description" content="For Sonu, on her eighteenth birthday. 21 December 2026.">
-<link rel="preload" href="fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SONU — 18</title><meta name="robots" content="noindex,nofollow"><link rel="preload" href="photos/photo01.jpg" as="image"><link rel="preload" href="fonts/serif.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-@font-face{font-family:SerifD;src:url(fonts/serif.ttf) format("truetype");font-display:swap}
-@font-face{font-family:SerifD;font-style:italic;src:url(fonts/serif-italic.ttf) format("truetype");font-display:swap}
-@font-face{font-family:SansD;src:url(fonts/sans.ttf) format("truetype");font-display:swap}
-:root{--ivory:#F7F0E4;--paper:#FFFaf0;--ink:#33202A;--wine:#5C2333;--gold:#C9A35C;--gold2:#E8C47A;--purple:#6C4AB0;--lav:#B79CED;--blush:#E9D2C3;--night:#1D1426;--ease:cubic-bezier(.22,1,.36,1);--ease2:cubic-bezier(.4,0,.2,1)}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--night);color:var(--ivory);font-family:SansD,system-ui,sans-serif;overflow-x:hidden}
-body.locked{overflow:hidden}
-.label{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2)}
-.label .ln{display:inline-block;width:34px;height:1px;background:var(--gold);vertical-align:middle;margin-right:12px}
-h1,h2,.serif{font-family:SerifD,Georgia,serif;font-weight:400}
-section{position:relative;overflow:hidden;padding:110px 24px 120px;min-height:100svh;display:flex;align-items:center}
-section .in{position:relative;z-index:3;width:100%;max-width:560px;margin:0 auto}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,6,16,.42),rgba(10,6,16,.08) 34%,rgba(10,6,16,.10) 62%,rgba(10,6,16,.55))}
-.scrim.light{background:linear-gradient(180deg,rgba(247,240,228,.30),rgba(247,240,228,.05) 36%,rgba(247,240,228,.08) 64%,rgba(92,35,51,.28))}
-.num{position:absolute;z-index:2;right:-14px;top:34px;font-family:SerifD;font-size:190px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(232,196,122,.34);pointer-events:none}
-.num.l{right:auto;left:-16px}
-.side{position:absolute;z-index:2;left:3px;top:50%;transform:rotate(180deg) translateY(50%);writing-mode:vertical-rl;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:rgba(247,240,228,.55)}
-.light-sec{color:var(--ink)}.light-sec .label{color:var(--wine)}.light-sec .side{color:rgba(51,32,42,.5)}
-.light-sec .num{-webkit-text-stroke:1px rgba(92,35,51,.30)}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-h2.big{font-size:clamp(52px,15vw,76px);line-height:.98;letter-spacing:-.015em;margin:18px 0 18px}
-h2.big i{color:var(--gold2)}
-.light-sec h2.big i{color:var(--wine)}
-.lede{font-size:17.5px;line-height:1.72;max-width:34ch;color:rgba(247,240,228,.92)}
-.light-sec .lede{color:#43303C}
-/* journey */
-#path{position:fixed;inset:0;pointer-events:none;z-index:40}
-#plane{position:absolute;top:0;left:0;width:36px;opacity:.94;will-change:transform;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
-#stars{position:fixed;top:14px;right:16px;z-index:41;display:flex;gap:5px;pointer-events:none}
-#stars i{width:7px;height:7px;background:var(--gold2);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);opacity:.22;transition:opacity .5s}
-#stars i.on{opacity:1}
+@font-face{font-family:S;src:url(fonts/serif.ttf)}@font-face{font-family:S;font-style:italic;src:url(fonts/serif-italic.ttf)}@font-face{font-family:A;src:url(fonts/sans.ttf)}
+:root{--iv:#F6EFE3;--ink:#24131F;--wine:#5C2333;--gold:#C9A35C;--pur:#6C4AB0;--lav:#C9B8FF;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#160D1E;color:var(--iv);font-family:A,system-ui;overflow-x:hidden}body.lock{overflow:hidden}
+.serif{font-family:S,Georgia}.lab{font-size:10px;letter-spacing:.38em;text-transform:uppercase}
+section{position:relative;min-height:100svh;padding:96px 22px;overflow:hidden;display:flex;align-items:center}.in{width:100%;max-width:620px;margin:auto;position:relative;z-index:2}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--e),transform .8s var(--e)}.rv.in{opacity:1;transform:none}
+h2{font-family:S;font-weight:400;font-size:clamp(58px,17vw,92px);line-height:.92;letter-spacing:-.02em}h2 i{color:var(--gold)}
 /* entry */
-#entry{position:fixed;inset:0;z-index:100;color:var(--ivory);display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:hidden;transition:transform .95s var(--ease),opacity .95s var(--ease)}
-#entry.open{transform:translateY(-100%);opacity:.98;pointer-events:none}
-#entry .arch{position:relative;z-index:3;border:1px solid rgba(201,163,92,.75);outline:1px solid rgba(201,163,92,.32);outline-offset:9px;border-radius:999px 999px 20px 20px;padding:58px 30px 42px;max-width:350px;width:100%;background:rgba(18,11,30,.34)}
-#entry h1{font-size:76px;font-style:italic;line-height:1;margin:14px 0 8px}
-.seven{display:flex;justify-content:center;gap:13px;margin:28px 0 6px}
-.seven i{width:14px;height:14px;background:var(--lav);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
-#seal{margin:30px auto 8px;width:96px;height:96px;border-radius:50%;border:1px solid var(--gold2);background:radial-gradient(circle at 38% 32%,#8A4058,var(--wine) 68%);color:var(--ivory);font-family:SerifD;font-size:36px;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .25s var(--ease2)}
-#seal:active{transform:scale(.93)}
-.tap{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--blush)}
+#entry{position:fixed;inset:0;z-index:50;background:#160D1E;display:grid;place-items:center;text-align:center;transition:transform .9s var(--e)}#entry.open{transform:translateY(-101%)}
+#entry img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% center;opacity:.55}
+#entry .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,13,30,.25),rgba(22,13,30,.88))}
+#entry .c{position:relative;z-index:2;padding:24px}#entry h1{font-family:S;font-style:italic;font-weight:400;font-size:clamp(84px,26vw,140px);line-height:.9}
+#seal{margin:34px auto 14px;width:104px;height:104px;border-radius:50%;border:1px solid #E8C47A;background:radial-gradient(circle at 35% 30%,#9A4A62,var(--wine));color:#fff;font-family:S;font-size:40px;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,.5)}#seal:active{transform:scale(.93)}
 /* hero */
-.hero{padding-top:84px}
-.hero .name{font-size:clamp(92px,29vw,150px);font-style:italic;line-height:.92;color:#FFF6E8;text-shadow:0 6px 40px rgba(92,35,51,.35)}
-.hero .big18{font-size:clamp(190px,64vw,300px);line-height:.86;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px var(--wine);margin-top:-.18em}
-.hero .eighteen{font-size:13px;letter-spacing:.62em;text-transform:uppercase;color:var(--wine);margin-top:6px}
-.hero p{font-size:18px;line-height:1.68;max-width:32ch;margin-top:22px;color:#43303C}
-.date-row{display:flex;justify-content:space-between;border-top:1px solid rgba(51,32,42,.35);border-bottom:1px solid rgba(51,32,42,.35);padding:14px 2px;margin-top:34px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
-.hero .slot{margin:44px 0 0 auto;width:78%}
-/* photo slots */
-.slot{position:relative;overflow:hidden;border-radius:999px 999px 18px 18px;background:var(--wine);aspect-ratio:3/4.05;box-shadow:0 30px 60px rgba(10,6,16,.42)}
-.slot:before{content:"";position:absolute;inset:10px;border:1px solid rgba(232,196,122,.55);border-radius:inherit;z-index:2;pointer-events:none}
-.slot.rect{border-radius:18px;aspect-ratio:4/5}.slot.wide{border-radius:18px;aspect-ratio:4/3.1}
-.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease)}
-.slot.has-photo img{opacity:1}
-.slot-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ivory);text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#8A4058 0,#5C2333 62%,#3A1424)}
-.slot-s{font-family:SerifD;font-style:italic;font-size:132px;line-height:.9;color:var(--blush)}
-.slot-num{font-size:12px;letter-spacing:.34em;color:var(--gold2);margin-top:10px}
-.slot-line{width:44px;height:1px;background:var(--gold);margin:16px 0}
-.slot-cap{font-family:SerifD;font-style:italic;font-size:20px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
-.grid2 .slot:nth-child(2){transform:translateY(34px)}
-.mt{margin-top:34px}.mt2{margin-top:64px}
-/* scratch */
-.scratch-wrap{position:relative;border:1px solid rgba(232,196,122,.5);border-radius:22px;overflow:hidden;background:rgba(18,11,30,.55);color:var(--ivory);text-align:center;padding:64px 24px;margin-top:36px}
-.scratch-wrap .date{font-family:SerifD;font-size:58px;line-height:1.08}
-.scratch-wrap .date i{color:var(--gold2)}
-#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:2}
-.pill{margin-top:22px;background:rgba(18,11,30,.35);border:1px solid var(--gold2);color:var(--ivory);padding:14px 26px;border-radius:999px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;min-height:48px}
-.light-sec .pill{color:var(--ink);border-color:var(--wine);background:rgba(255,250,240,.4)}
-/* letter */
-.letter{background:linear-gradient(175deg,#FFFaf0,#F6E7C8);color:var(--ink);border-radius:8px;padding:46px 30px;transform:rotate(-1.1deg);box-shadow:0 34px 70px rgba(92,35,51,.35)}
-.letter p{font-family:SerifD;font-size:21px;line-height:1.78;margin-bottom:18px}
-.letter .sign{font-style:italic;font-size:25px;color:var(--wine)}
-#unfold{width:100%;background:var(--wine);color:var(--ivory);border:1px solid rgba(232,196,122,.6);border-radius:999px;padding:18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;min-height:56px;margin-top:34px;box-shadow:0 18px 40px rgba(92,35,51,.35)}
-#letterBody{max-height:0;overflow:hidden;opacity:0;transition:max-height 1s var(--ease),opacity .8s var(--ease)}
-#letterBody.open{max-height:980px;opacity:1}
-/* timeline */
-.tl{border-left:1px solid rgba(232,196,122,.45);margin:44px 0 0 10px;padding-left:30px}
-.tl div{position:relative;padding-bottom:42px}
-.tl div:before{content:"";position:absolute;left:-36px;top:10px;width:11px;height:11px;background:var(--gold2);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
-.tl b{font-family:SerifD;font-size:32px;font-weight:400;color:var(--gold2);display:block}
-.tl p{font-size:16px;line-height:1.68;color:rgba(247,240,228,.9);margin-top:5px;max-width:36ch}
-/* candles */
-.candles{display:grid;grid-template-columns:repeat(6,1fr);gap:22px 8px;margin:48px 0 14px}
-.candle{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:82px;padding:4px 0}
-.flame{width:14px;height:24px;background:radial-gradient(circle at 50% 78%,#FFF3C4 0 22%,#F2B544 48%,#D97A2B 100%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;opacity:0;transform:scale(.4);transform-origin:bottom center;transition:opacity .35s,transform .45s var(--ease);filter:drop-shadow(0 0 14px rgba(242,181,68,.85))}
-.candle.lit .flame{opacity:1;transform:scale(1);animation:flick 1.6s ease-in-out infinite alternate}
-@keyframes flick{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
-.wick{width:2px;height:7px;background:#3A2A2A}
-.stick{width:15px;height:42px;background:linear-gradient(90deg,#E9D2C3,#FFF6E8 45%,#D9BBA6);border-radius:3px}
-.count{font-family:SerifD;font-style:italic;font-size:25px;text-align:center;color:var(--gold2);min-height:36px}
-/* wishes */
-.wishes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
-.wish{background:none;border:0;padding:0;cursor:pointer;perspective:800px;min-height:132px}
-.wish-in{position:relative;display:block;width:100%;height:132px;transition:transform .7s var(--ease);transform-style:preserve-3d}
-.wish.flip .wish-in{transform:rotateY(180deg)}
-.wish-f,.wish-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;backface-visibility:hidden;padding:16px;text-align:center}
-.wish-f{background:rgba(24,14,44,.62);border:1px solid rgba(183,156,237,.55)}
-.wish-f b{font-family:SerifD;font-size:40px;font-weight:400;color:var(--ivory)}
-.wish-f i{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--lav);font-style:normal;margin-top:7px}
-.wish-b{background:linear-gradient(160deg,#54359A,#3A2270);border:1px solid rgba(183,156,237,.7);color:var(--ivory);font-family:SerifD;font-size:17.5px;line-height:1.48;transform:rotateY(180deg)}
-/* film */
-.film video{width:100%;aspect-ratio:9/16;max-height:76svh;object-fit:cover;border-radius:22px;border:1px solid rgba(232,196,122,.5);background:#000;display:block;margin-top:38px;box-shadow:0 34px 80px rgba(0,0,0,.55)}
+.hero{padding:0;min-height:100svh;align-items:flex-end}.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% center}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,13,30,.18),transparent 38%,rgba(22,13,30,.88) 88%)}
+.hero .in{padding:0 22px 42px}.hero .name{font-family:S;font-style:italic;font-size:clamp(96px,30vw,170px);line-height:.82}
+.hero .row{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid rgba(246,239,227,.5);margin-top:18px;padding-top:16px}
+.hero .n18{font-family:S;font-size:96px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px #E8C47A}
+.marq{overflow:hidden;white-space:nowrap;background:var(--wine);padding:14px 0;border-block:1px solid var(--gold)}
+.marq div{display:inline-block;animation:mq 18s linear infinite;font-family:S;font-style:italic;font-size:24px}.marq b{color:var(--gold);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
 /* countdown */
-.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:48px;text-align:center}
-.count-grid div{border-top:1px solid var(--gold);padding-top:18px}
-.count-grid b{font-family:SerifD;font-size:clamp(44px,13vw,64px);font-weight:400;display:block;color:#FFF6E8}
-.count-grid span{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--lav)}
-/* army / thanks */
-.army{text-align:center}.army h2{font-size:clamp(58px,17vw,84px);font-style:italic;line-height:1.02;margin:18px 0}
-.army .lede{margin:0 auto}
-.bracelet{width:100%;max-width:360px;display:block;margin:34px auto;filter:drop-shadow(0 18px 34px rgba(0,0,0,.4))}
-/* cake */
-.cake-stage{text-align:center;padding:26px 0 4px}
-.cake{position:relative;width:250px;height:198px;margin:52px auto 10px;cursor:pointer;background:none;border:0}
-.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:12px;box-shadow:0 18px 36px rgba(92,35,51,.3)}
-.t1{bottom:0;width:250px;height:66px;background:var(--wine)}
-.t2{bottom:62px;width:194px;height:58px;background:#8A4058}
-.t3{bottom:116px;width:138px;height:52px;background:var(--blush)}
-.icing{position:absolute;top:0;left:0;right:0;height:14px;background:#FFF6E8;border-radius:12px 12px 8px 8px}
-.slice{position:absolute;bottom:0;right:6px;width:54px;height:66px;background:#FFF1DC;border-radius:8px;opacity:0;transform:translateX(0) rotate(0);transition:opacity .6s,transform .8s var(--ease)}
-.cake.cut .slice{opacity:1;transform:translateX(58px) rotate(9deg)}
-.big-flame{position:absolute;left:50%;top:-36px;transform:translateX(-50%);width:21px;height:36px;background:radial-gradient(circle at 50% 78%,#FFF3C4 0 22%,#F2B544 48%,#D97A2B 100%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transition:opacity .4s,transform .4s;filter:drop-shadow(0 0 18px rgba(242,181,68,.9))}
-.cake.out .big-flame{opacity:0;transform:translateX(-50%) scale(.3)}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
-#confetti i{position:absolute;top:-14px;width:8px;height:13px;opacity:0}
-#confetti.go i{animation:fall 2.6s var(--ease2) forwards}
-@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(560deg)}}
-.final{text-align:center}
-.final h2{font-size:clamp(62px,18vw,92px);line-height:1}
-.final h2 i{color:#FFF6E8}
-.final .lede{margin:24px auto 0}
-.final .slot{margin:48px auto 0;width:82%}
-.audio-btn{display:none;margin:30px auto 0;background:rgba(18,11,30,.4);border:1px solid var(--gold2);border-radius:999px;padding:15px 26px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;min-height:50px;color:var(--ivory)}
-.audio-btn.show{display:block}
-.sign-final{font-family:SerifD;font-style:italic;font-size:26px;color:#FFF6E8;margin-top:34px}
-.ps{font-size:13.5px;color:rgba(247,240,228,.85);margin-top:30px;letter-spacing:.06em}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
-</style></head><body class="locked">
-<div id="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div id="path" aria-hidden="true"><svg id="plane" viewBox="0 0 48 48"><path d="M3 24 L45 5 L31 43 L23 31 Z" fill="#FFFaf0" stroke="#6C4AB0" stroke-width="2"/><path d="M23 31 L45 5" stroke="#6C4AB0" stroke-width="2"/></svg></div>
-<div id="entry">
-<video class="bg" data-bg muted loop playsinline preload="auto" poster="bg/entry.jpg" width="720" height="1280"><source src="bg/entry.webm" type="video/webm"><source src="bg/entry.mp4" type="video/mp4"></video>
-<div class="scrim"></div>
-<div class="arch"><div class="seven" style="margin:0 0 24px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="label">For</div><h1>Sonu</h1><div class="label">21 · 12 · 2026</div>
-<button id="seal" aria-label="Open">18</button><div class="tap">Tap to open</div></div></div>
+.count{background:radial-gradient(90% 70% at 50% 0,#3A2270,#160D1E 70%);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:52px}.grid div{border:1px solid rgba(201,184,255,.35);border-radius:18px;padding:22px 2px;background:rgba(255,255,255,.04)}
+.grid b{font-family:S;font-weight:400;font-size:clamp(40px,12vw,64px);display:block}.grid span{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--lav)}
+/* gallery */
+.gal{background:var(--iv);color:var(--ink)}.gal h2 i{color:var(--wine)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 22px 18px;margin:0 -22px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.card{flex:0 0 78%;scroll-snap-align:center}.card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:190px 190px 20px 20px;display:block;box-shadow:0 28px 54px rgba(36,19,31,.28)}
+.card:nth-child(even) img{border-radius:20px;aspect-ratio:3/3.7}.card figcaption{display:flex;justify-content:space-between;margin-top:14px;font-size:10px;letter-spacing:.32em;text-transform:uppercase}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}.mosaic img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}.mosaic img:nth-child(2){transform:translateY(28px)}
+/* candles wishes */
+.dark{background:linear-gradient(180deg,#1D1426,#2A1735)}
+.candles{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 8px;margin:52px 0 18px}.candle{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:84px}
+.flame{width:15px;height:26px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 78%,#FFF3C4,#F2B544 55%,#D97A2B);opacity:0;transform:scale(.35);transform-origin:bottom;transition:.4s var(--e);filter:drop-shadow(0 0 16px rgba(242,181,68,.9))}
+.candle.lit .flame{opacity:1;transform:scale(1)}.wick{width:2px;height:7px;background:#111}.stick{width:16px;height:44px;border-radius:3px;background:linear-gradient(90deg,#E9D2C3,#FFF6E8,#D9BBA6)}
+.bigcount{font-family:S;font-style:italic;font-size:30px;color:var(--gold);text-align:center}
+.wishes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}.wish{background:none;border:0;cursor:pointer;perspective:800px;min-height:126px;padding:0}
+.wi{position:relative;display:block;height:126px;transition:transform .65s var(--e);transform-style:preserve-3d}.wish.flip .wi{transform:rotateY(180deg)}
+.wf,.wb{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;backface-visibility:hidden;padding:16px;text-align:center}
+.wf{border:1px solid rgba(201,184,255,.5);background:rgba(255,255,255,.04);font-family:S;font-size:42px}.wb{background:linear-gradient(150deg,#6C4AB0,#3A2270);transform:rotateY(180deg);font-family:S;font-size:18px;line-height:1.4}
+/* film bts cake final */
+.film video{width:100%;aspect-ratio:9/16;max-height:74svh;object-fit:cover;border-radius:24px;margin-top:40px;background:#000;border:1px solid rgba(232,196,122,.5)}
+.bts{background:radial-gradient(80% 60% at 50% 35%,#54359A,#1D1030 72%);text-align:center}
+.stars{display:flex;justify-content:center;gap:14px;margin:34px 0}.stars i{width:16px;height:16px;background:var(--lav);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
+.bts h2{font-style:italic}.bts img{width:min(82%,360px);aspect-ratio:3/4;object-fit:cover;border-radius:190px 190px 20px 20px;margin-top:42px;border:1px solid rgba(201,184,255,.6)}
+.cake-sec{background:var(--iv);color:var(--ink);text-align:center}.cake-sec h2 i{color:var(--wine)}
+.cake{position:relative;width:260px;height:210px;margin:70px auto 16px;background:none;border:0;cursor:pointer}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:12px}.t1{bottom:0;width:260px;height:68px;background:var(--wine)}.t2{bottom:64px;width:202px;height:60px;background:#8A4058}.t3{bottom:120px;width:144px;height:54px;background:#E9D2C3}
+.icing{position:absolute;inset:0 0 auto;height:14px;background:#FFF6E8;border-radius:12px}
+.slice{position:absolute;bottom:0;right:2px;width:56px;height:68px;background:#FFF1DC;border-radius:8px;opacity:0;transition:.7s var(--e)}
+.cake.cut .slice{opacity:1;transform:translateX(62px) rotate(9deg)}
+.bigflame{position:absolute;left:50%;top:-38px;transform:translateX(-50%);width:22px;height:38px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 78%,#FFF3C4,#F2B544 55%,#D97A2B);filter:drop-shadow(0 0 18px rgba(242,181,68,.95));transition:.4s}
+.cake.out .bigflame{opacity:0;transform:translateX(-50%) scale(.3)}
+.final{text-align:center;background:radial-gradient(90% 70% at 50% 100%,#5C2333,#160D1E 72%)}
+.final img{width:min(84%,380px);aspect-ratio:3/4;object-fit:cover;object-position:68% center;border-radius:190px 190px 20px 20px;margin:44px auto 0;display:block}
+.ps{margin-top:36px;font-size:13px;letter-spacing:.08em;color:rgba(246,239,227,.85)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}#confetti i{position:absolute;top:-14px;width:8px;height:13px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(560deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}}
+</style></head><body class="lock">
+<div id="entry"><img src="photos/photo01.jpg" alt=""><div class="shade"></div><div class="c"><div class="lab">21 · 12 · 2026</div><h1>Sonu</h1><div class="lab">Eighteen</div><button id="seal" aria-label="Open">18</button><div class="lab">Tap to open</div></div></div>
 
-<section id="hero" class="hero light-sec">
-<video class="bg" data-bg muted loop playsinline preload="metadata" poster="bg/hero.jpg" width="720" height="1280"><source src="bg/hero.webm" type="video/webm"><source src="bg/hero.mp4" type="video/mp4"></video>
-<div class="scrim light"></div><div class="side">Eighteen · Chapter 18</div>
-<div class="in">
-<div class="label reveal"><span class="ln"></span>21 December 2026</div>
-<div class="name serif reveal d1">Sonu</div>
-<div class="big18 serif reveal d2">18</div>
-<div class="eighteen reveal d2">Eighteen</div>
-<p class="reveal d3">Officially adult. Ab galtiyon ka blame bhi khud ka hoga. Taiyaar ho?</p>
-<div class="date-row reveal d3"><span>Est. 2008</span><span>Borahae</span><span>Chapter 18</span></div>
-<figure class="slot reveal"><div class="slot-fallback"><span class="slot-s">S</span><span class="slot-num">01</span><span class="slot-line"></span><span class="slot-cap">Sonu, atharah</span></div><img src="photos/photo01.jpg" alt="Sonu photo 1" style="object-position:68% center" loading="eager" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></figure>
+<section class="hero"><img class="ph" src="photos/photo01.jpg" alt="Sonu" fetchpriority="high"><div class="shade"></div><div class="in">
+<div class="lab rv">21 December 2026</div><div class="name rv">Sonu</div>
+<div class="row rv"><div><div class="lab">Officially adult</div><div class="lab" style="margin-top:8px;color:var(--gold)">Happy Birthday</div></div><div class="n18">18</div></div>
+</div></section>
+<div class="marq"><div>SONU <b>✦</b> 18 <b>✦</b> 21.12.2026 <b>✦</b> BORAHAE <b>✦</b> SONU <b>✦</b> 18 <b>✦</b> 21.12.2026 <b>✦</b> BORAHAE <b>✦</b>&nbsp;</div></div>
+
+<section class="count"><div class="in"><div class="lab rv" style="color:var(--lav)">Countdown</div><h2 class="rv" id="ct">21 <i>December</i></h2>
+<div class="grid rv"><div><b id="cd">–</b><span>Days</span></div><div><b id="ch">–</b><span>Hours</span></div><div><b id="cm">–</b><span>Minutes</span></div><div><b id="cs">–</b><span>Seconds</span></div></div></div></section>
+
+<section class="gal"><div class="in"><div class="lab rv">Gallery</div><h2 class="rv">Sonu, <i>18.</i></h2>
+<div class="strip" id="strip"></div>
+<div class="mosaic rv"><img src="photos/photo06.jpg" alt="Sonu 6" loading="lazy"><img src="photos/photo07.jpg" alt="Sonu 7" loading="lazy"><img src="photos/photo08.jpg" alt="Sonu 8" loading="lazy"><img src="photos/photo01.jpg" alt="Sonu 1" loading="lazy"></div>
 </div></section>
 
-<section id="scratch-sec">
-<video class="bg" data-bg muted loop playsinline preload="none" poster="bg/scratch.jpg" width="720" height="1280"><source src="bg/scratch.webm" type="video/webm"><source src="bg/scratch.mp4" type="video/mp4"></video>
-<div class="scrim"></div><div class="num">01</div><div class="side">Pehle, tareekh</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Pehle, tareekh</div>
-<h2 class="big reveal d1">Scratch karo.<br><i>Ya bas tap.</i></h2>
-<div class="scratch-wrap reveal d2"><div class="label">The day</div><div class="date">21 December<br><i>2026</i></div><canvas id="scratch"></canvas></div>
-<button class="pill reveal d3" id="scratchTap">Tap to reveal</button></div></section>
+<section class="dark"><div class="in"><div class="lab rv">Tap</div><h2 class="rv">18 <i>candles.</i></h2><div class="candles" id="candles"></div><div class="bigcount" id="cc">0 / 18</div></div></section>
 
-<section id="letter-sec" class="light-sec">
-<video class="bg" data-bg muted loop playsinline preload="none" poster="bg/letter.jpg" width="720" height="1280"><source src="bg/letter.webm" type="video/webm"><source src="bg/letter.mp4" type="video/mp4"></video>
-<div class="scrim light"></div><div class="num l">02</div><div class="side">Bhai ki taraf se</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Bhai ki taraf se</div>
-<h2 class="big reveal d1">Ek chhoti si<br><i>chithi.</i></h2>
-<button id="unfold" class="reveal d2">Chithi kholo</button>
-<div id="letterBody"><div class="letter mt">
-<p>Sonu,</p>
-<p>Atharah saal. Kal tak jo bachchi thi, aaj apne faisle khud legi. Bas itna kehna hai — jo bhi banna hai, bina dare banna.</p>
-<p>Galti ho to ghabrana mat. Ghar ka darwaza hamesha khula hai, aur bhai hamesha ek call door.</p>
-<p>Happy eighteenth. Ye saal tumhara hai.</p>
-<p class="sign">— Tumhara bhai, Manmohan</p></div>
-<button class="audio-btn" id="msgBtn" style="color:var(--ink);border-color:var(--wine)">Bhai ka message suno</button></div>
-</div></section>
+<section class="dark"><div class="in"><div class="lab rv">18 wishes</div><h2 class="rv">Tap a <i>card.</i></h2><div class="wishes" id="wishes"></div></div></section>
 
-<section id="ch1">
-<video class="bg" data-bg muted loop playsinline preload="none" poster="bg/photos.jpg" width="720" height="1280"><source src="bg/photos.webm" type="video/webm"><source src="bg/photos.mp4" type="video/mp4"></video>
-<div class="scrim"></div><div class="num">03</div><div class="side">Chapter one</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Chapter one</div>
-<h2 class="big reveal d1">Woh muskurahat,<br><i>jo sabki hai.</i></h2>
-<p class="lede reveal d2">Kuch chehre ghar ki roshni hote hain. Tum unme se ek ho.</p>
-<figure class="slot rect mt reveal"><div class="slot-fallback"><span class="slot-s">S</span><span class="slot-num">02</span><span class="slot-line"></span><span class="slot-cap">Wohi muskurahat</span></div><img src="photos/photo02.jpg" alt="Sonu photo 2" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></figure>
-<div class="grid2">
-<figure class="slot rect reveal"><div class="slot-fallback"><span class="slot-s">S</span><span class="slot-num">03</span><span class="slot-line"></span><span class="slot-cap">Ek pal</span></div><img src="photos/photo03.jpg" alt="Sonu photo 3" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></figure>
-<figure class="slot rect reveal"><div class="slot-fallback"><span class="slot-s">S</span><span class="slot-num">04</span><span class="slot-line"></span><span class="slot-cap">Aur ek</span></div><img src="photos/photo04.jpg" alt="Sonu photo 4" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></figure>
-</div></div></section>
+<section class="film dark"><div class="in"><div class="lab rv">Film</div><h2 class="rv">Sonu <i>— 18</i></h2>
+<video id="film" src="video/sonu-18-web.mp4" poster="video/poster.jpg" muted loop playsinline preload="none"></video></div></section>
 
-<section id="ch2">
-<video class="bg" data-bg muted loop playsinline preload="none" poster="bg/photos.jpg" width="720" height="1280"><source src="bg/photos.webm" type="video/webm"><source src="bg/photos.mp4" type="video/mp4"></video>
-<div class="scrim"></div><div class="num l">04</div><div class="side">Chapter two</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Chapter two</div>
-<h2 class="big reveal d1">Apne rang,<br><i>apni marzi.</i></h2>
-<p class="lede reveal d2">Atharah ka matlab sirf umar nahi. Matlab hai — apni zindagi, apne tareeke se.</p>
-<div class="grid2">
-<figure class="slot rect reveal"><div class="slot-fallback"><span class="slot-s">S</span><span class="slot-num">05</span><span class="slot-line"></span><span class="slot-cap">Apne rang</span></div><img src="photos/photo05.jpg" alt="Sonu photo 5" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></figure>
-<figure class="slot rect reveal"><div class="slot-fallback"><span class="slot-s">S</span><span class="slot-num">06</span><span class="slot-line"></span><span class="slot-cap">Apni marzi</span></div><img src="photos/photo06.jpg" alt="Sonu photo 6" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></figure>
-</div>
-<figure class="slot wide mt2 reveal"><div class="slot-fallback"><span class="slot-s">S</span><span class="slot-num">07</span><span class="slot-line"></span><span class="slot-cap">Saath wala pal</span></div><img src="photos/photo07.jpg" alt="Sonu photo 7" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></figure>
-</div></section>
+<section class="bts"><div class="in"><div class="lab rv" style="color:var(--lav)">Borahae</div><div class="stars rv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h2 class="rv">Borahae,<br>Sonu.</h2><img class="rv" src="photos/photo02.jpg" alt="Sonu" loading="lazy"></div></section>
 
-<section id="timeline">
-<video class="bg" data-bg muted loop playsinline preload="none" poster="bg/timeline.jpg" width="720" height="1280"><source src="bg/timeline.webm" type="video/webm"><source src="bg/timeline.mp4" type="video/mp4"></video>
-<div class="scrim"></div><div class="num">05</div><div class="side">Atharah saal</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Atharah saal, ek nazar</div>
-<h2 class="big reveal d1">Yahan tak ka<br><i>safar.</i></h2>
-<div class="tl">
-<div class="reveal"><b>Shuruaat</b><p>Ek chhoti si jaan, aur ghar bhar ki khushi.</p></div>
-<div class="reveal"><b>Bachpan</b><p>Khel, shor, aur woh hansi jo aaj bhi waisi hi hai.</p></div>
-<div class="reveal"><b>School ke din</b><p>Dost, kitaabein, aur bade hone ki jaldi.</p></div>
-<div class="reveal"><b>Aaj — Atharah</b><p>Ab kahani tum likhogi. Hum bas peeche khade hain, garv se.</p></div>
-</div></div></section>
+<section class="cake-sec"><div class="in"><div class="lab rv">Cake</div><h2 class="rv">Make a <i>wish.</i></h2>
+<button class="cake" id="cake" aria-label="Cut the cake"><span class="bigflame"></span><span class="tier t3"><span class="icing"></span></span><span class="tier t2"><span class="icing"></span></span><span class="tier t1"><span class="icing"></span></span><span class="slice"></span></button>
+<div class="bigcount" id="cakeMsg" style="color:var(--wine)">Tap the cake</div></div></section>
 
-<section id="candles-sec"><video class="bg" data-bg muted loop playsinline preload="none" poster="bg/candles.jpg" width="720" height="1280"><source src="bg/candles.webm" type="video/webm"><source src="bg/candles.mp4" type="video/mp4"></video><div class="scrim"></div><div class="num l">06</div><div class="side">Ek kaam karo</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Ek kaam karo</div>
-<h2 class="big reveal d1">18 candles.<br><i>Ek ek karke jalao.</i></h2>
-<div class="candles" id="candles"><button class="candle" aria-label="Candle 1"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 2"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 3"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 4"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 5"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 6"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 7"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 8"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 9"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 10"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 11"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 12"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 13"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 14"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 15"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 16"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 17"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button><button class="candle" aria-label="Candle 18"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button></div>
-<div class="count" id="candleCount">0 / 18</div></div></section>
+<section class="final"><div class="in"><div class="lab rv">21 · 12 · 2026</div><h2 class="rv">Happy 18th,<br><i>Sonu.</i></h2>
+<img class="rv" src="photos/photo01.jpg" alt="Sonu" loading="lazy"><p class="ps rv">P.S. a**** se thoda bachke.</p></div></section>
 
-<section id="wishes-sec"><video class="bg" data-bg muted loop playsinline preload="none" poster="bg/wishes.jpg" width="720" height="1280"><source src="bg/wishes.webm" type="video/webm"><source src="bg/wishes.mp4" type="video/mp4"></video><div class="scrim"></div><div class="num">07</div><div class="side">Atharah wishes</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Atharah wishes</div>
-<h2 class="big reveal d1">Har card ke peeche,<br><i>ek wish.</i></h2>
-<div class="wishes"><button class="wish" aria-label="Wish 1"><span class="wish-in"><span class="wish-f"><b>01</b><i>tap</i></span><span class="wish-b">Sehat hamesha saath rahe.</span></span></button><button class="wish" aria-label="Wish 2"><span class="wish-in"><span class="wish-f"><b>02</b><i>tap</i></span><span class="wish-b">Jo chaaho, woh mile.</span></span></button><button class="wish" aria-label="Wish 3"><span class="wish-in"><span class="wish-f"><b>03</b><i>tap</i></span><span class="wish-b">Darr kabhi rok na paaye.</span></span></button><button class="wish" aria-label="Wish 4"><span class="wish-in"><span class="wish-f"><b>04</b><i>tap</i></span><span class="wish-b">Apni pehchaan khud banao.</span></span></button><button class="wish" aria-label="Wish 5"><span class="wish-in"><span class="wish-f"><b>05</b><i>tap</i></span><span class="wish-b">Har din ek wajah muskurane ki.</span></span></button><button class="wish" aria-label="Wish 6"><span class="wish-in"><span class="wish-f"><b>06</b><i>tap</i></span><span class="wish-b">Achhe log hamesha aas paas.</span></span></button><button class="wish" aria-label="Wish 7"><span class="wish-in"><span class="wish-f"><b>07</b><i>tap</i></span><span class="wish-b">Sapne bade, kadam pakke.</span></span></button><button class="wish" aria-label="Wish 8"><span class="wish-in"><span class="wish-f"><b>08</b><i>tap</i></span><span class="wish-b">Ghar hamesha tumhara thikaana.</span></span></button><button class="wish" aria-label="Wish 9"><span class="wish-in"><span class="wish-f"><b>09</b><i>tap</i></span><span class="wish-b">Mehnat ka phal meetha ho.</span></span></button><button class="wish" aria-label="Wish 10"><span class="wish-in"><span class="wish-f"><b>10</b><i>tap</i></span><span class="wish-b">Dil saaf, iraade mazboot.</span></span></button><button class="wish" aria-label="Wish 11"><span class="wish-in"><span class="wish-f"><b>11</b><i>tap</i></span><span class="wish-b">Har mushkil chhoti lage.</span></span></button><button class="wish" aria-label="Wish 12"><span class="wish-in"><span class="wish-f"><b>12</b><i>tap</i></span><span class="wish-b">Apni awaaz kabhi dabne na do.</span></span></button><button class="wish" aria-label="Wish 13"><span class="wish-in"><span class="wish-f"><b>13</b><i>tap</i></span><span class="wish-b">Khushi tumhe dhoondhti aaye.</span></span></button><button class="wish" aria-label="Wish 14"><span class="wish-in"><span class="wish-f"><b>14</b><i>tap</i></span><span class="wish-b">Waqt tumhare haq me chale.</span></span></button><button class="wish" aria-label="Wish 15"><span class="wish-in"><span class="wish-f"><b>15</b><i>tap</i></span><span class="wish-b">Jo seekho, woh kaam aaye.</span></span></button><button class="wish" aria-label="Wish 16"><span class="wish-in"><span class="wish-f"><b>16</b><i>tap</i></span><span class="wish-b">Roshni tumse shuru ho.</span></span></button><button class="wish" aria-label="Wish 17"><span class="wish-in"><span class="wish-f"><b>17</b><i>tap</i></span><span class="wish-b">Zindagi tumhari, faisle tumhare.</span></span></button><button class="wish" aria-label="Wish 18"><span class="wish-in"><span class="wish-f"><b>18</b><i>tap</i></span><span class="wish-b">Aaj se har saal aur khoobsurat.</span></span></button></div></div></section>
-
-<section id="film-sec"><video class="bg" data-bg muted loop playsinline preload="none" poster="bg/film.jpg" width="720" height="1280"><source src="bg/film.webm" type="video/webm"><source src="bg/film.mp4" type="video/mp4"></video><div class="scrim"></div><div class="num l">08</div><div class="side">Ek film</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Tumhare liye, ek film</div>
-<h2 class="big reveal d1">Atharah,<br><i>ek minute me.</i></h2>
-<video id="film" src="video/sonu-18-web.mp4" poster="video/poster.jpg" playsinline muted loop preload="none" width="720" height="1280"></video>
-<p class="lede reveal" style="margin-top:22px">Tumhari photos, tumhari kahani. Ye film sirf tumhare liye hai.</p>
-</div></section>
-
-<section id="count-sec"><video class="bg" data-bg muted loop playsinline preload="none" poster="bg/countdown.jpg" width="720" height="1280"><source src="bg/countdown.webm" type="video/webm"><source src="bg/countdown.mp4" type="video/mp4"></video><div class="scrim"></div><div class="num">09</div><div class="side">Intezaar</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Intezaar</div>
-<h2 class="big reveal d1" id="countTitle">Din gin<br><i>rahe hain.</i></h2>
-<div class="count-grid"><div><b id="cd">–</b><span>Din</span></div><div><b id="ch">–</b><span>Ghante</span></div><div><b id="cm">–</b><span>Minute</span></div><div><b id="cs">–</b><span>Second</span></div></div>
-</div></section>
-<section id="thanks-sec">
-<video class="bg" data-bg muted loop playsinline preload="none" poster="bg/thanks.jpg" width="720" height="1280"><source src="bg/thanks.webm" type="video/webm"><source src="bg/thanks.mp4" type="video/mp4"></video>
-<div class="scrim"></div><div class="num l">10</div><div class="side">Thank you</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Ek thank you bhi banta hai</div>
-<h2 class="big reveal d1">Behen kam,<br><i>dost zyada.</i></h2>
-<svg class="bracelet reveal d2" viewBox="0 0 320 190" role="img" aria-label="Bracelet">
-<circle cx="160" cy="95" r="72" fill="none" stroke="#C9A35C" stroke-width="2" stroke-dasharray="3 7"/>
-<circle cx="232" cy="95" r="9" fill="#6C4AB0"/><circle cx="228" cy="120" r="9" fill="#E9D2C3"/><circle cx="215" cy="141" r="9" fill="#C9A35C"/><circle cx="196" cy="157" r="9" fill="#6C4AB0"/><circle cx="173" cy="166" r="9" fill="#E9D2C3"/><circle cx="148" cy="166" r="9" fill="#C9A35C"/><circle cx="124" cy="157" r="9" fill="#6C4AB0"/><circle cx="105" cy="141" r="9" fill="#E9D2C3"/><circle cx="92" cy="120" r="9" fill="#C9A35C"/><circle cx="88" cy="95" r="9" fill="#6C4AB0"/><circle cx="92" cy="70" r="9" fill="#E9D2C3"/><circle cx="105" cy="49" r="9" fill="#C9A35C"/><circle cx="124" cy="33" r="9" fill="#6C4AB0"/><circle cx="147" cy="24" r="9" fill="#E9D2C3"/><circle cx="172" cy="24" r="9" fill="#C9A35C"/><circle cx="196" cy="33" r="9" fill="#6C4AB0"/><circle cx="215" cy="49" r="9" fill="#E9D2C3"/><circle cx="228" cy="70" r="9" fill="#C9A35C"/>
-<text x="160" y="103" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="24" fill="#F7F0E4">18</text></svg>
-<p class="lede reveal">Umar ek jitni, isliye behen se zyada dost wali feeling aati hai. Aur haan — crush wale matter me jo help ki thi, bracelet tak bana diya tha, woh main bhoola nahi hu.</p>
-<p class="lede reveal" style="margin-top:16px">Thank you. Baaki hisaab party me barabar karenge.</p>
-</div></section>
-
-<section id="army-sec" class="army">
-<video class="bg" data-bg muted loop playsinline preload="none" poster="bg/army.jpg" width="720" height="1280"><source src="bg/army.webm" type="video/webm"><source src="bg/army.mp4" type="video/mp4"></video>
-<div class="scrim"></div><div class="num">11</div>
-<div class="in"><div class="label reveal" style="color:var(--lav)">Ek chhota sa corner</div>
-<div class="seven reveal d1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<h2 class="reveal d2">Borahae,<br>Sonu.</h2>
-<p class="lede reveal d3">Saat taare, tumhari pasand ka rang. Purple matlab bharosa aur saath — lambe samay tak. Bhai hamesha saath hai.</p>
-</div></section>
-
-<section id="cake-sec" class="light-sec">
-<video class="bg" data-bg muted loop playsinline preload="none" poster="bg/cake.jpg" width="720" height="1280"><source src="bg/cake.webm" type="video/webm"><source src="bg/cake.mp4" type="video/mp4"></video>
-<div class="scrim light"></div><div class="num l">12</div><div class="side">Aakhri kaam</div>
-<div class="in"><div class="label reveal"><span class="ln"></span>Aakhri kaam</div>
-<h2 class="big reveal d1">Aankhein band karo.<br><i>Ek wish maango.</i></h2>
-<p class="lede reveal d2">Phir cake par tap karo. Pehle mom-batti bujhegi, phir cake katega.</p>
-<div class="cake-stage"><button class="cake" id="cake" aria-label="Make a wish and cut the cake">
-<span class="big-flame"></span><span style="position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:12px;height:44px;background:linear-gradient(90deg,#E9D2C3,#FFF6E8 45%,#D9BBA6);border-radius:3px"></span><span class="tier t3"><span class="icing"></span></span><span class="tier t2"><span class="icing"></span></span><span class="tier t1"><span class="icing"></span></span><span class="slice"></span></button>
-<div class="count" id="cakeMsg" style="color:var(--wine)">Wish maang li?</div></div>
-</div></section>
-
-<section id="final-sec" class="final">
-<video class="bg" data-bg muted loop playsinline preload="none" poster="bg/final.jpg" width="720" height="1280"><source src="bg/final.webm" type="video/webm"><source src="bg/final.mp4" type="video/mp4"></video>
-<div class="scrim"></div>
-<div class="in"><div class="label reveal">21 · 12 · 2026</div>
-<h2 class="serif reveal d1">Happy 18th,<br><i>Sonu.</i></h2>
-<p class="lede reveal d2">Duniya khuli hai. Jaao, aur apni jagah banao. Hum yahin hain — har kadam par, peeche nahi, saath.</p>
-<figure class="slot reveal"><div class="slot-fallback"><span class="slot-s">S</span><span class="slot-num">08</span><span class="slot-line"></span><span class="slot-cap">Chapter 18 shuru</span></div><img src="photos/photo08.jpg" alt="Sonu photo 8" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></figure>
-<button class="audio-btn" id="musicBtn">Music chalao</button>
-<p class="sign-final reveal">— Manmohan</p>
-<p class="ps reveal">P.S. a**** se thoda bachke.</p>
-</div></section>
-
-<div id="confetti" aria-hidden="true"></div>
-<audio id="music" src="audio/music.mp3" loop preload="none"></audio>
-<audio id="msg" src="audio/message.mp3" preload="none"></audio>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const Q=new URLSearchParams(location.search);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* single-decoder: only the most-visible video plays */
-const vids=$$('video[data-bg],#film');const ratios=new Map();
-function arbitrate(){if(reduced)return;let best=null,br=0;
- vids.forEach(v=>{const r=ratios.get(v)||0;if(r>br){br=r;best=v}});
- const filmEl=$('#film');if(filmEl&&(ratios.get(filmEl)||0)>0.3){best=filmEl;br=ratios.get(filmEl)}
- vids.forEach(v=>{if(v===best&&br>0.06){if(v.readyState===0)v.load();v.play().catch(()=>{})}else if(!v.paused)v.pause()})}
-const vio=new IntersectionObserver(es=>{es.forEach(e=>ratios.set(e.target,e.intersectionRatio));arbitrate()},
- {threshold:[0,.18,.35,.55,.75,1]});
-vids.forEach(v=>{vio.observe(v);v.addEventListener('canplay',arbitrate)});setInterval(arbitrate,1400);
-/* warm the next background only, one ahead */
-const warm=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
- const v=e.target.querySelector('video[data-bg]');if(v&&v.readyState===0&&v.preload==='none')v.load();
- warm.unobserve(e.target)}}),{rootMargin:'1300px 0px'});
-$$('section').forEach(s=>warm.observe(s));
-if(Q.has('open')){document.body.classList.remove('locked');addEventListener('DOMContentLoaded',()=>{const e=$('#entry');if(e)e.remove();
- if(Q.has('qa')){$$('.reveal').forEach(el=>el.classList.add('in'));const t=document.getElementById(Q.get('qa'));
-  if(t){document.documentElement.style.scrollBehavior='auto';setTimeout(()=>{t.scrollIntoView({behavior:'instant'});arbitrate()},60)}}
- else revealCheck()})}
-const seal=$('#seal');if(seal)seal.onclick=()=>{$('#entry').classList.add('open');document.body.classList.remove('locked');
- const m=$('#music');m.play().then(()=>$('#musicBtn').classList.add('show')).catch(()=>{});
- setTimeout(()=>{const e=$('#entry');if(e)e.remove();arbitrate()},1000);revealCheck()};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
-$$('.reveal').forEach(el=>io.observe(el));
-function revealCheck(){$$('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.92)el.classList.add('in')})}
-const plane=$('#plane'),stars=$$('#stars i');let ticking=false;
-function journey(){const h=document.documentElement,max=h.scrollHeight-innerHeight,p=max>0?Math.min(1,scrollY/max):0;
- const x=6+Math.sin(p*Math.PI*2.2)*34+p*46,y=92-p*84;
- plane.style.transform=`translate(${x/100*innerWidth}px,${y/100*innerHeight}px) rotate(${-18+Math.cos(p*Math.PI*2.2)*22}deg)`;
- stars.forEach((s,i)=>s.classList.toggle('on',p>=(i+1)/8));ticking=false}
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(journey)}},{passive:true});journey();
-const cv=$('#scratch'),ctx=cv.getContext('2d');
-function paint(){const r=cv.parentNode.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;ctx.setTransform(2,0,0,2,0,0);
- const g=ctx.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#8A4058');g.addColorStop(.55,'#C9A35C');g.addColorStop(1,'#6C4AB0');
- ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);ctx.fillStyle='#FFF6E8';ctx.font='italic 26px Georgia';ctx.textAlign='center';
- ctx.fillText('yahan scratch karo',r.width/2,r.height/2)}
-paint();addEventListener('resize',paint);
-let down=false;const rub=e=>{if(!down)return;const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;
- ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(t.clientX-r.left,t.clientY-r.top,34,0,7);ctx.fill()};
-cv.addEventListener('pointerdown',e=>{down=true;rub(e)});cv.addEventListener('pointermove',rub);
-addEventListener('pointerup',()=>down=false);
-$('#scratchTap').onclick=()=>{cv.style.transition='opacity .7s';cv.style.opacity=0;setTimeout(()=>cv.remove(),750)};
-$('#unfold').onclick=e=>{$('#letterBody').classList.add('open');e.target.style.display='none';
- const a=$('#msg');a.addEventListener('canplay',()=>$('#msgBtn').classList.add('show'),{once:true});a.load()};
-$('#msgBtn').onclick=()=>{const a=$('#msg');a.paused?a.play():a.pause()};
-$('#musicBtn').onclick=e=>{const a=$('#music');if(a.paused){a.play();e.target.textContent='Music band karo'}else{a.pause();e.target.textContent='Music chalao'}};
-let lit=0;$$('.candle').forEach(c=>c.onclick=()=>{if(c.classList.contains('lit'))return;c.classList.add('lit');lit++;
- $('#candleCount').textContent=lit<18?lit+' / 18':'Saari jal gayin. Ab wish maango.'});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],Q=new URLSearchParams(location.search);
+const strip=$('#strip');[1,2,3,4,5].forEach(n=>{strip.insertAdjacentHTML('beforeend',`<figure class="card"><img src="photos/photo0${n}.jpg" alt="Sonu ${n}" ${n>1?'loading="lazy"':''}><figcaption><span>Sonu</span><span>0${n} / 08</span></figcaption></figure>`)});
+const cd=$('#candles');for(let i=1;i<=18;i++)cd.insertAdjacentHTML('beforeend',`<button class="candle" aria-label="Candle ${i}"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button>`);
+const W=['Sehat hamesha saath rahe.','Jo chaaho, woh mile.','Darr kabhi rok na paaye.','Apni pehchaan khud banao.','Har din muskurane ki wajah.','Achhe log aas paas.','Sapne bade, kadam pakke.','Ghar hamesha thikaana.','Mehnat ka phal meetha ho.','Dil saaf, iraade mazboot.','Har mushkil chhoti lage.','Apni awaaz dabne na do.','Khushi dhoondhti aaye.','Waqt tumhare haq me chale.','Jo seekho, kaam aaye.','Roshni tumse shuru ho.','Zindagi tumhari, faisle tumhare.','Har saal aur khoobsurat.'];
+$('#wishes').innerHTML=W.map((w,i)=>`<button class="wish" aria-label="Wish ${i+1}"><span class="wi"><span class="wf">${String(i+1).padStart(2,'0')}</span><span class="wb">${w}</span></span></button>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});$$('.rv').forEach(el=>io.observe(el));
+function openSite(){$('#entry').classList.add('open');document.body.classList.remove('lock');setTimeout(()=>$('#entry').remove(),950)}
+$('#seal').onclick=openSite;
+if(Q.has('open')){document.body.classList.remove('lock');$('#entry').remove();if(Q.has('qa')){$$('.rv').forEach(e=>e.classList.add('in'));const t=document.querySelector(Q.get('qa'));if(t)setTimeout(()=>t.scrollIntoView(),60)}}
+let lit=0;$$('.candle').forEach(c=>c.onclick=()=>{if(c.classList.contains('lit'))return;c.classList.add('lit');$('#cc').textContent=++lit+' / 18'});
 $$('.wish').forEach(w=>w.onclick=()=>w.classList.toggle('flip'));
 const target=new Date('2026-12-21T00:00:00+05:30').getTime();
-function tick(){let d=target-Date.now();if(d<=0){$('#countTitle').innerHTML='Aaj ka<br><i>din hai.</i>';d=0}
- const s=Math.floor(d/1000);$('#cd').textContent=Math.floor(s/86400);$('#ch').textContent=Math.floor(s%86400/3600);
- $('#cm').textContent=Math.floor(s%3600/60);$('#cs').textContent=s%60}
+function tick(){let d=Math.max(0,target-Date.now());if(!d)$('#ct').innerHTML='Happy <i>birthday.</i>';const s=Math.floor(d/1000);
+$('#cd').textContent=Math.floor(s/86400);$('#ch').textContent=Math.floor(s%86400/3600);$('#cm').textContent=Math.floor(s%3600/60);$('#cs').textContent=s%60}
 tick();setInterval(tick,1000);
-let stage=0;$('#cake').onclick=()=>{const cake=$('#cake');
- if(stage===0){stage=1;cake.classList.add('out');$('#cakeMsg').textContent='Wish ho gayi. Ab cake kaato.';return}
- if(stage===1){stage=2;cake.classList.add('cut');$('#cakeMsg').textContent='Happy birthday, Sonu.';
-  const box=$('#confetti'),cols=['#C9A35C','#5C2333','#6C4AB0','#E9D2C3'];
-  for(let i=0;i<42;i++){const el=document.createElement('i');el.style.left=Math.random()*100+'vw';
-   el.style.background=cols[i%4];el.style.animationDelay=(Math.random()*.5)+'s';box.appendChild(el)}
-  box.classList.add('go');setTimeout(()=>box.remove(),3600)}};
+/* single decoder: only film, only when visible */
+const film=$('#film');new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>.35){film.load();film.play().catch(()=>{})}else film.pause()}),{threshold:[0,.35,.7]}).observe(film);
+let stage=0;$('#cake').onclick=()=>{const c=$('#cake');
+ if(stage===0){stage=1;c.classList.add('out');$('#cakeMsg').textContent='Tap again.';return}
+ if(stage===1){stage=2;c.classList.add('cut');$('#cakeMsg').textContent='Happy birthday, Sonu.';
+  const box=document.createElement('div');box.id='confetti';const cols=['#C9A35C','#5C2333','#6C4AB0','#E9D2C3'];
+  for(let i=0;i<42;i++){const el=document.createElement('i');el.style.left=Math.random()*100+'vw';el.style.background=cols[i%4];el.style.animationDelay=Math.random()*.5+'s';box.appendChild(el)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3600)}};
 </script></body></html>
