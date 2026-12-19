@@ -1,0 +1,5 @@
+# Preview-safe (deep23 decision B): crawl allowed so crawlers can
+# read meta noindex,nofollow on every page. No Sitemap line pre-launch.
+User-agent: *
+Allow: /
+# Launch version adds: Sitemap: https://igrybuilds.in/sitemap.xml

@@ -1,0 +1,60 @@
+/* Deep13: extracted verbatim from inline <style> in content/ai-receptionist-churu.html (17 pages). Do not inline again: strict CSP style-src 'self'. */
+.c-hero{background:var(--field-green);color:var(--ivory);padding:20px clamp(18px,4vw,56px) 64px;overflow:hidden}
+.c-hero.sand{background:var(--sand);color:var(--ink)} .c-hero.ivory{background:var(--ivory);color:var(--ink)}
+.c-hero.dark{background:var(--ink-2);color:var(--ivory)}
+.c-wrap{max-width:980px;margin:0 auto}
+.c-hero .c-wrap{margin-top:9vh}
+.c-crumb{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.72;margin-bottom:22px;overflow-wrap:anywhere}
+.c-crumb a{text-underline-offset:5px}
+h1.c-h1{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.015em;font-size:clamp(42px,7.5vw,92px);max-width:16ch;overflow-wrap:break-word}
+h1.c-h1 em{font-style:italic;font-weight:400}
+.c-lede{font-size:clamp(17px,2.2vw,22px);line-height:1.55;max-width:62ch;margin-top:26px}
+.c-hero .cta{margin-top:32px}.c-hero .proof{margin-top:20px}
+.prose p{font-size:17.5px;line-height:1.68;max-width:68ch;margin-top:20px;opacity:.94}
+.prose h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.6vw,52px);line-height:1.1;letter-spacing:-.015em;margin-top:56px;max-width:22ch}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:clamp(20px,2.6vw,27px);line-height:1.25;margin-top:34px}
+.prose ul,.prose ol{margin:18px 0 0 22px;max-width:66ch}
+.prose li{font-size:17px;line-height:1.62;margin-top:10px}
+.prose a{font-weight:700;text-underline-offset:5px;overflow-wrap:anywhere}
+.callout{border:2px solid currentColor;border-radius:4px;padding:clamp(22px,4vw,36px);margin-top:40px;max-width:820px}
+.callout p{margin-top:12px}.callout p:first-child{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:44px}
+.cards article{border:1px solid var(--line-d);border-radius:4px;padding:26px;background:#fffdf4;min-width:0}
+.cards .tag{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;opacity:.65}
+.cards h2,.cards h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,34px);line-height:1.15;margin:14px 0 12px}
+.cards p{font-size:16px;line-height:1.58;opacity:.9}
+.cards a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;font-weight:800;text-underline-offset:5px}
+.related{margin-top:48px;border-top:2px solid currentColor;padding-top:26px}
+.related a{display:inline-flex;align-items:center;min-height:48px;margin-right:22px;font-weight:800;text-underline-offset:5px}
+@media(max-width:560px){.c-hero{padding-inline:14px}.prose p,.prose li{font-size:16.5px}}
+
+/* Deep16 tablet: content pages (761-1100px only) */
+@media(min-width:761px) and (max-width:1100px){
+  .c-hero{padding-inline:40px}
+  .c-wrap{max-width:880px}
+  h1.c-h1{font-size:clamp(54px,8vw,80px)}
+  .c-lede{font-size:20px}
+  .c-crumb a{display:inline-flex;align-items:center;min-height:44px}
+  .prose p{font-size:18px;max-width:66ch}
+  .prose li{font-size:17.5px}
+  .prose a{padding:12px 2px;margin:-12px -2px} /* hit area without bloating prose lines */
+  .cards{grid-template-columns:1fr 1fr;gap:20px}
+  .callout{max-width:none}
+}
+@media(min-width:900px) and (max-width:1100px){
+  .c-hero{padding-inline:48px}
+  .c-wrap{max-width:940px}
+}
+
+/* Deep19 S2: breadcrumb touch target was 14px high outside the 761-1100
+   tablet band (phones included). 44px at every width; this file loads
+   after style.css, so it wins over the deep17 :where() reset. */
+.c-crumb a{display:inline-flex;align-items:center;min-height:44px;
+  vertical-align:middle}
+/* Deep19 S6: content h1 was clamp(54px,8vw,80px) in the tablet band and
+   clamp(42px,7.5vw,92px) on desktop (80 @1100 -> 82.6 @1101). One fluid
+   rule from 761 up: 82.5 @1100, 82.6 @1101, 92 cap unchanged. */
+@media(min-width:761px){
+  h1.c-h1{font-size:clamp(54px,7.5vw,92px)}
+}
