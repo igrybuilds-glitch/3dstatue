@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>IGRYbuilds — prototype v8</title>
+<style>
+@font-face{font-family:Clash;src:url(clash700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Jakarta;src:url(jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ivory:#f2ede3;--ink:#101010;--lime:#c6f432}
+html{background:var(--ivory)}
+body{font-family:Jakarta,system-ui,sans-serif;color:var(--ink);background:var(--ivory);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.hero{min-height:100svh;display:flex;flex-direction:column;padding:18px 16px 20px}
+nav{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+nav .brand{font-family:Clash;font-size:17px;letter-spacing:.02em}
+.eyebrow{margin-top:26px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;display:flex;justify-content:space-between}
+h1{font-family:Clash;font-weight:700;text-transform:uppercase;line-height:.86;letter-spacing:-.015em}
+.line{display:block;overflow:hidden}
+.line>span{display:block;transform:translateY(110%)}
+.l1{font-size:23.5vw}
+.band{margin:10px -16px;height:36svh;overflow:hidden;position:relative}
+.band img{width:100%;height:118%;object-fit:cover;object-position:center 38%;display:block;will-change:transform}
+.band figcaption{position:absolute;left:16px;bottom:12px;background:var(--ink);color:var(--ivory);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 10px}
+.l2{font-size:17.8vw}
+.sub{margin-top:18px;font-size:17px;line-height:1.45;font-weight:600;max-width:32ch}
+.sub em{font-style:normal;opacity:.55}
+.cta-row{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:16px}
+.cta{background:var(--lime);color:var(--ink);font-weight:800;font-size:16px;padding:18px 26px;white-space:nowrap;border-radius:999px;display:inline-block;will-change:transform}
+.proof{font-size:11px;font-weight:700;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.chapter{background:var(--ink);color:var(--ivory);padding:22px 16px 34px;min-height:100svh;display:flex;flex-direction:column}
+.ch-top{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+.chapter h2{font-family:Clash;font-size:39vw;line-height:.82;text-transform:uppercase;letter-spacing:-.02em;margin:8px -6px 0;position:relative;z-index:2}
+.ch-img{margin:-9vw -16px 0;height:52svh;overflow:hidden;position:relative;z-index:1}
+.ch-img img{width:100%;height:118%;object-fit:cover;object-position:center 30%;display:block;will-change:transform}
+.ch-copy{margin-top:24px;font-size:20px;line-height:1.4;font-weight:600;max-width:30ch}
+.ch-copy em{font-style:normal;opacity:.55}
+.ch-proof{margin-top:auto;padding-top:26px;border-top:1px solid #ffffff33;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.7}
+@media(min-width:800px){
+ .hero,.chapter{padding-left:4vw;padding-right:4vw}
+ .l1{font-size:15vw}.l2{font-size:13vw}.band{margin-left:-4vw;margin-right:-4vw;height:36svh}
+ .chapter h2{font-size:30vw}.ch-img{margin-left:-4vw;margin-right:-4vw}
+}
+@media(prefers-reduced-motion:reduce){.line>span{transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav><span class="brand">IGRYBUILDS®</span><span>Rajasthan, India</span></nav>
+  <p class="eyebrow"><span>Web · Automation · Rank</span><span>Est. 2026</span></p>
+  <h1>
+    <span class="line l1"><span>Be the</span></span>
+    <figure class="band"><img src="img/designplus-desktop.jpg" alt="Design Plus Ajmer website, live client work"><figcaption>Live client work — Design Plus, Ajmer</figcaption></figure>
+    <span class="line l2"><span>Answer.</span></span>
+  </h1>
+  <p class="sub">Your next customer is searching. <em>Premium websites + smart automation, so they find you first.</em></p>
+  <div class="cta-row">
+    <a class="cta magnetic" href="#quote">Get a Quote</a>
+    <p class="proof">Free 15-min call<br>Our client ranks #1 in Ajmer on multiple keywords.</p>
+  </div>
+</header>
+
+<section class="chapter" id="quote">
+  <p class="ch-top"><span>Chapter 01</span><span>Web Development</span></p>
+  <h2>Web</h2>
+  <figure class="ch-img"><img src="img/designplus-phone.jpg" alt="Design Plus website on a phone"></figure>
+  <p class="ch-copy">A website that makes a serious buyer trust you in five seconds. <em>One clear next step. Fast on an old phone.</em></p>
+  <p class="ch-proof">Our client ranks #1 in Ajmer on multiple keywords.<br>Prototype — verdict pending</p>
+</section>
+<script src="app.js" defer></script>
+</body>
+</html>
