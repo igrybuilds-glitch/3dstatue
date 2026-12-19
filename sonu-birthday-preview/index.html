@@ -3,11 +3,11 @@
 <meta name="description" content="Sonu turns eighteen — 21 December 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23FF7350'/%3E%3Ctext x='50' y='66' font-size='42' text-anchor='middle' fill='%23FFF7EA' font-family='Georgia'%3E18%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="photos/photo01.jpg" as="image" fetchpriority="high">
-<link rel="preload" href="fonts/serif-italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:S;src:url(fonts/serif.ttf);font-display:swap}
-@font-face{font-family:S;font-style:italic;src:url(fonts/serif-italic.ttf);font-display:swap}
-@font-face{font-family:A;src:url(fonts/sans.ttf);font-display:swap}
+@font-face{font-family:S;src:url(fonts/serif.woff2) format('woff2');font-display:swap}
+@font-face{font-family:S;font-style:italic;src:url(fonts/serif-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:A;src:url(fonts/sans.woff2) format('woff2');font-display:swap}
 :root{
 --ivory:#FFF7EA;--cream:#FFEFD6;--blush:#FADCE4;--pink:#F4A9BE;--coral:#FF7350;--coral2:#E04E2E;
 --peach:#FFC46B;--wine:#741C3B;--wine2:#9C2B4F;--gold:#C9973F;--gold2:#E8C47A;
@@ -29,49 +29,61 @@ h2 i{font-style:italic}
 .chap .no{font-family:S,Georgia,serif;font-style:italic;font-size:19px}
 .chap .ln{flex:0 0 44px;height:2px;background:currentColor;opacity:.55}
 img{user-select:none}
+::selection{background:var(--coral);color:#fff}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+body::after{content:"";position:fixed;inset:0;z-index:45;pointer-events:none;opacity:.05;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 /* progress rail */
 #rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:9px;opacity:0;transition:opacity .6s var(--e)}
 #rail.on{opacity:1}
 #rail i{width:7px;height:7px;border-radius:50%;background:rgba(116,28,59,.28);transition:transform .35s var(--e),background .35s}
 #rail i.act{background:var(--coral);transform:scale(1.55)}
-/* ---------- entry : full-bleed curtain ---------- */
-#entry{position:fixed;inset:0;z-index:50;overflow:hidden;background:var(--wine)}
-#entry img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 18%;transform:scale(1.06)}
-#entry .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(62,10,32,.34) 0%,rgba(62,10,32,0) 34%,rgba(62,10,32,.06) 55%,rgba(62,10,32,.88) 100%)}
-#entry .top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:26px 24px;color:#FFE9D2}
-#entry .bot{position:absolute;left:0;right:0;bottom:0;text-align:center;padding:0 22px 38px;color:var(--ivory)}
+/* ---------- entry : arch portrait over blurred backdrop ---------- */
+#entry{position:fixed;inset:0;z-index:50;overflow:hidden;background:var(--wine);
+display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 22px 34px}
+#entry img.bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;object-position:63% 30%;
+filter:blur(34px) brightness(.52) saturate(1.15);transform:scale(1.08)}
+#entry .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(62,10,32,.42),rgba(62,10,32,.08) 38%,rgba(62,10,32,.9) 96%)}
+#entry .top{position:relative;width:100%;display:flex;justify-content:space-between;color:#FFE9D2}
+#entry .arch{position:relative;margin-top:20px;width:min(74vw,302px)}
+#entry .arch::before{content:"";position:absolute;inset:0;transform:translate(14px,14px);
+border-radius:999px 999px 24px 24px;background:rgba(232,196,122,.9)}
+#entry .arch img{position:relative;width:100%;aspect-ratio:3/3.55;object-fit:cover;object-position:63% 26%;display:block;
+border-radius:999px 999px 24px 24px;border:5px solid var(--ivory)}
+#entry .bot{position:relative;margin-top:34px;text-align:center;color:var(--ivory)}
 #entry .bot .lab{color:var(--peach)}
-#entry h1{font-family:S,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(96px,30vw,168px);line-height:.86;letter-spacing:-.02em;text-shadow:0 10px 44px rgba(0,0,0,.45)}
-#entry .eighteen{font-family:S,Georgia,serif;font-size:clamp(21px,6vw,28px);letter-spacing:.52em;text-indent:.52em;color:var(--gold2);margin-top:6px}
-#seal{position:relative;margin:30px auto 14px;width:104px;height:104px;border-radius:50%;border:2px solid var(--gold2);
+#entry h1{font-family:S,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(84px,25vw,140px);line-height:.86;letter-spacing:-.02em;text-shadow:0 10px 44px rgba(0,0,0,.45)}
+#entry .eighteen{font-family:S,Georgia,serif;font-size:clamp(19px,5.6vw,26px);letter-spacing:.52em;text-indent:.52em;color:var(--gold2);margin-top:6px}
+#seal{position:relative;margin:24px auto 12px;width:96px;height:96px;border-radius:50%;border:2px solid var(--gold2);
 background:radial-gradient(circle at 35% 30%,#FF9A76,var(--coral) 58%,var(--coral2));color:#fff;
-font-family:S,Georgia,serif;font-size:40px;cursor:pointer;box-shadow:0 18px 42px rgba(0,0,0,.45);
+font-family:S,Georgia,serif;font-size:38px;cursor:pointer;box-shadow:0 18px 42px rgba(0,0,0,.45);
 transition:transform .15s var(--e);display:block}
 #seal::after{content:"";position:absolute;inset:-13px;border-radius:50%;border:2px solid rgba(232,196,122,.75);
 animation:ring 2.2s var(--e) infinite}
 @keyframes ring{0%{transform:scale(.86);opacity:0}35%{opacity:1}100%{transform:scale(1.14);opacity:0}}
 #seal:active{transform:scale(.92)}
 #entry .tap{color:#FFE9D2}
-#entry .curtain{position:absolute;inset:0;background:var(--wine);transform:scaleY(0);transform-origin:top;pointer-events:none}
-#entry.open img.bg{transition:transform 1s var(--e);transform:scale(1.16)}
+#entry .curtain{position:absolute;inset:0;background:var(--wine);transform:scaleY(0);transform-origin:top;pointer-events:none;z-index:3}
+#entry.open .arch{transition:transform 1s var(--e),opacity .8s var(--e);transform:scale(1.07);opacity:0}
 #entry.open .bot,#entry.open .top{transition:opacity .45s var(--e),transform .6s var(--e);opacity:0;transform:translateY(-18px)}
 #entry.open .curtain{transition:transform .85s var(--e) .18s;transform:scaleY(1)}
+@media(max-height:700px){#entry .arch{width:min(52vw,210px);margin-top:14px}#entry h1{font-size:clamp(64px,20vw,96px)}#seal{width:80px;height:80px;font-size:32px;margin-top:16px}}
 /* ---------- hero ---------- */
 .hero{background:radial-gradient(120% 70% at 85% -10%,var(--blush) 0%,var(--ivory) 55%);padding:60px 22px 72px;align-items:flex-start}
-.hero .top{display:flex;justify-content:space-between;align-items:center;color:var(--wine2);margin-bottom:20px}
+.hero .top{display:flex;justify-content:space-between;align-items:center;color:var(--wine2);margin-bottom:30px}
 .hero .arch{position:relative}
 .hero .arch::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);
 border-radius:999px 999px 26px 26px;background:var(--lav)}
 .hero .arch img{position:relative;width:100%;aspect-ratio:3/3.85;object-fit:cover;object-position:68% 18%;display:block;
 border-radius:999px 999px 26px 26px;border:6px solid var(--pink)}
-.orbit{position:absolute;right:-14px;top:2px;width:118px;height:118px;z-index:4}
-.orbit .disc{position:absolute;inset:26px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;
-font-family:S,Georgia,serif;font-size:29px;border:3px dashed var(--ivory);box-shadow:0 14px 30px rgba(224,78,46,.38)}
+.orbit{position:absolute;right:-6px;bottom:52px;width:106px;height:106px;z-index:4}
+.orbit .disc{position:absolute;inset:24px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;
+font-family:S,Georgia,serif;font-size:26px;border:3px dashed var(--ivory);box-shadow:0 14px 30px rgba(224,78,46,.38)}
 .orbit svg{position:absolute;inset:0;animation:spin 16s linear infinite}
-.orbit text{font-size:10.5px;letter-spacing:.34em;fill:var(--wine);font-weight:700;text-transform:uppercase}
+.orbit text{font-size:9.5px;letter-spacing:.34em;fill:var(--wine);font-weight:700;text-transform:uppercase}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero .name{font-family:S,Georgia,serif;font-style:italic;font-size:clamp(112px,34vw,190px);line-height:.8;color:var(--wine);
-margin-top:-58px;position:relative;z-index:3;letter-spacing:-.02em;text-shadow:0 3px 0 var(--ivory)}
+margin-top:-58px;position:relative;z-index:3;letter-spacing:-.02em;text-shadow:0 4px 0 var(--ivory),0 10px 28px rgba(116,28,59,.18)}
 .hero .row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:24px;border-top:2px solid var(--gold2);padding-top:20px}
 .hero .n18{font-family:S,Georgia,serif;font-size:96px;line-height:.78;color:var(--coral)}
 .hero .sub{font-family:S,Georgia,serif;font-style:italic;font-size:22px;line-height:1.35;color:var(--wine2);max-width:240px}
@@ -81,7 +93,7 @@ margin-top:-58px;position:relative;z-index:3;letter-spacing:-.02em;text-shadow:0
 @keyframes cue{0%,100%{transform:scaleX(.35)}50%{transform:scaleX(1)}}
 /* ---------- marquee ---------- */
 .marq{overflow:hidden;white-space:nowrap;background:var(--coral);color:var(--ivory);padding:16px 0;border-block:3px solid var(--gold2)}
-.marq div{display:inline-block;animation:mq 22s linear infinite;font-family:S,Georgia,serif;font-style:italic;font-size:26px;will-change:transform}
+.marq div{display:inline-block;animation:mq 27s linear infinite;font-family:S,Georgia,serif;font-style:italic;font-size:26px;will-change:transform}
 .marq b{color:var(--cream);font-weight:400}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* ---------- countdown ---------- */
@@ -89,7 +101,7 @@ margin-top:-58px;position:relative;z-index:3;letter-spacing:-.02em;text-shadow:0
 .count .lab{color:var(--peach)} .count h2 i{color:var(--pink)}
 .count .chap{justify-content:center;color:var(--peach)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:54px}
-.grid div{border-radius:22px;padding:26px 2px 20px;color:var(--ink);box-shadow:0 16px 32px rgba(0,0,0,.28)}
+.grid div{border-radius:22px;padding:26px 2px 20px;color:var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 16px 32px rgba(0,0,0,.28)}
 .grid div:nth-child(1){background:var(--peach)} .grid div:nth-child(2){background:var(--blush)}
 .grid div:nth-child(3){background:var(--lav)} .grid div:nth-child(4){background:var(--mint)}
 .grid b{font-family:S,Georgia,serif;font-weight:400;font-size:clamp(40px,11.5vw,64px);display:block;line-height:1;font-variant-numeric:tabular-nums}
@@ -105,8 +117,8 @@ margin-top:-58px;position:relative;z-index:3;letter-spacing:-.02em;text-shadow:0
 scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .strip::-webkit-scrollbar{display:none}
 .card{flex:0 0 76%;scroll-snap-align:center}
-.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:999px 999px 22px 22px;border:6px solid #fff}
-.card:nth-child(1) img{box-shadow:14px 14px 0 var(--pink)} .card:nth-child(2) img{box-shadow:14px 14px 0 var(--lav);border-radius:22px}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 28%;display:block;border-radius:999px 999px 22px 22px;border:6px solid #fff}
+.card:nth-child(1) img{box-shadow:14px 14px 0 var(--pink);object-position:63% 26%} .card:nth-child(2) img{box-shadow:14px 14px 0 var(--lav);border-radius:22px}
 .card:nth-child(3) img{box-shadow:14px 14px 0 var(--peach)} .card:nth-child(4) img{box-shadow:14px 14px 0 var(--mint);border-radius:22px}
 .card:nth-child(5) img{box-shadow:14px 14px 0 var(--coral)}
 .card figcaption{display:flex;justify-content:space-between;margin-top:24px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--wine2)}
@@ -133,15 +145,17 @@ transition:opacity .35s var(--e),transform .35s var(--e);filter:drop-shadow(0 0 
 .candle.lit .flame{opacity:1;transform:scale(1);animation:flick 1.6s ease-in-out infinite alternate}
 @keyframes flick{from{transform:scale(1) rotate(-2.4deg)}to{transform:scale(1.08,1.14) rotate(2.4deg)}}
 .wick{width:2px;height:7px;background:#2A1735}
-.stick{width:17px;height:48px;border-radius:4px}
+.stick{width:17px;height:48px;border-radius:4px;box-shadow:inset -3px 0 5px rgba(0,0,0,.16),inset 3px 0 5px rgba(255,255,255,.35)}
+.candle:nth-child(3n+2) .stick{height:40px}.candle:nth-child(3n) .stick{height:55px}
 .candle:nth-child(6n+1) .stick{background:linear-gradient(90deg,#E04E2E,#FF9A76,#E04E2E)}
 .candle:nth-child(6n+2) .stick{background:linear-gradient(90deg,#C9973F,#FFE3A3,#C9973F)}
 .candle:nth-child(6n+3) .stick{background:linear-gradient(90deg,#E57FA0,#FADCE4,#E57FA0)}
 .candle:nth-child(6n+4) .stick{background:linear-gradient(90deg,#7350C8,#C9B8FF,#7350C8)}
 .candle:nth-child(6n+5) .stick{background:linear-gradient(90deg,#4FA98A,#BFE8D2,#4FA98A)}
 .candle:nth-child(6n+6) .stick{background:linear-gradient(90deg,#9C2B4F,#F4A9BE,#9C2B4F)}
-.bigcount{display:inline-block;font-family:S,Georgia,serif;font-style:italic;font-size:28px;color:var(--wine);
+.bigcount{display:inline-block;transition:transform .3s var(--e);font-family:S,Georgia,serif;font-style:italic;font-size:28px;color:var(--wine);
 background:var(--peach);border-radius:999px;padding:11px 32px;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.bigcount.pop{transform:scale(1.08)}
 /* ---------- film ---------- */
 .film{background:radial-gradient(110% 70% at 15% 0%,#FBE7EE 0%,var(--blush) 60%);color:var(--wine)}
 .film .lab{color:var(--wine2)} .film h2 i{color:var(--coral)} .film .chap{color:var(--wine2)}
@@ -199,7 +213,7 @@ border-radius:999px 999px 22px 22px;display:block;border:6px solid var(--gold2)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 #confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:fall 2.7s ease-in forwards;will-change:transform,opacity}
 @keyframes fall{to{transform:translateY(108vh) rotate(560deg);opacity:0}}
-@media(max-width:360px){.orbit{right:-6px;width:104px;height:104px}.cake{transform:scale(.92)}}
+@media(max-width:360px){.orbit{right:-2px;bottom:44px;width:94px;height:94px}.cake{transform:scale(.92)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
 </style></head><body class="lock">
 
@@ -207,6 +221,7 @@ border-radius:999px 999px 22px 22px;display:block;border:6px solid var(--gold2)}
   <img class="bg" src="photos/photo01.jpg" alt="Sonu" fetchpriority="high">
   <div class="scrim"></div>
   <div class="top"><span class="lab">21 · 12 · 2026</span><span class="lab">Happy Birthday</span></div>
+  <div class="arch"><img src="photos/photo01.jpg" alt="Sonu" fetchpriority="high"></div>
   <div class="bot">
     <div class="lab">For</div><h1>Sonu</h1><div class="eighteen">EIGHTEEN</div>
     <button id="seal" aria-label="Open">18</button>
@@ -221,7 +236,7 @@ border-radius:999px 999px 22px 22px;display:block;border:6px solid var(--gold2)}
   <div class="top"><span class="lab">21 December 2026</span><span class="lab">Happy Birthday</span></div>
   <div class="arch rv"><img src="photos/photo01.jpg" alt="Sonu" fetchpriority="high">
     <div class="orbit" aria-hidden="true">
-      <svg viewBox="0 0 118 118"><defs><path id="circ" d="M59,59 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+      <svg viewBox="0 0 106 106"><defs><path id="circ" d="M53,53 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
       <text><textPath href="#circ">Happy Birthday · Sonu · 18 · </textPath></text></svg>
       <div class="disc">18!</div>
     </div>
@@ -329,7 +344,8 @@ if(Q.has('open')){document.body.classList.remove('lock');const en=$('#entry');if
     const t=document.getElementById(Q.get('qa'));if(t)setTimeout(()=>t.scrollIntoView(),60)}}
 /* candles interaction + room glow */
 let lit=0;$$('.candle').forEach(c=>c.onclick=()=>{if(c.classList.contains('lit'))return;
-  c.classList.add('lit');lit++;$('#cc').textContent=lit+' / 18';
+  c.classList.add('lit');lit++;const cc=$('#cc');cc.textContent=lit+' / 18';
+  cc.classList.add('pop');setTimeout(()=>cc.classList.remove('pop'),300);
   $('#glow').style.opacity=(lit/18*.95).toFixed(2);
   if(lit===18)$('#cc').textContent='18 / 18 — full glow.'});
 /* countdown */
@@ -337,9 +353,10 @@ const target=new Date('2026-12-21T00:00:00+05:30').getTime();let lastSec=-1;
 function tick(){let d=Math.max(0,target-Date.now());
   if(!d)$('#ct').innerHTML='Happy <i>birthday.</i>';
   const s=Math.floor(d/1000);
-  $('#cd').textContent=Math.floor(s/86400);$('#ch').textContent=Math.floor(s%86400/3600);
-  $('#cm').textContent=Math.floor(s%3600/60);
-  const sec=s%60,el=$('#cs');el.textContent=sec;
+  const pad=n=>String(n).padStart(2,'0');
+  $('#cd').textContent=Math.floor(s/86400);$('#ch').textContent=pad(Math.floor(s%86400/3600));
+  $('#cm').textContent=pad(Math.floor(s%3600/60));
+  const sec=s%60,el=$('#cs');el.textContent=pad(sec);
   if(sec!==lastSec&&!reduced){lastSec=sec;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
 tick();setInterval(tick,1000);
 /* single decoder: only the film, only while visible */
