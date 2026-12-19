@@ -214,18 +214,47 @@ border-radius:999px 999px 22px 22px;display:block;border:6px solid var(--gold2)}
 #confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:fall 2.7s ease-in forwards;will-change:transform,opacity}
 @keyframes fall{to{transform:translateY(108vh) rotate(560deg);opacity:0}}
 @media(max-width:360px){.orbit{right:-2px;bottom:44px;width:94px;height:94px}.cake{transform:scale(.92)}}
+
+/* v7: text kam, animation zyada */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:44;overflow:hidden}
+#petals i{position:absolute;top:-4vh;border-radius:80% 0 80% 0;opacity:0;will-change:transform,opacity;animation:petal linear infinite}
+@keyframes petal{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}8%{opacity:.85}50%{transform:translate3d(4vw,52vh,0) rotate(210deg)}92%{opacity:.7}100%{transform:translate3d(-3vw,108vh,0) rotate(420deg);opacity:0}}
+.hero .arch img,.bts img,.final img{animation:breathe 7s ease-in-out infinite alternate;will-change:transform}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.045)}}
+.hero .arch::before,.bts .archb::before,.final .archf::before{animation:offsetPulse 5s ease-in-out infinite alternate}
+@keyframes offsetPulse{from{transform:translate(12px,12px)}to{transform:translate(22px,22px)}}
+#heroName span{display:inline-block;opacity:0;transform:translateY(46px) rotate(4deg);transition:opacity .8s var(--e),transform .8s var(--e)}
+#heroName.in span{opacity:1;transform:none}
+.n18{text-align:right;font-family:S,Georgia,serif;font-size:120px;line-height:.78;color:var(--coral);margin-top:6px;animation:n18float 4.5s ease-in-out infinite alternate}
+@keyframes n18float{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-12px) rotate(1.5deg)}}
+.marq div{animation-duration:16s}
+.grid div{animation:tileFloat 4s ease-in-out infinite alternate}
+.grid div:nth-child(2){animation-delay:.7s}.grid div:nth-child(3){animation-delay:1.4s}.grid div:nth-child(4){animation-delay:2.1s}
+@keyframes tileFloat{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.card img{transition:transform .5s var(--e)}
+.mosaic figure{animation:tileFloat 5s ease-in-out infinite alternate}
+.mosaic figure:nth-child(2){animation-delay:1s}.mosaic figure:nth-child(3){animation-delay:2s}.mosaic figure:nth-child(4){animation-delay:3s}
+.cake{animation:cakeBob 3.6s ease-in-out infinite alternate}
+@keyframes cakeBob{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+#seal{animation:sealPulse 1.8s ease-in-out infinite alternate}
+@keyframes sealPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+h2{animation:h2sway 6s ease-in-out infinite alternate;transform-origin:left center}
+@keyframes h2sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+.count,.bts,.final,.candle-sec{background-size:160% 160%;animation:bgDrift 14s ease-in-out infinite alternate}
+@keyframes bgDrift{from{background-position:0% 0%}to{background-position:100% 100%}}
+.plx{will-change:transform}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
 </style></head><body class="lock">
 
 <div id="entry">
   <img class="bg" src="photos/photo01.jpg" alt="Sonu" fetchpriority="high">
   <div class="scrim"></div>
-  <div class="top"><span class="lab">21 · 12 · 2026</span><span class="lab">Happy Birthday</span></div>
+  
   <div class="arch"><img src="photos/photo01.jpg" alt="Sonu" fetchpriority="high"></div>
   <div class="bot">
-    <div class="lab">For</div><h1>Sonu</h1><div class="eighteen">EIGHTEEN</div>
+    <h1>Sonu</h1><div class="eighteen">EIGHTEEN</div>
     <button id="seal" aria-label="Open">18</button>
-    <div class="lab tap">Tap to open</div>
+    
   </div>
   <div class="curtain"></div>
 </div>
@@ -233,32 +262,31 @@ border-radius:999px 999px 22px 22px;display:block;border:6px solid var(--gold2)}
 <nav id="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></nav>
 
 <section class="hero" id="hero"><div class="in">
-  <div class="top"><span class="lab">21 December 2026</span><span class="lab">Happy Birthday</span></div>
-  <div class="arch rv"><img src="photos/photo01.jpg" alt="Sonu" fetchpriority="high">
+  
+  <div class="arch rv plx"><img src="photos/photo01.jpg" alt="Sonu" fetchpriority="high">
     <div class="orbit" aria-hidden="true">
       <svg viewBox="0 0 106 106"><defs><path id="circ" d="M53,53 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
       <text><textPath href="#circ">Happy Birthday · Sonu · 18 · </textPath></text></svg>
       <div class="disc">18!</div>
     </div>
   </div>
-  <div class="name rv d1">Sonu</div>
-  <div class="row rv d2"><div><div class="lab">Officially adult</div>
-  <div class="sub" style="margin-top:10px">Unofficially, same Sonu.</div></div><div class="n18">18</div></div>
-  <div class="scrollcue rv d3"><span class="bar"></span><span class="lab">Scroll</span></div>
+  <div class="name rv d1" id="heroName">Sonu</div><div class="n18 rv d2">18</div>
+  
+  
 </div></section>
 
 <div class="marq" aria-hidden="true"><div>SONU <b>✦</b> 18 <b>✦</b> 21.12.2026 <b>✦</b> BORAHAE <b>✦</b> SONU <b>✦</b> 18 <b>✦</b> 21.12.2026 <b>✦</b> BORAHAE <b>✦</b>&nbsp;SONU <b>✦</b> 18 <b>✦</b> 21.12.2026 <b>✦</b> BORAHAE <b>✦</b> SONU <b>✦</b> 18 <b>✦</b> 21.12.2026 <b>✦</b> BORAHAE <b>✦</b>&nbsp;</div></div>
 
 <section class="count" id="count"><div class="in">
-  <div class="chap rv"><span class="no">01</span><span class="ln"></span><span class="lab">Countdown</span></div>
-  <h2 class="rv d1" id="ct">21 <i>December</i></h2>
+  <div class="chap rv"><span class="no">01</span><span class="ln"></span></div>
+  <h2 class="rv d1" id="ct">21<i>.</i>12</h2>
   <div class="grid rv d2"><div><b id="cd">–</b><span>Days</span></div><div><b id="ch">–</b><span>Hours</span></div><div><b id="cm">–</b><span>Minutes</span></div><div><b id="cs">–</b><span>Seconds</span></div></div>
-  <div class="note rv d3">Bas thoda sa intezaar.</div>
+  
 </div></section>
 
 <section class="gal" id="gallery"><div class="in">
-  <div class="chap rv"><span class="no">02</span><span class="ln"></span><span class="lab">Gallery</span></div>
-  <h2 class="rv d1">Sonu, <i>18.</i></h2>
+  <div class="chap rv"><span class="no">02</span><span class="ln"></span></div>
+  <h2 class="rv d1"><i>18.</i></h2>
   <div class="strip" id="strip"></div>
   <div class="galbar"><i id="galbar"></i></div>
   <div class="mosaic rv">
@@ -270,40 +298,40 @@ border-radius:999px 999px 22px 22px;display:block;border:6px solid var(--gold2)}
 </div></section>
 
 <section class="candle-sec" id="candles-sec"><div class="glow" id="glow"></div><div class="in">
-  <div class="chap rv"><span class="no">03</span><span class="ln"></span><span class="lab">Tap every candle</span></div>
-  <h2 class="rv d1">18 <i>candles.</i></h2>
+  <div class="chap rv"><span class="no">03</span><span class="ln"></span></div>
+  <h2 class="rv d1"><i>18</i> ✦</h2>
   <div class="candles" id="candles"></div><div class="bigcount" id="cc">0 / 18</div>
 </div></section>
 
 <section class="film" id="film-sec"><div class="in">
-  <div class="chap rv"><span class="no">04</span><span class="ln"></span><span class="lab">Film</span></div>
-  <h2 class="rv d1">Sonu <i>— 18</i></h2>
+  <div class="chap rv"><span class="no">04</span><span class="ln"></span></div>
+  <h2 class="rv d1"><i>▶</i></h2>
   <div class="filmwrap rv d2"><video id="film" src="video/sonu-18-web.mp4" poster="video/poster.jpg" muted loop playsinline preload="none"></video></div>
-  <div class="cap rv d3"><span class="lab">Sonu · 18</span><span class="lab">Tap film to pause</span></div>
+  
 </div></section>
 
 <section class="bts" id="bts"><div class="stars" id="stars"></div><div class="in">
-  <div class="chap rv"><span class="no">05</span><span class="ln"></span><span class="lab">For the ARMY in her</span></div>
-  <h2 class="rv d1">Borahae,<br><i>Sonu.</i></h2>
-  <div class="archb rv d2"><img src="photos/photo02.jpg" alt="Sonu" loading="lazy"></div>
-  <div class="note rv d3">Purple is her colour.</div>
+  <div class="chap rv"><span class="no">05</span><span class="ln"></span></div>
+  <h2 class="rv d1"><i>Borahae.</i></h2>
+  <div class="archb rv d2 plx"><img src="photos/photo02.jpg" alt="Sonu" loading="lazy"></div>
+  
 </div></section>
 
 <section class="cake-sec" id="cake-sec"><div class="in">
-  <div class="chap rv"><span class="no">06</span><span class="ln"></span><span class="lab">Cake</span></div>
-  <h2 class="rv d1">Make a <i>wish.</i></h2>
+  <div class="chap rv"><span class="no">06</span><span class="ln"></span></div>
+  <h2 class="rv d1"><i>Wish.</i></h2>
   <button class="cake rv d2" id="cake" aria-label="Cut the cake"><span class="plate"></span><span class="bigflame"></span>
   <span class="tier t3"><span class="icing"></span></span><span class="tier t2"><span class="icing"></span></span>
   <span class="tier t1"><span class="icing"></span></span><span class="slice"></span></button>
-  <div><span class="bigcount" id="cakeMsg">Tap the cake</span></div>
+  <div><span class="bigcount" id="cakeMsg">🎂</span></div>
 </div></section>
 
 <section class="final" id="final"><div class="in">
-  <div class="chap rv"><span class="no">07</span><span class="ln"></span><span class="lab">21 · 12 · 2026</span></div>
-  <h2 class="rv d1">Happy 18th,<br><i>Sonu.</i></h2>
-  <div class="archf rv d2"><img src="photos/photo01.jpg" alt="Sonu" loading="lazy"></div>
+  <div class="chap rv"><span class="no">07</span><span class="ln"></span></div>
+  <h2 class="rv d1">18<i>,</i> Sonu<i>.</i></h2>
+  <div class="archf rv d2 plx"><img src="photos/photo01.jpg" alt="Sonu" loading="lazy"></div>
   <p class="ps rv d3">P.S. a**** se thoda bachke.</p>
-  <div class="foot lab">Sonu · Eighteen · 21.12.2026</div>
+  
 </div></section>
 
 <script>
@@ -312,7 +340,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* gallery cards: photos 01-05 swipe, 06-08 + 01 mosaic = all 8 used */
 const strip=$('#strip');
 [1,2,3,4,5].forEach(n=>{strip.insertAdjacentHTML('beforeend',
-`<figure class="card"><img src="photos/photo0${n}.jpg" alt="Sonu" ${n>1?'loading="lazy"':''}><figcaption><span>Sonu</span><span>0${n} / 08</span></figcaption></figure>`)});
+`<figure class="card"><img src="photos/photo0${n}.jpg" alt="Sonu" ${n>1?'loading="lazy"':''}><figcaption><span></span><span>0${n}</span></figcaption></figure>`)});
 let galTick=false;
 strip.addEventListener('scroll',()=>{if(galTick)return;galTick=true;requestAnimationFrame(()=>{
   const max=strip.scrollWidth-strip.clientWidth,p=max>0?strip.scrollLeft/max:0;
@@ -342,16 +370,33 @@ if(Q.has('open')){document.body.classList.remove('lock');const en=$('#entry');if
   $('#rail').classList.add('on');
   if(Q.has('qa')){$$('.rv').forEach(e=>e.classList.add('in'));
     const t=document.getElementById(Q.get('qa'));if(t)setTimeout(()=>t.scrollIntoView(),60)}}
+
+/* v7 petals */
+if(!reduced){const pb=document.createElement('div');pb.id='petals';pb.setAttribute('aria-hidden','true');
+const pcols=['#F4A9BE','#FFC46B','#DFD2FF','#FF9A76','#BFE8D2'];
+for(let i=0;i<14;i++){const el=document.createElement('i');const sz=9+Math.random()*13;
+el.style.left=Math.random()*100+'vw';el.style.width=sz+'px';el.style.height=sz+'px';
+el.style.background=pcols[i%5];el.style.animationDuration=(9+Math.random()*9)+'s';
+el.style.animationDelay=(-Math.random()*14)+'s';pb.appendChild(el)}
+document.body.appendChild(pb)}
+/* v7 hero letters */
+const hn=$('#heroName');hn.innerHTML=[...hn.textContent].map((c,i)=>`<span style="transition-delay:${i*0.11}s">${c}</span>`).join('');
+/* v7 parallax: transform only, rAF */
+if(!reduced){let ticking=false;const plx=$$('.plx');
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+const vh=innerHeight;plx.forEach(el=>{const r=el.getBoundingClientRect();
+if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;
+el.style.transform=`translateY(${(-p*26).toFixed(1)}px)`});ticking=false})},{passive:true})}
 /* candles interaction + room glow */
 let lit=0;$$('.candle').forEach(c=>c.onclick=()=>{if(c.classList.contains('lit'))return;
   c.classList.add('lit');lit++;const cc=$('#cc');cc.textContent=lit+' / 18';
   cc.classList.add('pop');setTimeout(()=>cc.classList.remove('pop'),300);
   $('#glow').style.opacity=(lit/18*.95).toFixed(2);
-  if(lit===18)$('#cc').textContent='18 / 18 — full glow.'});
+  if(lit===18)$('#cc').textContent='18 / 18 ✦'});
 /* countdown */
 const target=new Date('2026-12-21T00:00:00+05:30').getTime();let lastSec=-1;
 function tick(){let d=Math.max(0,target-Date.now());
-  if(!d)$('#ct').innerHTML='Happy <i>birthday.</i>';
+  if(!d)$('#ct').innerHTML='<i>18!</i>';
   const s=Math.floor(d/1000);
   const pad=n=>String(n).padStart(2,'0');
   $('#cd').textContent=Math.floor(s/86400);$('#ch').textContent=pad(Math.floor(s%86400/3600));
@@ -369,8 +414,8 @@ film.onclick=()=>{if(film.paused){userPaused=false;film.play().catch(()=>{})}
   else{userPaused=true;film.pause()}};
 /* cake: blow, then cut + confetti */
 let stage=0;$('#cake').onclick=()=>{const c=$('#cake');
-  if(stage===0){stage=1;c.classList.add('out');$('#cakeMsg').textContent='Wish done? Tap again.';return}
-  if(stage===1){stage=2;c.classList.add('cut');$('#cakeMsg').textContent='Happy birthday, Sonu.';
+  if(stage===0){stage=1;c.classList.add('out');$('#cakeMsg').textContent='✦ ✦ ✦';return}
+  if(stage===1){stage=2;c.classList.add('cut');$('#cakeMsg').textContent='18 ✦';
     if(reduced)return;
     const box=document.createElement('div');box.id='confetti';
     const cols=['#FF7350','#C9973F','#7350C8','#F4A9BE','#4FA98A','#FFC46B'];
