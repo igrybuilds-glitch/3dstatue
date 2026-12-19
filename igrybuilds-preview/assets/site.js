@@ -42,8 +42,8 @@ function particles(canvas,opts){
  new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop();});}).observe(canvas);
  document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});
 }
-particles(document.getElementById("heroCanvas"),{max:64,dot:"rgba(36,64,255,.55)",line:"rgba(36,64,255,.35)"});
-particles(document.getElementById("ctaCanvas"),{max:56,dot:"rgba(140,165,255,.8)",line:"rgba(140,165,255,.4)"});
+particles(document.getElementById("heroCanvas"),{max:64,dot:"rgba(16,19,24,.38)",line:"rgba(16,19,24,.18)"});
+particles(document.getElementById("ctaCanvas"),{max:56,dot:"rgba(244,244,240,.75)",line:"rgba(244,244,240,.32)"});
 
 /* lazy 3D signature: idle + capable device only, screenshot is the poster */
 (function(){var c=document.getElementById("hero3d");if(!c||reduced)return;
@@ -151,7 +151,7 @@ if(pm&&!reduced){var ctx=pm.getContext("2d"),W=pm.width,H=pm.height,pts=[],mx=-9
  pm.addEventListener("pointermove",function(e){var r=pm.getBoundingClientRect();
   mx=(e.clientX-r.left)/r.width*W;my=(e.clientY-r.top)/r.height*H;});
  pm.addEventListener("pointerleave",function(){mx=-999;my=-999;});
- function pframe(){if(!run)return;ctx.clearRect(0,0,W,H);ctx.fillStyle="#8CA5FF";
+ function pframe(){if(!run)return;ctx.clearRect(0,0,W,H);ctx.fillStyle="#F4F4F0";
   pts.forEach(function(p){var dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
    if(d2<5200){p.vx+=dx/d2*26;p.vy+=dy/d2*26;}
    p.vx+=(p.hx-p.x)*.045;p.vy+=(p.hy-p.y)*.045;p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
@@ -162,7 +162,7 @@ if(pm&&!reduced){var ctx=pm.getContext("2d"),W=pm.width,H=pm.height,pts=[],mx=-9
 document.querySelectorAll(".ascii-canvas").forEach(function(cv){
  var ctx=cv.getContext("2d"),chars=" .:-=+*#%@",run=false,t=0;
  function aframe(){if(!run)return;t+=.045;ctx.fillStyle="#0D0F13";ctx.fillRect(0,0,cv.width,cv.height);
-  ctx.font="13px monospace";ctx.fillStyle="#8CA5FF";
+  ctx.font="13px monospace";ctx.fillStyle="#C9CEDA";
   for(var y=0;y<22;y++)for(var x=0;x<72;x++){
    var v=Math.sin(x*.16+t)+Math.cos(y*.34-t*1.3)+Math.sin((x+y)*.09+t*.6);
    var ci=Math.max(0,Math.min(chars.length-1,Math.floor((v+3)/6*chars.length)));
