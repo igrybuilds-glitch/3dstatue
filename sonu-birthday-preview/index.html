@@ -374,6 +374,16 @@ h2{will-change:transform}.bts .archb.trail{filter:brightness(1.18)}/* v9.1 orbit
 @keyframes orbwave{40%{transform:translateY(-16px)}}
 @media(prefers-reduced-motion:reduce){.balloon,.orbs.wave .orb7{animation:none}}
 #popcount,#orbcount{margin-top:26px}
+
+/* v10.1 party polish */
+#party{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:46;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,247,234,.85);background:linear-gradient(135deg,var(--coral),var(--pur));color:#fff;font-size:22px;box-shadow:0 10px 28px rgba(116,28,59,.35);cursor:pointer;transition:transform .3s var(--e)}
+#party:active{transform:scale(.9)}#party.on{animation:partyPulse 1s var(--e) infinite}
+@keyframes partyPulse{50%{transform:scale(1.12) rotate(8deg)}}
+.hero h1,.bot h1{background:linear-gradient(100deg,currentColor 40%,var(--gold2) 50%,currentColor 60%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 4.5s var(--e2) infinite}
+@keyframes shimmer{0%{background-position:120% 0}100%{background-position:-120% 0}}
+body.party .arch img{animation:partyZoom 3s var(--e) infinite alternate}
+@keyframes partyZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){#party.on,.hero h1,.bot h1,body.party .arch img{animation:none}}
 </style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
 
 <div id="entry">
@@ -821,4 +831,17 @@ $$('.mosaic figure').forEach(fig=>{let tm=null;fig.addEventListener('pointerdown
   box.appendChild(b)}
  addEventListener('pointerup',()=>down=false,{passive:true});
  $('#purple-sec h2').addEventListener('dblclick',()=>{n=0;$('#orbcount').textContent='0 / 7';$$('.orb7').forEach(b=>b.classList.remove('on'))})})();
-</script><!-- v10 --></body></html>
+
+/* v10.1: midnight fireworks + party mode + entry celebration */
+(()=>{const target=new Date('2026-12-21T00:00:00+05:30').getTime();
+const fireworks=n=>{if(reduced)return;for(let i=0;i<n;i++)setTimeout(()=>burstAt(innerWidth*(.12+.76*Math.random()),innerHeight*(.18+.4*Math.random()),18),i*220)};
+let celebrated=false;
+const checkMidnight=()=>{if(!celebrated&&Date.now()>=target){celebrated=true;document.title='SONU — 18 ✦';fireworks(9)}};
+checkMidnight();setInterval(checkMidnight,1000);
+const seal=$('#seal');if(seal)seal.addEventListener('click',()=>setTimeout(()=>fireworks(6),650));
+const btn=document.createElement('button');btn.id='party';btn.textContent='✦';btn.setAttribute('aria-label','Party mode');document.body.appendChild(btn);
+let iv=null;btn.onclick=e=>{e.stopPropagation();const on=document.body.classList.toggle('party');btn.classList.toggle('on',on);
+ if(on){fireworks(5);iv=setInterval(()=>fireworks(2),2600)}else{clearInterval(iv);iv=null}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&iv){clearInterval(iv);iv=null;document.body.classList.remove('party');btn.classList.remove('on')}});
+})();
+</script><!-- v10.1 --></body></html>
