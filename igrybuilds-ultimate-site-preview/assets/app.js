@@ -246,4 +246,88 @@ if(canvas&&stage){
   }
  }
 }
+
+/* ===== MICRO-INTERACTIONS 11 — enhancement layer (no deps) ===== */
+(function(){
+ var fine=matchMedia('(pointer:fine)').matches;
+ /* 1 arrow relay: wrap trailing → in .btn */
+ document.querySelectorAll('.btn').forEach(function(b){
+   b.childNodes.forEach(function(n){
+     if(n.nodeType===3&&n.textContent.indexOf('→')>-1){
+       var s=document.createElement('span');s.className='mi-arrow';s.setAttribute('aria-hidden','true');
+       s.innerHTML='<i>→</i><i>→</i>';
+       n.textContent=n.textContent.replace('→','').replace(/\s+$/,'');
+       b.appendChild(s);
+     }});
+   if(!b.classList.contains('ghost'))b.classList.add('mi-fill');
+ });
+ /* 2 letter roll + 10 pen underline on main nav */
+ document.querySelectorAll('nav.main>a').forEach(function(a){
+   var t=a.textContent.trim();if(!t||t.length>14)return;
+   a.setAttribute('aria-label',t);a.classList.add('mi-pen');
+   var roll=document.createElement('span');roll.className='mi-roll';roll.setAttribute('aria-hidden','true');
+   t.split('').forEach(function(c,i){
+     var s=document.createElement('span');s.className='lr';s.style.setProperty('--i',i);
+     s.setAttribute('data-c',c===' '?'\u00a0':c);s.textContent=c===' '?'\u00a0':c;roll.appendChild(s);});
+   a.textContent='';a.appendChild(roll);
+   a.insertAdjacentHTML('beforeend','<svg class="pen" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M1 5 Q 30 1 55 4 T 99 3"/></svg>');
+ });
+ /* 4 tracing outline on demo + ghost buttons */
+ document.querySelectorAll('.mi-trace').forEach(function(el){
+   el.insertAdjacentHTML('beforeend','<svg class="trace" aria-hidden="true"><rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" pathLength="100"/></svg>');
+ });
+ /* 5 lift and tilt on cards */
+ if(fine&&!reduced){
+   document.querySelectorAll('.project,.mi-cell,.flow>div').forEach(function(c){
+     c.classList.add('mi-tilt');
+     c.addEventListener('pointermove',function(e){
+       var r=c.getBoundingClientRect();
+       var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+       c.classList.add('tilting');
+       c.style.transform='perspective(900px) translateY(-8px) rotateX('+(-y*7)+'deg) rotateY('+(x*9)+'deg)';
+     });
+     c.addEventListener('pointerleave',function(){c.classList.remove('tilting');c.style.transform='';});
+   });
+ }
+ /* 7 button becomes Sent (quote form + demo) */
+ var form=document.getElementById('quote-form');
+ if(form){form.addEventListener('submit',function(){
+   var b=form.querySelector('button[type="submit"]');
+   if(b&&form.checkValidity()){setTimeout(function(){
+     b.classList.add('mi-sent');
+     b.innerHTML='<span class="sent-check">✓</span> Sent — WhatsApp opened';
+   },350);}
+ });}
+ document.querySelectorAll('[data-mi-sent]').forEach(function(b){
+   b.addEventListener('click',function(){
+     if(b.classList.contains('mi-sent'))return;
+     var old=b.innerHTML;b.classList.add('mi-sent');
+     b.innerHTML='<span class="sent-check">✓</span> Sent';
+     setTimeout(function(){b.classList.remove('mi-sent');b.innerHTML=old;},2600);
+   });
+ });
+ /* 8 selection hop */
+ document.querySelectorAll('.mi-hopwrap').forEach(function(w){
+   var hop=document.createElement('span');hop.className='mi-hop';w.prepend(hop);
+   var btns=[].slice.call(w.querySelectorAll('button'));
+   function move(b){hop.style.width=b.offsetWidth+'px';
+     hop.style.transform='translateX('+b.offsetLeft+'px)';
+     btns.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});}
+   btns.forEach(function(b){b.addEventListener('click',function(){move(b);});});
+   if(btns.length)requestAnimationFrame(function(){move(btns[0]);});
+ });
+ /* 11 cursor ring, desktop only */
+ if(fine&&!reduced){
+   var ring=document.createElement('div');ring.className='mi-ring';ring.setAttribute('aria-hidden','true');
+   document.body.appendChild(ring);
+   var rx=innerWidth/2,ry=innerHeight/2,tx=rx,ty=ry;
+   addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;ring.classList.add('on');},{passive:true});
+   document.addEventListener('pointerover',function(e){
+     ring.classList.toggle('big',!!e.target.closest('a,button,summary,.project,.mi-cell'));
+   });
+   (function loop(){rx+=(tx-rx)*.16;ry+=(ty-ry)*.16;
+     ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+ }
+})();
+
 })();

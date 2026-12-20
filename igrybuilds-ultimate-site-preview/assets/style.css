@@ -367,3 +367,74 @@ body{padding-bottom:54px}}
 }
 .chat .dots{color:var(--teal2);letter-spacing:.3em;animation:dotPulse 1s ease-in-out infinite}
 @keyframes dotPulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* ===== MICRO-INTERACTIONS 11 (named library, 21 Dec 2026) =====
+   Springs approximated with cubic-bezier overshoot; transform/opacity only. */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--spring-soft:cubic-bezier(.22,1.4,.36,1)}
+/* 1 arrow relay: arrow exits right, twin enters from left */
+.mi-arrow{display:inline-block;position:relative;overflow:hidden;vertical-align:baseline;width:1.2em;height:1.05em;font-size:16px;line-height:1.05em}
+.mi-arrow i{position:absolute;inset:0;font-style:normal;transition:transform .45s var(--spring)}
+.mi-arrow i+i{transform:translateX(-130%)}
+a:hover .mi-arrow i,button:hover .mi-arrow i,a:focus-visible .mi-arrow i{transform:translateX(130%)}
+a:hover .mi-arrow i+i,button:hover .mi-arrow i+i,a:focus-visible .mi-arrow i+i{transform:translateX(0)}
+/* 2 letter roll: each letter rolls up, staggered */
+.mi-roll{display:inline-block;overflow:hidden;vertical-align:bottom}
+.mi-roll .lr{display:inline-block;position:relative;transition:transform .5s var(--spring);transition-delay:calc(var(--i)*28ms)}
+.mi-roll .lr::after{content:attr(data-c);position:absolute;left:0;top:100%;color:var(--marigold)}
+a:hover .mi-roll .lr,a:focus-visible .mi-roll .lr{transform:translateY(-100%)}
+/* 3 square fill: fill rises from bottom edge */
+.mi-fill{position:relative;isolation:isolate;overflow:hidden}
+.mi-fill::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--spring-soft);z-index:-1}
+.mi-fill:hover::before,.mi-fill:focus-visible::before{transform:scaleY(1)}
+.mi-fill:hover,.mi-fill:focus-visible{color:var(--bone)}
+.btn.ghost.mi-fill::before{background:var(--marigold)}
+.btn.ghost.mi-fill:hover{color:var(--ink)}
+/* 4 tracing outline: border traces around on hover (SVG rect via JS class, CSS fallback) */
+.mi-trace{position:relative}
+.mi-trace svg.trace{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);pointer-events:none;overflow:visible}
+.mi-trace svg.trace rect{fill:none;stroke:var(--marigold);stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .7s var(--spring-soft)}
+.mi-trace:hover svg.trace rect,.mi-trace:focus-visible svg.trace rect{stroke-dashoffset:0}
+/* 5 lift and tilt (JS pointer, spring return via transition) */
+.mi-tilt{transition:transform .5s var(--spring-soft);will-change:transform;transform-style:preserve-3d}
+.mi-tilt.tilting{transition:transform .12s ease-out}
+/* 6 closing brackets: [ ] close in around label */
+.mi-brackets{position:relative;padding:0 .55em}
+.mi-brackets::before,.mi-brackets::after{position:absolute;top:50%;color:var(--marigold);font-weight:900;transition:transform .4s var(--spring),opacity .3s;opacity:0}
+.mi-brackets::before{content:"[";left:0;transform:translate(-10px,-50%)}
+.mi-brackets::after{content:"]";right:0;transform:translate(10px,-50%)}
+.mi-brackets:hover::before,.mi-brackets:focus-visible::before,.mi-brackets.active::before{opacity:1;transform:translate(0,-50%)}
+.mi-brackets:hover::after,.mi-brackets:focus-visible::after,.mi-brackets.active::after{opacity:1;transform:translate(0,-50%)}
+/* 7 button becomes Sent */
+.btn.mi-sent{background:var(--teal2)!important;border-color:var(--teal2)!important;color:#fff!important;pointer-events:none}
+.btn .sent-check{display:inline-block;transform:scale(0);transition:transform .45s var(--spring)}
+.btn.mi-sent .sent-check{transform:scale(1)}
+/* 8 selection hop: active pill hops between options (JS FLIP) */
+.mi-hopwrap{position:relative;display:inline-flex;gap:6px}
+.mi-hop{position:absolute;top:0;left:0;height:100%;background:var(--marigold);z-index:0;transition:transform .5s var(--spring),width .5s var(--spring)}
+.mi-hopwrap button{position:relative;z-index:1;background:none;border:1px solid var(--line);color:var(--bone);padding:12px 20px;font:inherit;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;cursor:pointer;transition:color .3s}
+.mi-hopwrap button.on{color:var(--ink);border-color:var(--marigold)}
+/* 9 plus to cross (FAQ) */
+.qa summary::after{content:"";width:18px;height:18px;flex:none;margin-top:8px;background:
+ linear-gradient(var(--marigold),var(--marigold)) center/100% 3px no-repeat,
+ linear-gradient(var(--marigold),var(--marigold)) center/3px 100% no-repeat;
+ transition:transform .45s var(--spring)}
+.qa details[open] summary::after{content:"";transform:rotate(135deg)}
+.bone .qa summary::after{background:linear-gradient(var(--verm),var(--verm)) center/100% 3px no-repeat,linear-gradient(var(--verm),var(--verm)) center/3px 100% no-repeat}
+/* 10 pen underline: hand-drawn stroke draws in */
+.mi-pen{position:relative}
+.mi-pen svg.pen{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:8px;overflow:visible;pointer-events:none}
+.mi-pen svg.pen path{fill:none;stroke:var(--marigold);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .55s var(--spring-soft)}
+.mi-pen:hover svg.pen path,.mi-pen:focus-visible svg.pen path{stroke-dashoffset:0}
+/* 11 cursor ring (desktop pointer-fine only, JS) */
+.mi-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:2px solid var(--marigold);border-radius:50%;pointer-events:none;z-index:300;opacity:0;transform:translate(-50%,-50%);transition:width .3s var(--spring),height .3s var(--spring),opacity .3s,background .3s}
+.mi-ring.on{opacity:.9}.mi-ring.big{width:64px;height:64px;background:rgba(232,160,32,.12)}
+/* demo page */
+.mi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.mi-cell{border:1px solid var(--line);background:var(--ink2);padding:34px 28px;min-height:190px;display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.mi-cell h3{font-size:22px;text-transform:uppercase}.mi-cell h3 em{color:var(--marigold);text-transform:none}
+.mi-cell p{color:var(--muted);font-size:15px}
+.mi-cell .stage-x{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px}
+@media (prefers-reduced-motion:reduce){
+ .mi-arrow i,.mi-roll .lr,.mi-fill::before,.mi-trace svg.trace rect,.mi-tilt,.mi-brackets::before,.mi-brackets::after,.btn .sent-check,.mi-hop,.qa summary::after,.mi-pen svg.pen path,.mi-ring{transition:none!important;animation:none!important}
+ .mi-ring{display:none}
+}
