@@ -300,7 +300,7 @@ section.off *{animation-play-state:paused!important}
 .marq{cursor:pointer}.marq.fast div{animation-duration:5s}
 .ps{cursor:pointer}.ps.pop{transform:scale(1.12)}
 .card img{cursor:pointer}
-/* v8.6 drag-tilt + heading pop + final arrival, zero new copy */
+/* v8.7 drag-tilt + heading pop + final arrival, zero new copy */
 .hero .arch{perspective:900px}
 .hero .arch img{transition:transform .35s var(--e);will-change:transform}
 .hero .arch.dragging img{transition:none}
@@ -309,7 +309,7 @@ h2.pop{animation:h2pop .65s var(--e)}
 @keyframes h2pop{0%,100%{transform:scale(1) rotate(0)}40%{transform:scale(1.06) rotate(-1.2deg)}}
 .final.arrived .archf{animation:finalArrive 1.1s var(--e)}
 @keyframes finalArrive{0%{transform:scale(.96)}45%{transform:scale(1.04) rotate(-.8deg)}100%{transform:scale(1)}}
-/* v8.6 film scrub + tile flip + mosaic tilt, zero new copy */
+/* v8.7 film scrub + tile flip + mosaic tilt, zero new copy */
 .grid div{cursor:pointer;transition:transform .5s var(--e)}
 .grid div.flip{transform:rotateY(360deg) scale(1.05)}
 .mosaic figure{transition:transform .35s var(--e)}
@@ -317,6 +317,7 @@ h2.pop{animation:h2pop .65s var(--e)}
 .filmwrap{cursor:ew-resize;touch-action:pan-y}
 @media(prefers-reduced-motion:reduce){.burst{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
+.spin18{animation:spin18 .9s cubic-bezier(.2,.8,.2,1)}@keyframes spin18{50%{transform:rotateY(180deg) scale(1.08)}}
 </style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
 
 <div id="entry">
@@ -616,7 +617,7 @@ dots.forEach((d,i)=>d.addEventListener('click',e=>{burstAt(e.clientX,e.clientY,5
  else{last=now;lastCard=c}},{passive:true}))})();
 (()=>{const ps=$('.ps');ps.addEventListener('click',e=>{burstAt(e.clientX,e.clientY,12);
  ps.classList.add('pop');setTimeout(()=>ps.classList.remove('pop'),450)})})();
-/* v8.6 hero drag-tilt + heading tap + final arrival burst */
+/* v8.7 hero drag-tilt + heading tap + final arrival burst */
 (()=>{if(reduced)return;const arch=$('.hero .arch'),img=arch.querySelector('img');let down=false;
  const tilt=e=>{const r=arch.getBoundingClientRect();
   const x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))-.5;
@@ -635,7 +636,7 @@ $$('h2').forEach(h=>h.addEventListener('click',e=>{burstAt(e.clientX,e.clientY,1
   setTimeout(()=>burstAt(innerWidth*.25,innerHeight*.55,8),300);
   setTimeout(()=>burstAt(innerWidth*.75,innerHeight*.55,8),600)}),
  {threshold:[.45]}).observe(fin)})();
-/* v8.6 film drag-scrub + countdown tile flip + mosaic tilt */
+/* v8.7 film drag-scrub + countdown tile flip + mosaic tilt */
 (()=>{const f=$('#film'),w=$('.filmwrap');let sx=null,st=0;
  w.addEventListener('pointerdown',e=>{sx=e.clientX;st=f.currentTime||0},{passive:true});
  w.addEventListener('pointermove',e=>{if(sx===null||!f.duration)return;
@@ -648,4 +649,12 @@ $$('.grid div').forEach(t=>t.addEventListener('click',()=>{
 $$('.mosaic figure').forEach(fig=>{
  fig.addEventListener('pointerdown',()=>fig.classList.add('tilt'),{passive:true});
  ['pointerup','pointerleave','pointercancel'].forEach(ev=>fig.addEventListener(ev,()=>fig.classList.remove('tilt'),{passive:true}))});
+/* v8.7 hero 18 tap-spin + BTS drag-tilt + countdown hold burst */
+(()=>{const n=$('.hero .big18')||$('.hero h1');if(n)n.addEventListener('click',e=>{burstAt(e.clientX,e.clientY,14);n.classList.remove('spin18');void n.offsetWidth;n.classList.add('spin18');setTimeout(()=>n.classList.remove('spin18'),950)})})();
+(()=>{if(reduced)return;const a=$('.bts .archb'),img=a&&a.querySelector('img');if(!a||!img)return;let down=false;
+ const tilt=e=>{const r=a.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))-.5,y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))-.5;img.style.transform=`scale(1.07) rotateY(${(x*12).toFixed(1)}deg) rotateX(${(-y*9).toFixed(1)}deg)`};
+ a.addEventListener('pointerdown',e=>{down=true;tilt(e)},{passive:true});
+ a.addEventListener('pointermove',e=>{if(down)tilt(e)},{passive:true});
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>a.addEventListener(ev,()=>{down=false;img.style.transform=''},{passive:true}))})();
+$$('.grid div').forEach(t=>{let tm=null;t.addEventListener('pointerdown',e=>{tm=setTimeout(()=>burstAt(e.clientX,e.clientY,16),520)},{passive:true});['pointerup','pointerleave','pointercancel'].forEach(ev=>t.addEventListener(ev,()=>clearTimeout(tm),{passive:true}))});
 </script></body></html>
