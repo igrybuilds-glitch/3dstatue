@@ -318,6 +318,9 @@ h2.pop{animation:h2pop .65s var(--e)}
 @media(prefers-reduced-motion:reduce){.burst{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
 .spin18{animation:spin18 .9s cubic-bezier(.2,.8,.2,1)}@keyframes spin18{50%{transform:rotateY(180deg) scale(1.08)}}
+/* v8.8 double-tap burst + gallery drag + seal wiggle, zero new copy */
+#seal.wiggle{animation:sealWig .6s var(--e)}@keyframes sealWig{25%{transform:rotate(-7deg) scale(1.08)}60%{transform:rotate(6deg) scale(1.05)}}
+.gallery .strip{cursor:grab}.gallery .strip.dragging{cursor:grabbing;scroll-snap-type:none}
 </style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
 
 <div id="entry">
@@ -657,4 +660,8 @@ $$('.mosaic figure').forEach(fig=>{
  a.addEventListener('pointermove',e=>{if(down)tilt(e)},{passive:true});
  ['pointerup','pointercancel','pointerleave'].forEach(ev=>a.addEventListener(ev,()=>{down=false;img.style.transform=''},{passive:true}))})();
 $$('.grid div').forEach(t=>{let tm=null;t.addEventListener('pointerdown',e=>{tm=setTimeout(()=>burstAt(e.clientX,e.clientY,16),520)},{passive:true});['pointerup','pointerleave','pointercancel'].forEach(ev=>t.addEventListener(ev,()=>clearTimeout(tm),{passive:true}))});
+/* v8.8 double-tap mega burst + gallery mouse-drag + seal wiggle */
+(()=>{let last=0;addEventListener('pointerup',e=>{const now=Date.now();if(now-last<320&&!e.target.closest('#lightbox,button')){burstAt(e.clientX,e.clientY,22)}last=now},{passive:true})})();
+(()=>{const st=$('.gallery .strip');if(!st)return;let down=false,sx=0,sl=0;st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=st.scrollLeft;st.classList.add('dragging')});addEventListener('pointermove',e=>{if(down)st.scrollLeft=sl-(e.clientX-sx)},{passive:true});['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{down=false;st.classList.remove('dragging')},{passive:true}))})();
+(()=>{const seal=$('#seal');if(seal)seal.addEventListener('pointerenter',()=>{seal.classList.remove('wiggle');void seal.offsetWidth;seal.classList.add('wiggle')})})();
 </script></body></html>
