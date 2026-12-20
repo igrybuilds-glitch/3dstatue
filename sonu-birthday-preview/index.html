@@ -275,6 +275,17 @@ section.off *{animation-play-state:paused!important}
 .ps{transition:opacity .85s var(--e),transform .45s var(--e)}
 .final.held .ps{transform:scale(1.07)}
 .strip{scroll-snap-type:x mandatory}.card{scroll-snap-align:center}
+/* v8.2 interactive polish, zero new copy */
+.cue{display:flex;gap:8px;justify-content:center;margin:44px auto 0;background:none;border:0;cursor:pointer;padding:14px 22px}
+.cue i{width:9px;height:9px;border-radius:50%;background:var(--coral);animation:cueDot 1.5s ease-in-out infinite}
+.cue i:nth-child(2){background:var(--peach);animation-delay:.18s}.cue i:nth-child(3){background:var(--pur);animation-delay:.36s}
+@keyframes cueDot{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(9px);opacity:1}}
+#stars i::after{content:"";position:absolute;inset:-16px}
+#lightbox .dots{position:absolute;bottom:26px;left:0;right:0;display:flex;gap:9px;justify-content:center}
+#lightbox .dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ivory);transition:transform .3s var(--e),background .3s}
+#lightbox .dots i.on{background:var(--peach);transform:scale(1.4)}
+.cake{touch-action:pan-y}
+.film video{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.burst{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
 </style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
@@ -304,6 +315,7 @@ section.off *{animation-play-state:paused!important}
     </div>
   </div>
   <div class="name rv d1" id="heroName">Sonu</div><div class="n18 rv d2">18</div>
+  <button class="cue rv d3" id="cue" aria-label="21.12"><i></i><i></i><i></i></button>
   
   
 </div></section>
@@ -525,4 +537,30 @@ arch.addEventListener('pointerdown',e=>{fired=false;fin.classList.add('held');
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>arch.addEventListener(ev,()=>{
  clearTimeout(holdT);if(!fired)fin.classList.remove('held')},{passive:true}));
 })();
+/* v8.2 cue + lightbox swipe + cake drag + film double-tap */
+$('#cue').addEventListener('click',e=>{burstAt(e.clientX,e.clientY,7);
+ $('#count').scrollIntoView({behavior:reduced?'auto':'smooth'})});
+(()=>{const imgs=$$('.mosaic figure img');let idx=0,sx=null,suppress=0;
+ const dots=document.createElement('div');dots.className='dots';dots.setAttribute('aria-hidden','true');
+ imgs.forEach(()=>dots.appendChild(document.createElement('i')));lb.appendChild(dots);
+ const show=i=>{idx=(i+imgs.length)%imgs.length;lbImg.src=imgs[idx].src;
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===idx))};
+ imgs.forEach((img,i)=>img.parentElement.addEventListener('click',()=>show(i)));
+ lb.addEventListener('pointerdown',e=>sx=e.clientX,{passive:true});
+ lb.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;
+  if(Math.abs(dx)>42){suppress=Date.now()+350;show(idx+(dx<0?1:-1));burstAt(e.clientX,e.clientY,5)}},{passive:true});
+ lb.addEventListener('click',e=>{if(Date.now()<suppress){e.stopImmediatePropagation();e.preventDefault()}},true);
+ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+  if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1);
+  if(e.key==='Escape')lb.classList.remove('on')});
+})();
+(()=>{let sx=null;const cake=$('#cake');
+ cake.addEventListener('pointerdown',e=>sx=e.clientX,{passive:true});
+ cake.addEventListener('pointermove',e=>{if(sx===null||stage!==1)return;
+  if(Math.abs(e.clientX-sx)>72){sx=null;cake.click();burstAt(e.clientX,e.clientY,10)}},{passive:true});
+ ['pointerup','pointercancel'].forEach(ev=>cake.addEventListener(ev,()=>sx=null,{passive:true}));
+})();
+(()=>{let last=0;film.addEventListener('pointerup',e=>{const now=Date.now();
+ if(now-last<320&&film.duration){film.currentTime=Math.min(film.duration-.1,film.currentTime+5);
+  burstAt(e.clientX,e.clientY,6);last=0}else last=now},{passive:true})})();
 </script></body></html>
