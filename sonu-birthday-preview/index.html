@@ -331,6 +331,10 @@ h2{will-change:transform}.bts .archb.trail{filter:brightness(1.18)}/* v9.1 orbit
 #final.sweep .archf{animation:sweepPulse .7s ease}
 @keyframes sweepPulse{40%{transform:scale(1.035) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.grid div .ripple{display:none}#final.sweep .archf{animation:none}}
+/* v9.2 drag sparkle trail + mosaic shuffle + countdown wave, zero new copy */
+.mosaic figure.shuffle{animation:shufflePop .55s var(--e)}@keyframes shufflePop{40%{transform:scale(1.07) rotate(2deg)}}
+.grid div.wave{animation:tileWave .6s var(--e)}@keyframes tileWave{40%{transform:translateY(-14px) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.mosaic figure.shuffle,.grid div.wave{animation:none}}
 </style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
 
 <div id="entry">
@@ -696,4 +700,17 @@ $$('.mosaic figure').forEach(fig=>{let tm=null;fig.addEventListener('pointerdown
    setTimeout(()=>fin.classList.remove('sweep'),750)}},{passive:true})})();
 (()=>{const tiles=$$('.grid div');const sec=tiles[3];if(!sec)return;
  sec.addEventListener('click',()=>{const r=document.createElement('i');r.className='ripple';sec.appendChild(r);setTimeout(()=>r.remove(),700)})})();
+/* v9.2 interactive: drag sparkle trail, mosaic heading shuffle, countdown double-tap wave */
+(()=>{if(reduced)return;let down=false,last=0;
+ addEventListener('pointerdown',e=>{down=true;last=0},{passive:true});
+ addEventListener('pointermove',e=>{if(!down||e.target.closest('#lightbox'))return;const now=Date.now();if(now-last<90)return;last=now;burstAt(e.clientX,e.clientY,3)},{passive:true});
+ ['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>down=false,{passive:true}))})();
+(()=>{const sec=$('#gallery');if(!sec)return;const h=sec.querySelector('h2');if(!h)return;
+ h.addEventListener('dblclick',e=>{const figs=$$('.mosaic figure');const order=figs.map(f=>f.querySelector('img').src);
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  figs.forEach((f,i)=>{f.querySelector('img').src=order[i];f.classList.remove('shuffle');void f.offsetWidth;setTimeout(()=>f.classList.add('shuffle'),i*60)});
+  burstAt(e.clientX,e.clientY,14)})})();
+(()=>{const grid=$('.grid');if(!grid)return;let n=0,tm=null;
+ grid.addEventListener('pointerup',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,650);
+  if(n>=2){n=0;$$('.grid div').forEach((t,i)=>setTimeout(()=>{t.classList.remove('wave');void t.offsetWidth;t.classList.add('wave');setTimeout(()=>t.classList.remove('wave'),650)},i*110))}},{passive:true})})();
 </script></body></html>
