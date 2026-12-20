@@ -266,6 +266,15 @@ h2{animation:h2sway 6s ease-in-out infinite alternate;transform-origin:left cent
 .grid div:active{transform:scale(.94)}
 .candles{touch-action:pan-y}
 section.off *{animation-play-state:paused!important}
+
+/* v8.1 scroll-scrub + final hold, transform/opacity only */
+.hero.scrub .n18{animation:none}
+.count.scrub h2,.count.scrub .grid div{animation:none}
+.final .archf{transition:transform .5s var(--e)}
+.final.held .archf{transform:scale(1.035)}
+.ps{transition:opacity .85s var(--e),transform .45s var(--e)}
+.final.held .ps{transform:scale(1.07)}
+.strip{scroll-snap-type:x mandatory}.card{scroll-snap-align:center}
 @media(prefers-reduced-motion:reduce){.burst{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
 </style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
@@ -491,4 +500,29 @@ secs.forEach(sec=>new IntersectionObserver(es=>es.forEach(e=>sec.classList.toggl
 let startY=null;const entryEl=$('#entry');
 if(entryEl){entryEl.addEventListener('pointerdown',e=>startY=e.clientY,{passive:true});
 entryEl.addEventListener('pointerup',e=>{if(startY!==null&&startY-e.clientY>55)openSite();startY=null},{passive:true})}
+
+/* v8.1 hero duet + countdown fan + final hold */
+(()=>{if(reduced)return;const hero=$('.hero'),count=$('.count'),tiles=$$('.grid div');
+hero.classList.add('scrub');count.classList.add('scrub');
+let tick=false;const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const scrub=()=>{tick=false;const y=scrollY,vh=innerHeight,hh=hero.offsetHeight;
+ if(y<hh+80){const p=clamp(y/(hh*.85),0,1);
+  $('.hero .arch').style.transform=`translateY(${(p*18).toFixed(1)}px)`;
+  $('#heroName').style.transform=`translateY(${(-p*34).toFixed(1)}px)`;
+  $('.n18').style.transform=`translateY(${(-p*58).toFixed(1)}px) rotate(${(-1.5+p*3).toFixed(2)}deg)`;
+  $('.orbit').style.transform=`rotate(${(p*46).toFixed(1)}deg)`}
+ const p=clamp((y+vh*.92-count.offsetTop)/(vh*.62),0,1),e=p*p*(3-2*p);
+ $('#ct').style.transform=`translateY(${((1-e)*26).toFixed(1)}px) scale(${(.97+.03*e).toFixed(3)})`;
+ tiles.forEach((t,i)=>t.style.transform=`translateY(${((1-e)*(44+i*10)).toFixed(1)}px) rotate(${((i-1.5)*(1-e)*3.5).toFixed(2)}deg) scale(${(.95+.05*e).toFixed(3)})`)};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(scrub)}},{passive:true});
+addEventListener('resize',scrub,{passive:true});scrub();
+/* final press-hold */
+const fin=$('#final'),arch=fin.querySelector('.archf');let holdT,fired=false;
+arch.addEventListener('contextmenu',e=>e.preventDefault());
+arch.addEventListener('pointerdown',e=>{fired=false;fin.classList.add('held');
+ holdT=setTimeout(()=>{fired=true;burstAt(innerWidth/2,innerHeight*.42,18);
+  setTimeout(()=>fin.classList.remove('held'),950)},620)},{passive:true});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>arch.addEventListener(ev,()=>{
+ clearTimeout(holdT);if(!fired)fin.classList.remove('held')},{passive:true}));
+})();
 </script></body></html>
