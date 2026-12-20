@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>IGRYbuilds — AI Consultant, Websites, Ranking &amp; Automation | Rajasthan, India</title>
+<meta name="description" content="IGRYbuilds helps ambitious businesses become the answer on Google, Maps and AI search — premium websites, ranking systems, WhatsApp automation and practical AI consulting from Rajasthan, India.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23171310%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-weight=%27bold%27 font-size=%2724%27 fill=%27%23e8a020%27 text-anchor=%27middle%27%3EIB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{
+ --bone:#efe7d8;--bone2:#e7dcc6;--ink:#171310;--teal:#0e3b36;--marigold:#e8a020;
+ --mut:#5c5347;--line:rgba(23,19,16,.16);
+ --ease:cubic-bezier(.22,1,.36,1);--ease-std:cubic-bezier(.4,0,.2,1);
+ --serif:Fraunces,Georgia,serif;--sans:Archivo,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--marigold);color:var(--ink)}
+a{color:inherit}
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:14px clamp(16px,4vw,48px);background:rgba(239,231,216,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.14em;font-size:13px}
+.logo i{font-style:normal;background:var(--ink);color:var(--marigold);width:34px;height:34px;display:grid;place-items:center;font-size:13px;letter-spacing:0}
+nav{display:flex;gap:28px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+nav a{text-decoration:none;position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--marigold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.quote{background:var(--ink);color:var(--bone);text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+ padding:13px 20px;box-shadow:4px 4px 0 var(--marigold);transition:transform .18s var(--ease-std),box-shadow .18s var(--ease-std)}
+.quote:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--marigold)}
+.quote:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--marigold)}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;padding:128px clamp(16px,4vw,48px) 40px;display:flex;flex-direction:column;justify-content:center;
+ background:
+  linear-gradient(rgba(23,19,16,.07) 1px,transparent 1px) 0 0/100% 128px,
+  linear-gradient(90deg,rgba(23,19,16,.07) 1px,transparent 1px) 0 0/128px 100%,
+  var(--bone)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1440px;width:100%;margin:0 auto}
+.kicker{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+.kicker::before{content:"";width:36px;height:2px;background:var(--marigold)}
+.kicker b{background:var(--teal);color:var(--bone);padding:4px 8px;letter-spacing:.18em}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(46px,5.9vw,92px);line-height:.98;letter-spacing:-.02em;margin:20px 0 22px}
+h1 .ans{display:block;font-style:italic;font-weight:600;color:var(--teal)}
+h1 .ans u{text-decoration:none;box-shadow:inset 0 -.14em 0 var(--marigold)}
+.lede{font-size:clamp(16px,1.6vw,20px);line-height:1.6;color:#38302a;max-width:560px;font-weight:500}
+.lede strong{color:var(--ink)}
+.cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;align-items:center}
+.btn-main{background:var(--teal);color:var(--bone);text-decoration:none;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;
+ padding:18px 28px;box-shadow:5px 5px 0 var(--ink);transition:transform .18s var(--ease-std),box-shadow .18s var(--ease-std)}
+.btn-main:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.btn-main:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn-ghost{text-decoration:none;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;padding:18px 6px;border-bottom:2px solid var(--ink);transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--teal);border-color:var(--marigold)}
+.proof{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--mut);max-width:560px}
+.proof b{color:var(--ink)}
+/* stage */
+.stage{position:relative;aspect-ratio:1/1.04;max-height:72svh;justify-self:center;width:min(100%,600px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ring{position:absolute;inset:6% 4%;border:1px solid rgba(14,59,54,.35);border-radius:50%;pointer-events:none}
+.ring.r2{inset:16% 14%;border-style:dashed;border-color:rgba(23,19,16,.25)}
+.chip{position:absolute;background:var(--ink);color:var(--bone);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+ padding:8px 12px;white-space:nowrap;box-shadow:3px 3px 0 rgba(232,160,32,.9);will-change:transform}
+.chip small{display:block;color:var(--marigold);letter-spacing:.14em;margin-top:2px;font-size:9px}
+.chip.c1{top:7%;left:-2%}.chip.c2{top:20%;right:-3%;background:var(--teal)}
+@media(max-width:900px){.chip.c2{top:31%}}
+.chip.c3{bottom:16%;left:-4%;background:var(--bone);color:var(--ink);border:1.5px solid var(--ink)}
+.chip.c3 small{color:var(--teal)}
+.chip.c4{bottom:4%;right:2%}
+.stage-fallback{position:absolute;inset:18%;border:2px solid var(--teal);transform:rotate(45deg);display:none}
+.no-webgl .stage-fallback{display:block}
+.no-webgl canvas{display:none}
+.hero-meta{max-width:1440px;width:100%;margin:44px auto 0;padding-top:16px;border-top:2px solid var(--ink);
+ display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.hero-meta span:last-child{color:var(--teal)}
+/* entry */
+.rise{opacity:0;transform:translateY(26px);animation:rise .85s var(--ease) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.28s}.d4{animation-delay:.4s}.d5{animation-delay:.52s}
+@keyframes rise{to{opacity:1;transform:none}}
+/* ---------- chapter ---------- */
+.chapter{background:var(--teal);color:var(--bone);padding:clamp(72px,10vw,128px) clamp(16px,4vw,48px)}
+.chapter-in{max-width:1440px;margin:0 auto}
+.ch-kicker{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--marigold);display:flex;gap:12px;align-items:center}
+.ch-kicker::before{content:"";width:36px;height:2px;background:var(--marigold)}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(38px,5.6vw,80px);line-height:1.02;letter-spacing:-.02em;margin:20px 0 14px;max-width:900px}
+h2 em{font-style:italic;font-weight:600;color:var(--marigold)}
+.ch-lede{max-width:640px;line-height:1.65;color:rgba(239,231,216,.82);font-size:17px}
+.feature{margin-top:56px;border:2px solid var(--marigold);padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,56px);align-items:center;background:rgba(23,19,16,.22)}
+.feature .num{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(44px,6vw,84px);color:var(--marigold);line-height:1}
+.feature h3{font-family:var(--serif);font-size:clamp(30px,4vw,52px);font-weight:900;letter-spacing:-.01em}
+.feature h3 span{color:var(--marigold)}
+.feature p{margin-top:10px;line-height:1.65;color:rgba(239,231,216,.85);max-width:620px}
+.feature .tag{writing-mode:vertical-rl;font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--marigold)}
+.rows{margin-top:0}
+.row{display:grid;grid-template-columns:88px 1fr 1.2fr auto;gap:clamp(16px,3vw,48px);align-items:center;
+ padding:34px 8px;border-bottom:1px solid rgba(239,231,216,.22);transition:background .3s var(--ease-std),transform .3s var(--ease)}
+.row:hover{background:rgba(239,231,216,.06);transform:translateX(8px)}
+.row .num{font-family:var(--serif);font-style:italic;font-weight:600;font-size:34px;color:rgba(239,231,216,.55)}
+.row h3{font-family:var(--serif);font-size:clamp(26px,3.2vw,42px);font-weight:900;letter-spacing:-.01em}
+.row p{line-height:1.6;color:rgba(239,231,216,.78);font-size:15.5px}
+.row .arr{font-size:26px;color:var(--marigold);transition:transform .3s var(--ease)}
+.row:hover .arr{transform:translateX(6px)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.on{opacity:1;transform:none}
+footer{background:var(--ink);color:var(--bone);padding:36px clamp(16px,4vw,48px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .f-logo{font-weight:800;letter-spacing:.14em;font-size:13px}
+footer p{font-size:12px;color:rgba(239,231,216,.65);letter-spacing:.06em}
+footer a{color:var(--marigold);font-weight:800;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+/* ---------- mobile ---------- */
+@media(max-width:900px){
+ nav{display:none}
+ .hero{padding-top:100px;min-height:auto}
+ .hero-grid{grid-template-columns:1fr;gap:10px}
+ .hero-copy{display:contents}
+ .kicker{order:1;font-size:10px;letter-spacing:.16em}
+ .kicker b{white-space:nowrap}
+ h1{order:2;font-size:clamp(42px,11.5vw,58px);margin:14px 0 4px}
+ .stage{order:3;width:min(80vw,400px);margin:2px auto 0}
+ .lede{order:4}.cta{order:5;margin-top:24px}.proof{order:6;margin-top:26px}
+ .feature{grid-template-columns:1fr}
+ .feature .tag{writing-mode:horizontal-tb}
+ .row{grid-template-columns:52px 1fr auto}
+ .row p{grid-column:2/4}
+ .chip.c1{left:0}.chip.c3{left:0}.chip.c2{right:0}
+}
+@media(max-width:380px){
+ .quote{padding:11px 14px}
+ .logo{letter-spacing:.08em}
+ .chip{font-size:9px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .rise,.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="#top"><i>IB</i>IGRYBUILDS</a>
+ <nav>
+  <a href="#capabilities">Capabilities</a>
+  <a href="#proof">Proof</a>
+ </nav>
+ <a class="quote" href="https://wa.me/917014257991?text=Hi%20IGRYbuilds%2C%20I%20want%20a%20quote%20for%20my%20business." target="_blank" rel="noopener">Get a Quote</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="IGRYbuilds introduction">
+ <div class="hero-grid">
+  <div class="hero-copy">
+   <p class="kicker rise d1"><b>AI Consultant</b> Web · Ranking · Automation</p>
+   <h1 class="rise d2">Your next customer is asking AI.<span class="ans">Be the <u>answer</u>.</span></h1>
+   <p class="lede rise d3">IGRYbuilds builds the <strong>premium website</strong>, the <strong>ranking system</strong> and the <strong>AI automation</strong> that make Google, Maps and AI assistants name your business first — from Churu and Rajasthan to all of India.</p>
+   <div class="cta rise d4">
+    <a class="btn-main" href="https://wa.me/917014257991?text=Hi%20IGRYbuilds%2C%20I%20want%20a%20quote%20for%20my%20business." target="_blank" rel="noopener">Get a Quote →</a>
+    <a class="btn-ghost" href="#capabilities">See capabilities</a>
+   </div>
+   <p class="proof rise d5" id="proof">Proof, not promises: <b>Our client ranks #1 in Ajmer on multiple keywords.</b></p>
+  </div>
+  <div class="stage rise d3" id="stage" aria-hidden="true">
+   <div class="ring"></div><div class="ring r2"></div>
+   <canvas id="gl"></canvas>
+   <div class="stage-fallback"></div>
+   <div class="chip c1" data-depth="14">AI Answer<small>ChatGPT · Gemini · AI Overview</small></div>
+   <div class="chip c2" data-depth="22">Google Maps<small>Local visibility</small></div>
+   <div class="chip c3" data-depth="10">Premium Website<small>Fast · Mobile-first</small></div>
+   <div class="chip c4" data-depth="18">WhatsApp Automation<small>Replies in minutes</small></div>
+  </div>
+ </div>
+ <div class="hero-meta rise d5">
+  <span>Churu · Rajasthan · Ajmer · Jaipur → India</span>
+  <span>Scroll — the four systems ↓</span>
+ </div>
+</section>
+
+<section class="chapter" id="capabilities" aria-label="Capabilities">
+ <div class="chapter-in">
+  <p class="ch-kicker reveal">Capabilities</p>
+  <h2 class="reveal">Four systems.<br><em>One growth engine.</em></h2>
+  <p class="ch-lede reveal">Most agencies sell one piece and leave the rest broken. We connect the website, the ranking, the follow-up and the AI — so a search becomes a conversation, and a conversation becomes a customer.</p>
+
+  <article class="feature reveal">
+   <div class="num">01</div>
+   <div>
+    <h3>AI Consultant <span>— first, always.</span></h3>
+    <p>Practical AI set up around your real workflow: an AI receptionist that answers and books, WhatsApp and chat assistants trained on your services, and AI visibility so assistants recommend you by name. Audited first, smallest useful system first, human approval where it matters.</p>
+   </div>
+   <div class="tag">VVIP Priority</div>
+  </article>
+
+  <div class="rows">
+   <article class="row reveal">
+    <div class="num">02</div><h3>Web Development</h3>
+    <p>A premium multi-page website that loads fast on the phones your customers own, reads clearly, and makes the next step obvious — rankable from day one, not bolted on later.</p>
+    <div class="arr">→</div>
+   </article>
+   <article class="row reveal">
+    <div class="num">03</div><h3>Automation</h3>
+    <p>WhatsApp follow-up, booking, reminders and lead routing that reply in minutes, not hours — while you run the business. Real questions still reach a human, with full context.</p>
+    <div class="arr">→</div>
+   </article>
+   <article class="row reveal">
+    <div class="num">04</div><h3>Ranking / Organic Growth</h3>
+    <p>SEO, AEO, GEO and Google Business Profile work across Google Search, Maps and AI answers. Verified positions reported honestly — engines decide, we do the work.</p>
+    <div class="arr">→</div>
+   </article>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <span class="f-logo">IB — IGRYBUILDS</span>
+ <p>Ratangarh, Churu, Rajasthan · Serving India &amp; online · Prototype preview — full website after approval</p>
+ <a href="https://wa.me/917014257991?text=Hi%20IGRYbuilds%2C%20I%20want%20a%20quote%20for%20my%20business." target="_blank" rel="noopener">Get a Quote →</a>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}});},{threshold:.14});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+
+/* ---------- WebGL sculptural monolith: wireframe icosphere + answer nodes ---------- */
+var stage=document.getElementById("stage"),canvas=document.getElementById("gl");
+var gl=canvas.getContext("webgl",{alpha:true,antialias:true});
+if(!gl){document.body.classList.add("no-webgl");return;}
+
+function icosphere(sub){
+ var t=(1+Math.sqrt(5))/2,verts=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+ var faces=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+ function norm(v){var l=Math.hypot(v[0],v[1],v[2]);return[v[0]/l,v[1]/l,v[2]/l];}
+ verts=verts.map(norm);
+ for(var s=0;s<sub;s++){
+  var cache={},nf=[];
+  function mid(a,b){var k=a<b?a+"_"+b:b+"_"+a;if(cache[k]!==undefined)return cache[k];
+   var m=norm([(verts[a][0]+verts[b][0])/2,(verts[a][1]+verts[b][1])/2,(verts[a][2]+verts[b][2])/2]);
+   verts.push(m);cache[k]=verts.length-1;return cache[k];}
+  faces.forEach(function(f){var a=mid(f[0],f[1]),b=mid(f[1],f[2]),c=mid(f[2],f[0]);
+   nf.push([f[0],a,c],[f[1],b,a],[f[2],c,b],[a,b,c]);});
+  faces=nf;
+ }
+ var edges={},lines=[];
+ faces.forEach(function(f){[[f[0],f[1]],[f[1],f[2]],[f[2],f[0]]].forEach(function(e){
+  var k=e[0]<e[1]?e[0]+"_"+e[1]:e[1]+"_"+e[0];if(!edges[k]){edges[k]=1;lines.push(e[0],e[1]);}});});
+ var tris=[];faces.forEach(function(f){tris.push(f[0],f[1],f[2]);});
+ return{verts:verts,lines:lines,tris:tris};
+}
+var geo=icosphere(window.innerWidth<700?1:3);
+var pos=new Float32Array(geo.verts.length*3);
+geo.verts.forEach(function(v,i){pos.set(v,i*3);});
+/* elongate into a monolith */
+for(var i=0;i<pos.length;i+=3){pos[i]*=.9;pos[i+1]*=1.1;pos[i+2]*=.9;}
+
+var vs="attribute vec3 p;uniform mat4 m;varying float z;void main(){vec4 w=m*vec4(p,1.0);z=w.z;gl_Position=vec4(w.xy*.78,w.z*.5,1.0);gl_PointSize=3.0;}";
+var fs="precision mediump float;varying float z;uniform vec3 cA;uniform vec3 cB;uniform float a;"+
+ "void main(){float t=clamp(z*.5+.5,0.0,1.0);gl_FragColor=vec4(mix(cA,cB,t),a*(0.25+0.75*t));}";
+function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+var prog=gl.createProgram();
+gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
+gl.linkProgram(prog);gl.useProgram(prog);
+var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.STATIC_DRAW);
+var loc=gl.getAttribLocation(prog,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
+var idx=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idx);
+gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(geo.lines),gl.STATIC_DRAW);
+var triIdx=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,triIdx);
+gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(geo.tris),gl.STATIC_DRAW);
+var uM=gl.getUniformLocation(prog,"m"),uA=gl.getUniformLocation(prog,"cA"),
+    uB=gl.getUniformLocation(prog,"cB"),uAlpha=gl.getUniformLocation(prog,"a");
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+
+function mat(rx,ry,scale,ty){
+ var cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry);
+ return new Float32Array([
+  cy*scale,0,-sy*scale,0,
+  sx*sy*scale,cx*scale,sx*cy*scale,0,
+  cx*sy*scale,-sx*scale,cx*cy*scale,0,
+  0,ty,0,1]);
+}
+var TEAL=[14/255,59/255,54/255],MARIGOLD=[232/255,160/255,32/255],INK=[23/255,19/255,16/255];
+function draw(rx,ry,scale,ty){
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ /* translucent sculptural volume */
+ gl.uniformMatrix4fv(uM,false,mat(rx,ry,scale,ty));
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,triIdx);
+ gl.uniform3fv(uA,TEAL);gl.uniform3fv(uB,MARIGOLD);gl.uniform1f(uAlpha,.07);
+ gl.drawElements(gl.TRIANGLES,geo.tris.length,gl.UNSIGNED_SHORT,0);
+ /* wireframe shell */
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idx);
+ gl.uniform3fv(uA,TEAL);gl.uniform3fv(uB,INK);gl.uniform1f(uAlpha,.85);
+ gl.drawElements(gl.LINES,geo.lines.length,gl.UNSIGNED_SHORT,0);
+ /* marigold core */
+ gl.uniformMatrix4fv(uM,false,mat(-rx*.7,ry*1.6,scale*.46,ty));
+ gl.uniform3fv(uA,MARIGOLD);gl.uniform3fv(uB,MARIGOLD);gl.uniform1f(uAlpha,.42);
+ gl.drawElements(gl.LINES,geo.lines.length,gl.UNSIGNED_SHORT,0);
+ gl.uniformMatrix4fv(uM,false,mat(rx,ry,scale,ty));
+ gl.uniform1f(uAlpha,.9);
+ gl.drawArrays(gl.POINTS,0,geo.verts.length);
+}
+function resize(){
+ var dpr=Math.min(window.devicePixelRatio||1,window.innerWidth<700?1.25:1.75),r=stage.getBoundingClientRect();
+ canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+ gl.viewport(0,0,canvas.width,canvas.height);
+}
+resize();window.addEventListener("resize",function(){resize();if(reduced)draw(.35,.6,1,0);},{passive:true});
+
+if(reduced){draw(.35,.6,1,0);return;}
+
+/* motion: slow rotation + pointer parallax + scroll drift, transform/opacity only for DOM */
+var chips=[].slice.call(document.querySelectorAll(".chip"));
+var tx=0,ty2=0,px=0,py=0,scrollP=0,visible=true,start=performance.now();
+window.addEventListener("pointermove",function(e){
+ tx=(e.clientX/window.innerWidth-.5)*2;ty2=(e.clientY/window.innerHeight-.5)*2;
+},{passive:true});
+var ticking=false;
+window.addEventListener("scroll",function(){
+ if(!ticking){ticking=true;requestAnimationFrame(function(){
+  scrollP=Math.min(window.scrollY/window.innerHeight,1);ticking=false;});}
+},{passive:true});
+new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:0}).observe(stage);
+
+var lastDraw=0;
+function frame(now){
+ requestAnimationFrame(frame);
+ if(!visible||now-lastDraw<33)return;
+ lastDraw=now;
+ var t=(now-start)/1000;
+ px+=(tx-px)*.045;py+=(ty2-py)*.045;
+ var entry=Math.min(t/1.1,1),ease=1-Math.pow(1-entry,3);
+ draw(.32+py*.28+scrollP*.5, t*.22+px*.45, .72+.28*ease-scrollP*.12, (1-ease)*-.25+scrollP*.18);
+ chips.forEach(function(c,i){
+  var d=parseFloat(c.dataset.depth),bob=Math.sin(t*.9+i*1.7)*5;
+  c.style.transform="translate3d("+(-px*d)+"px,"+(-py*d*.7+bob-scrollP*d*1.6)+"px,0)";
+  c.style.opacity=String(ease*(1-scrollP*.85));
+ });
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
