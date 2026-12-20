@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free WhatsApp Link, Google Review Link & UTM Builder — IGRYbuilds</title>
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="Free tools for Indian local businesses by IGRYbuilds: WhatsApp click-to-chat link generator, Google review link builder and UTM builder. No sign-up, runs in your browser.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IGRYbuilds Free Business Tools","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"provider":{"@type":"Organization","name":"IGRYbuilds"}}</script>
+<style>body{font-family:Georgia,serif;background:#EFE7D8;color:#171310;margin:0;padding:24px}main{max-width:760px;margin:auto}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.02}section{background:#fff8;border:2px solid #171310;padding:20px;margin:20px 0;box-shadow:6px 6px 0 #171310}label{display:block;margin:12px 0 4px;font-family:Arial,sans-serif;font-size:.85rem;font-weight:700}input,textarea{width:100%;padding:12px;border:1.5px solid #171310;box-sizing:border-box;font-size:1rem}button{background:#E8A020;border:2px solid #171310;padding:12px 18px;font-weight:700;cursor:pointer;margin-top:14px;box-shadow:4px 4px 0 #171310}output{display:block;word-break:break-all;background:#0E3B36;color:#EFE7D8;padding:12px;margin-top:12px;font-family:monospace}.cta{background:#0E3B36;color:#EFE7D8;padding:20px}.cta a{color:#E8A020}</style></head>
+<body><main>
+<p>IGRYBUILDS · FREE TOOLS · NO SIGN-UP</p>
+<h1>Free tools that turn searches into WhatsApp chats.</h1>
+<p>Built for local businesses in Churu, Rajasthan and across India. Everything runs in your browser — your number is never sent to us.</p>
+
+<section><h2>1. WhatsApp click-to-chat link</h2>
+<label>WhatsApp number (with country code, digits only)</label><input id="num" placeholder="917014257991" inputmode="numeric">
+<label>Pre-filled message</label><textarea id="msg">Hello, I want details about your services.</textarea>
+<button onclick="wa()">Generate WhatsApp link</button><output id="waout">Your wa.me link will appear here.</output></section>
+
+<section><h2>2. Google review link</h2>
+<label>Your Google Place ID</label><input id="pid" placeholder="ChIJ...">
+<button onclick="rev()">Generate review link</button><output id="revout">Your review link will appear here. Find Place ID via Google Place ID Finder.</output></section>
+
+<section><h2>3. UTM link builder</h2>
+<label>Page URL</label><input id="url" placeholder="https://example.com/offer">
+<label>Source / Medium / Campaign</label><input id="src" placeholder="whatsapp"><input id="med" placeholder="chat" style="margin-top:6px"><input id="cam" placeholder="diwali-offer" style="margin-top:6px">
+<button onclick="utm()">Build tracked link</button><output id="utmout">Your tracked link will appear here.</output></section>
+
+<div class="cta"><h2>Want these working inside your business automatically?</h2>
+<p>IGRYbuilds builds premium websites, ranking systems and AI automation for local businesses. Our client ranks #1 in Ajmer on multiple keywords.</p>
+<p><a href="https://wa.me/917014257991?text=Hello%20IGRYbuilds%2C%20I%20used%20your%20free%20tools%20and%20want%20a%20quote.">Get a Quote on WhatsApp</a></p></div>
+</main><script>
+const $=id=>document.getElementById(id);
+function wa(){const n=$('num').value.replace(/\D/g,'');$('waout').textContent=n.length>=10?`https://wa.me/${n}?text=${encodeURIComponent($('msg').value)}`:'Enter a valid number with country code.'}
+function rev(){const p=$('pid').value.trim();$('revout').textContent=p?`https://search.google.com/local/writereview?placeid=${encodeURIComponent(p)}`:'Enter your Place ID.'}
+function utm(){try{const u=new URL($('url').value);u.searchParams.set('utm_source',$('src').value||'whatsapp');u.searchParams.set('utm_medium',$('med').value||'chat');u.searchParams.set('utm_campaign',$('cam').value||'campaign');$('utmout').textContent=u.toString()}catch(e){$('utmout').textContent='Enter a full URL starting with https://'}}
+</script></body></html>
