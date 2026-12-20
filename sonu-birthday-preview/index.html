@@ -343,6 +343,7 @@ h2{will-change:transform}.bts .archb.trail{filter:brightness(1.18)}/* v9.1 orbit
 @keyframes swipeR{40%{transform:rotateY(14deg) translateX(10px) scale(.98)}}
 #final h2.pulse18{animation:pulse18 .7s var(--e)}@keyframes pulse18{40%{transform:scale(1.12) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.bts h2.starrain,#strip>* .swipeL,.strip .swipeL,#strip>* .swipeR,.strip .swipeR,#final h2.pulse18{animation:none}}
+.candle.wave{animation:wavepop .6s ease}@keyframes wavepop{40%{transform:translateY(-8px) scale(1.08)}}
 </style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
 
 <div id="entry">
@@ -730,4 +731,8 @@ $$('.mosaic figure').forEach(fig=>{let tm=null;fig.addEventListener('pointerdown
   const cls=dx<0?'swipeL':'swipeR';c.classList.remove(cls);void c.offsetWidth;c.classList.add(cls);setTimeout(()=>c.classList.remove(cls),550)},{passive:true})})})();
 (()=>{const b=$('#final h2');if(!b||reduced)return;b.addEventListener('click',e=>{b.classList.remove('pulse18');void b.offsetWidth;b.classList.add('pulse18');
  burstAt(e.clientX,e.clientY,18);setTimeout(()=>b.classList.remove('pulse18'),750)})})();
-</script><!-- v9.3 --></body></html>
+/* v9.4 final interactive: candles heading glow wave, cake heading burst, hero swipe petal gust */
+(()=>{const h=$('#candles-sec h2');if(!h||reduced)return;h.addEventListener('click',e=>{$$('.candle').forEach((c,i)=>setTimeout(()=>{c.classList.remove('wave');void c.offsetWidth;c.classList.add('wave')},i*45));burstAt(e.clientX,e.clientY,12)})})();
+(()=>{const h=$('#cake-sec h2');if(!h||reduced)return;h.addEventListener('click',e=>{for(let i=0;i<3;i++)setTimeout(()=>burstAt(innerWidth*(.3+.2*i),innerHeight*.35,10),i*120)})})();
+(()=>{const h=$('.hero');if(!h||reduced)return;let sx=null;h.addEventListener('pointerdown',e=>sx=e.clientX,{passive:true});h.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)<60)return;document.documentElement.style.setProperty('--gust','2.2');for(let i=0;i<4;i++)setTimeout(()=>burstAt(innerWidth*(dx>0?.2+.18*i:.8-.18*i),innerHeight*.3,9),i*100);setTimeout(()=>document.documentElement.style.setProperty('--gust','1'),900)},{passive:true})})();
+</script><!-- v9.4 --></body></html>
