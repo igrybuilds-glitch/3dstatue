@@ -286,6 +286,15 @@ section.off *{animation-play-state:paused!important}
 #lightbox .dots i.on{background:var(--peach);transform:scale(1.4)}
 .cake{touch-action:pan-y}
 .film video{touch-action:manipulation}
+/* v8.3 name wave + rail nav + candle finale, zero new copy */
+#heroName span{display:inline-block;cursor:pointer}
+#heroName.wave span{animation:nameWave .7s var(--e)}
+@keyframes nameWave{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-16px) rotate(-4deg)}}
+#rail i{cursor:pointer;pointer-events:auto}
+#rail{pointer-events:none}
+.candle-sec.finale .glow{animation:glowPulse 1.6s ease-in-out 3}
+@keyframes glowPulse{0%,100%{opacity:.95}50%{opacity:.45}}
+.bigcount.finale{animation:cueDot .6s ease-in-out 3}
 @media(prefers-reduced-motion:reduce){.burst{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
 </style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
@@ -563,4 +572,16 @@ $('#cue').addEventListener('click',e=>{burstAt(e.clientX,e.clientY,7);
 (()=>{let last=0;film.addEventListener('pointerup',e=>{const now=Date.now();
  if(now-last<320&&film.duration){film.currentTime=Math.min(film.duration-.1,film.currentTime+5);
   burstAt(e.clientX,e.clientY,6);last=0}else last=now},{passive:true})})();
+/* v8.3 name tap wave + rail tap nav + candle finale */
+(()=>{const hn=$('#heroName');hn.addEventListener('click',e=>{burstAt(e.clientX,e.clientY,9);
+ hn.classList.remove('wave');void hn.offsetWidth;hn.classList.add('wave');
+ setTimeout(()=>hn.classList.remove('wave'),900)})})();
+dots.forEach((d,i)=>d.addEventListener('click',e=>{burstAt(e.clientX,e.clientY,5);
+ secs[i].scrollIntoView({behavior:reduced?'auto':'smooth'})}));
+(()=>{let done=false;const cc=$('#cc');
+ new MutationObserver(()=>{if(done||!cc.textContent.includes('18 / 18'))return;done=true;
+  $('#candles-sec').classList.add('finale');cc.classList.add('finale');
+  burstAt(innerWidth/2,innerHeight*.38,18);
+  setTimeout(()=>burstAt(innerWidth*.28,innerHeight*.5,10),280);
+  setTimeout(()=>burstAt(innerWidth*.72,innerHeight*.5,10),560)}).observe(cc,{childList:true,characterData:true,subtree:true})})();
 </script></body></html>
