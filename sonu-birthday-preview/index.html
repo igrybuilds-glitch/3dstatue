@@ -295,6 +295,11 @@ section.off *{animation-play-state:paused!important}
 .candle-sec.finale .glow{animation:glowPulse 1.6s ease-in-out 3}
 @keyframes glowPulse{0%,100%{opacity:.95}50%{opacity:.45}}
 .bigcount.finale{animation:cueDot .6s ease-in-out 3}
+/* v8.4 orbit/marquee/ps tap, zero new copy */
+.orbit{cursor:pointer}.orbit.spin svg{animation-duration:1.6s}
+.marq{cursor:pointer}.marq.fast div{animation-duration:5s}
+.ps{cursor:pointer}.ps.pop{transform:scale(1.12)}
+.card img{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.burst{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
 </style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
@@ -584,4 +589,16 @@ dots.forEach((d,i)=>d.addEventListener('click',e=>{burstAt(e.clientX,e.clientY,5
   burstAt(innerWidth/2,innerHeight*.38,18);
   setTimeout(()=>burstAt(innerWidth*.28,innerHeight*.5,10),280);
   setTimeout(()=>burstAt(innerWidth*.72,innerHeight*.5,10),560)}).observe(cc,{childList:true,characterData:true,subtree:true})})();
+/* v8.4 orbit spin + marquee speed + card double-tap lightbox + ps tap */
+(()=>{const orb=$('.orbit');orb.addEventListener('click',e=>{e.stopPropagation();
+ orb.classList.toggle('spin');burstAt(e.clientX,e.clientY,10);
+ setTimeout(()=>orb.classList.remove('spin'),3200)})})();
+(()=>{const mq=$('.marq');mq.addEventListener('click',e=>{mq.classList.toggle('fast');
+ burstAt(e.clientX,e.clientY,8);setTimeout(()=>mq.classList.remove('fast'),5200)})})();
+(()=>{let last=0,lastCard=null;cards.forEach(c=>c.addEventListener('pointerup',e=>{
+ const now=Date.now();if(lastCard===c&&now-last<340){lbImg.src=c.querySelector('img').src;
+  lb.classList.add('on');burstAt(e.clientX,e.clientY,7);last=0;lastCard=null}
+ else{last=now;lastCard=c}},{passive:true}))})();
+(()=>{const ps=$('.ps');ps.addEventListener('click',e=>{burstAt(e.clientX,e.clientY,12);
+ ps.classList.add('pop');setTimeout(()=>ps.classList.remove('pop'),450)})})();
 </script></body></html>
