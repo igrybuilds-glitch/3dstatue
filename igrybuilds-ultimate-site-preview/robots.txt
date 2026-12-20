@@ -1,0 +1,4 @@
+# PRODUCTION robots for igrybuilds.in — preview deployment is noindex via meta.
+User-agent: *
+Allow: /
+Sitemap: https://igrybuilds.in/sitemap.xml
