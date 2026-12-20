@@ -2,7 +2,7 @@
 <title>SONU — 18</title><meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Sonu turns eighteen — 21 December 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23FF7350'/%3E%3Ctext x='50' y='66' font-size='42' text-anchor='middle' fill='%23FFF7EA' font-family='Georgia'%3E18%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="photos/photo01.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="photos-opt/photo01.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:S;src:url(fonts/serif.woff2) format('woff2');font-display:swap}
@@ -141,7 +141,7 @@ opacity:0;transition:opacity 1.2s var(--e);pointer-events:none}
 .candle{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:92px;padding:0}
 .flame{width:16px;height:28px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
 background:radial-gradient(circle at 50% 78%,#FFF6C9,#FFC46B 55%,#FF7350);opacity:0;transform:scale(.3);transform-origin:bottom;
-transition:opacity .35s var(--e),transform .35s var(--e);filter:drop-shadow(0 0 18px rgba(255,196,107,.95))}
+transition:opacity .35s var(--e),transform .35s var(--e);box-shadow:0 0 18px 6px rgba(255,196,107,.55)}
 .candle.lit .flame{opacity:1;transform:scale(1);animation:flick 1.6s ease-in-out infinite alternate}
 @keyframes flick{from{transform:scale(1) rotate(-2.4deg)}to{transform:scale(1.08,1.14) rotate(2.4deg)}}
 .wick{width:2px;height:7px;background:#2A1735}
@@ -197,7 +197,7 @@ transition:opacity .6s var(--e),transform .6s var(--e)}
 .bigflame{position:absolute;left:50%;top:-46px;transform:translateX(-50%);width:25px;height:44px;
 border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
 background:radial-gradient(circle at 50% 78%,#FFF6C9,#FFC46B 55%,#FF7350);
-filter:drop-shadow(0 0 22px rgba(255,160,60,.95));transition:opacity .35s,transform .35s;
+box-shadow:0 0 24px 8px rgba(255,160,60,.55);transition:opacity .35s,transform .35s;
 animation:flick 1.5s ease-in-out infinite alternate}
 .cake.out .bigflame{opacity:0;transform:translateX(-50%) scale(.3);animation:none}
 .cake-sec .bigcount{background:var(--blush)}
@@ -240,17 +240,41 @@ border-radius:999px 999px 22px 22px;display:block;border:6px solid var(--gold2)}
 @keyframes sealPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
 h2{animation:h2sway 6s ease-in-out infinite alternate;transform-origin:left center}
 @keyframes h2sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
-.count,.bts,.final,.candle-sec{background-size:160% 160%;animation:bgDrift 14s ease-in-out infinite alternate}
-@keyframes bgDrift{from{background-position:0% 0%}to{background-position:100% 100%}}
+/* bgDrift removed v8 smoothness: background-position paint */
 .plx{will-change:transform}
+
+/* v8 interactive zyada, text kam */
+#progress{position:fixed;top:0;left:0;height:4px;width:100%;z-index:46;background:linear-gradient(90deg,var(--coral),var(--peach),var(--pur));transform-origin:left;transform:scaleX(0);will-change:transform}
+.burst{position:fixed;z-index:65;pointer-events:none;font-size:18px;will-change:transform,opacity;animation:burst .85s var(--e) forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rr)) scale(1.35);opacity:0}}
+.hero .arch,.bts .archb,.final .archf{cursor:pointer;touch-action:manipulation}
+.hero .arch.tilt img,.bts .archb.tilt img,.final .archf.tilt img{animation:none;transform:scale(1.06) rotate(-1.2deg)}
+.card{transition:transform .45s var(--e),opacity .45s var(--e);opacity:.72;transform:scale(.94)}
+.card.center{opacity:1;transform:scale(1)}
+.card:active img{transform:scale(.97)}
+.mosaic figure{cursor:pointer}
+#lightbox{position:fixed;inset:0;z-index:70;background:rgba(52,20,35,.94);display:grid;place-items:center;padding:22px;opacity:0;pointer-events:none;transition:opacity .35s var(--e)}
+#lightbox.on{opacity:1;pointer-events:auto}
+#lightbox img{width:min(88vw,430px);aspect-ratio:3/4;object-fit:cover;max-height:82svh;border-radius:999px 999px 24px 24px;border:6px solid var(--ivory);transform:scale(.92);transition:transform .45s var(--e)}
+#lightbox.on img{transform:scale(1)}
+#lightbox button{position:absolute;top:18px;right:18px;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold2);background:var(--coral);color:#fff;font-size:24px;cursor:pointer}
+#stars i{cursor:pointer;pointer-events:auto}
+.bts .collect{display:flex;justify-content:center;gap:10px;margin-top:34px}
+.bts .collect i{width:14px;height:14px;border-radius:50%;border:2px solid var(--lav);transition:transform .35s var(--e),background .35s}
+.bts .collect i.on{background:var(--peach);transform:scale(1.35)}
+.grid div{cursor:pointer}
+.grid div:active{transform:scale(.94)}
+.candles{touch-action:pan-y}
+section.off *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.burst{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
-</style></head><body class="lock">
+</style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
 
 <div id="entry">
-  <img class="bg" src="photos/photo01.jpg" alt="Sonu" fetchpriority="high">
+  <img class="bg" src="photos-opt/photo01.jpg" alt="Sonu" fetchpriority="high">
   <div class="scrim"></div>
   
-  <div class="arch"><img src="photos/photo01.jpg" alt="Sonu" fetchpriority="high"></div>
+  <div class="arch"><img src="photos-opt/photo01.jpg" alt="Sonu" fetchpriority="high"></div>
   <div class="bot">
     <h1>Sonu</h1><div class="eighteen">EIGHTEEN</div>
     <button id="seal" aria-label="Open">18</button>
@@ -263,7 +287,7 @@ h2{animation:h2sway 6s ease-in-out infinite alternate;transform-origin:left cent
 
 <section class="hero" id="hero"><div class="in">
   
-  <div class="arch rv plx"><img src="photos/photo01.jpg" alt="Sonu" fetchpriority="high">
+  <div class="arch rv plx"><img src="photos-opt/photo01.jpg" alt="Sonu" fetchpriority="high">
     <div class="orbit" aria-hidden="true">
       <svg viewBox="0 0 106 106"><defs><path id="circ" d="M53,53 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
       <text><textPath href="#circ">Happy Birthday · Sonu · 18 · </textPath></text></svg>
@@ -290,10 +314,10 @@ h2{animation:h2sway 6s ease-in-out infinite alternate;transform-origin:left cent
   <div class="strip" id="strip"></div>
   <div class="galbar"><i id="galbar"></i></div>
   <div class="mosaic rv">
-    <figure><img src="photos/photo06.jpg" alt="Sonu" loading="lazy"></figure>
-    <figure><img src="photos/photo07.jpg" alt="Sonu" loading="lazy"></figure>
-    <figure><img src="photos/photo08.jpg" alt="Sonu" loading="lazy"></figure>
-    <figure><img src="photos/photo01.jpg" alt="Sonu" loading="lazy"></figure>
+    <figure><img src="photos-opt/photo06.jpg" alt="Sonu" loading="lazy"></figure>
+    <figure><img src="photos-opt/photo07.jpg" alt="Sonu" loading="lazy"></figure>
+    <figure><img src="photos-opt/photo08.jpg" alt="Sonu" loading="lazy"></figure>
+    <figure><img src="photos-opt/photo01.jpg" alt="Sonu" loading="lazy"></figure>
   </div>
 </div></section>
 
@@ -313,7 +337,7 @@ h2{animation:h2sway 6s ease-in-out infinite alternate;transform-origin:left cent
 <section class="bts" id="bts"><div class="stars" id="stars"></div><div class="in">
   <div class="chap rv"><span class="no">05</span><span class="ln"></span></div>
   <h2 class="rv d1"><i>Borahae.</i></h2>
-  <div class="archb rv d2 plx"><img src="photos/photo02.jpg" alt="Sonu" loading="lazy"></div>
+  <div class="archb rv d2 plx"><img src="photos-opt/photo02.jpg" alt="Sonu" loading="lazy"></div><div class="collect" id="collect" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   
 </div></section>
 
@@ -329,7 +353,7 @@ h2{animation:h2sway 6s ease-in-out infinite alternate;transform-origin:left cent
 <section class="final" id="final"><div class="in">
   <div class="chap rv"><span class="no">07</span><span class="ln"></span></div>
   <h2 class="rv d1">18<i>,</i> Sonu<i>.</i></h2>
-  <div class="archf rv d2 plx"><img src="photos/photo01.jpg" alt="Sonu" loading="lazy"></div>
+  <div class="archf rv d2 plx"><img src="photos-opt/photo01.jpg" alt="Sonu" loading="lazy"></div>
   <p class="ps rv d3">P.S. a**** se thoda bachke.</p>
   
 </div></section>
@@ -340,7 +364,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* gallery cards: photos 01-05 swipe, 06-08 + 01 mosaic = all 8 used */
 const strip=$('#strip');
 [1,2,3,4,5].forEach(n=>{strip.insertAdjacentHTML('beforeend',
-`<figure class="card"><img src="photos/photo0${n}.jpg" alt="Sonu" ${n>1?'loading="lazy"':''}><figcaption><span></span><span>0${n}</span></figcaption></figure>`)});
+`<figure class="card"><img src="photos-opt/photo0${n}.jpg" alt="Sonu" ${n>1?'loading="lazy"':''}><figcaption><span></span><span>0${n}</span></figcaption></figure>`)});
 let galTick=false;
 strip.addEventListener('scroll',()=>{if(galTick)return;galTick=true;requestAnimationFrame(()=>{
   const max=strip.scrollWidth-strip.clientWidth,p=max>0?strip.scrollLeft/max:0;
@@ -374,7 +398,7 @@ if(Q.has('open')){document.body.classList.remove('lock');const en=$('#entry');if
 /* v7 petals */
 if(!reduced){const pb=document.createElement('div');pb.id='petals';pb.setAttribute('aria-hidden','true');
 const pcols=['#F4A9BE','#FFC46B','#DFD2FF','#FF9A76','#BFE8D2'];
-for(let i=0;i<14;i++){const el=document.createElement('i');const sz=9+Math.random()*13;
+for(let i=0;i<8;i++){const el=document.createElement('i');const sz=9+Math.random()*13;
 el.style.left=Math.random()*100+'vw';el.style.width=sz+'px';el.style.height=sz+'px';
 el.style.background=pcols[i%5];el.style.animationDuration=(9+Math.random()*9)+'s';
 el.style.animationDelay=(-Math.random()*14)+'s';pb.appendChild(el)}
@@ -408,7 +432,7 @@ tick();setInterval(tick,1000);
 const film=$('#film');let filmVisible=false,userPaused=false;
 new IntersectionObserver(es=>es.forEach(e=>{
   filmVisible=e.intersectionRatio>.35;
-  if(filmVisible&&!userPaused){film.load();film.play().catch(()=>{})}else film.pause();
+  if(filmVisible&&!userPaused){if(!film.dataset.loaded){film.load();film.dataset.loaded=1}film.play().catch(()=>{})}else film.pause();
 }),{threshold:[0,.35,.7]}).observe(film);
 film.onclick=()=>{if(film.paused){userPaused=false;film.play().catch(()=>{})}
   else{userPaused=true;film.pause()}};
@@ -423,4 +447,48 @@ let stage=0;$('#cake').onclick=()=>{const c=$('#cake');
       el.style.left=Math.random()*100+'vw';el.style.background=cols[i%6];
       el.style.animationDelay=Math.random()*.55+'s';box.appendChild(el)}
     document.body.appendChild(box);setTimeout(()=>box.remove(),3700)}};
+
+/* v8 interactive moments */
+const burstAt=(x,y,n=7)=>{if(reduced)return;const glyphs=['✦','💜','✿','18','♡'];
+for(let i=0;i<n;i++){const el=document.createElement('span');el.className='burst';el.textContent=glyphs[i%glyphs.length];
+el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--dx',(Math.random()*150-75)+'px');
+el.style.setProperty('--dy',(-45-Math.random()*95)+'px');el.style.setProperty('--rr',(Math.random()*160-80)+'deg');
+document.body.appendChild(el);setTimeout(()=>el.remove(),900)}};
+addEventListener('pointerdown',e=>{if(e.target.closest('button,.card,.mosaic figure,#lightbox'))return;burstAt(e.clientX,e.clientY,5)},{passive:true});
+$$('.hero .arch,.bts .archb,.final .archf').forEach(el=>el.addEventListener('click',e=>{
+el.classList.toggle('tilt');burstAt(e.clientX,e.clientY,10)}));
+/* gallery centre card */
+const cards=$$('.card');const centre=()=>{const mid=strip.scrollLeft+strip.clientWidth/2;let best=0,bd=1e9;
+cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
+cards.forEach((c,i)=>c.classList.toggle('center',i===best))};
+strip.addEventListener('scroll',()=>requestAnimationFrame(centre),{passive:true});centre();
+cards.forEach(c=>c.addEventListener('click',e=>{c.scrollIntoView({behavior:reduced?'auto':'smooth',inline:'center',block:'nearest'});burstAt(e.clientX,e.clientY,6)}));
+/* lightbox mosaic */
+const lb=document.createElement('div');lb.id='lightbox';lb.innerHTML='<button aria-label="Close">×</button><img alt="Sonu">';
+document.body.appendChild(lb);const lbImg=lb.querySelector('img');
+$$('.mosaic figure img').forEach(img=>img.parentElement.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+/* BTS collect 7 stars */
+let got=0;const cdots=$$('#collect i');
+const collectStar=e=>{if(got>=7)return;cdots[got++].classList.add('on');burstAt(e.clientX,e.clientY,8);
+if(got===7)burstAt(innerWidth/2,innerHeight/2,18)};
+$$('#stars i').forEach(st=>st.addEventListener('click',collectStar));
+$('.bts .archb').addEventListener('click',collectStar);
+/* countdown tile tap */
+$$('.grid div').forEach(t=>t.addEventListener('click',e=>burstAt(e.clientX,e.clientY,6)));
+/* candle drag-light */
+let dragging=false;const lightCandle=c=>{if(!c||c.classList.contains('lit'))return;c.click()};
+cd.addEventListener('pointerdown',e=>{dragging=true;lightCandle(e.target.closest('.candle'))});
+addEventListener('pointermove',e=>{if(!dragging)return;const el=document.elementFromPoint(e.clientX,e.clientY);
+lightCandle(el&&el.closest?el.closest('.candle'):null)},{passive:true});
+addEventListener('pointerup',()=>dragging=false,{passive:true});
+/* scroll progress + offscreen pause */
+let pTick=false;addEventListener('scroll',()=>{if(pTick)return;pTick=true;requestAnimationFrame(()=>{
+const max=document.documentElement.scrollHeight-innerHeight;
+$('#progress').style.transform=`scaleX(${max>0?scrollY/max:0})`;pTick=false})},{passive:true});
+secs.forEach(sec=>new IntersectionObserver(es=>es.forEach(e=>sec.classList.toggle('off',!e.isIntersecting)),{threshold:.02}).observe(sec));
+/* entry swipe up */
+let startY=null;const entryEl=$('#entry');
+if(entryEl){entryEl.addEventListener('pointerdown',e=>startY=e.clientY,{passive:true});
+entryEl.addEventListener('pointerup',e=>{if(startY!==null&&startY-e.clientY>55)openSite();startY=null},{passive:true})}
 </script></body></html>
