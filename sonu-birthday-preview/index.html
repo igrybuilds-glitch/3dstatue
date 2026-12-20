@@ -323,7 +323,8 @@ h2.pop{animation:h2pop .65s var(--e)}
 .gallery .strip{cursor:grab}.gallery .strip.dragging{cursor:grabbing;scroll-snap-type:none}
 /* v8.9 long-press rain + mosaic zoom, zero new copy */
 .mosaic figure.zoom img{transform:scale(1.18)}
-</style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
+/* v9 scroll-velocity skew + BTS hold trail + cake triple fireworks, zero new copy */
+h2{will-change:transform}.bts .archb.trail{filter:brightness(1.18)}</style></head><body class="lock"><div id="progress" aria-hidden="true"></div>
 
 <div id="entry">
   <img class="bg" src="photos-opt/photo01.jpg" alt="Sonu" fetchpriority="high">
@@ -670,4 +671,8 @@ $$('.grid div').forEach(t=>{let tm=null;t.addEventListener('pointerdown',e=>{tm=
 (()=>{const h=$('.hero');if(!h)return;let tm=null;h.addEventListener('pointerdown',e=>{tm=setTimeout(()=>{for(let i=0;i<5;i++)setTimeout(()=>burstAt(innerWidth*(.15+.7*Math.random()),innerHeight*.25,16),i*140)},600)},{passive:true});['pointerup','pointercancel','pointerleave'].forEach(ev=>h.addEventListener(ev,()=>clearTimeout(tm),{passive:true}))})();
 $$('.mosaic figure').forEach(fig=>{let tm=null;fig.addEventListener('pointerdown',()=>{tm=setTimeout(()=>fig.classList.add('zoom'),450)},{passive:true});['pointerup','pointercancel','pointerleave'].forEach(ev=>fig.addEventListener(ev,()=>{clearTimeout(tm);fig.classList.remove('zoom')},{passive:true}))});
 (()=>{if(reduced)return;let lastY=scrollY;addEventListener('scroll',()=>{const v=Math.min(1,Math.abs(scrollY-lastY)/120);lastY=scrollY;document.documentElement.style.setProperty('--gust',(1+v).toFixed(2))},{passive:true})})();
+/* v9 interactive: heading skew on fast scroll, BTS hold trail, cake triple-tap fireworks */
+(()=>{if(reduced)return;let lastY=scrollY,ticking=false;addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const v=Math.max(-6,Math.min(6,(scrollY-lastY)*.08));lastY=scrollY;$$('h2').forEach(h=>h.style.transform=`skewY(${v.toFixed(2)}deg)`);clearTimeout(window.__sk);window.__sk=setTimeout(()=>$$('h2').forEach(h=>h.style.transform=''),180);ticking=false})},{passive:true})})();
+(()=>{const a=$('.bts .archb');if(!a)return;let iv=null;a.addEventListener('pointerdown',e=>{a.classList.add('trail');iv=setInterval(()=>burstAt(e.clientX+(Math.random()*80-40),e.clientY+(Math.random()*80-40),8),220)},{passive:true});['pointerup','pointercancel','pointerleave'].forEach(ev=>a.addEventListener(ev,()=>{clearInterval(iv);a.classList.remove('trail')},{passive:true}))})();
+(()=>{const c=$('.cakewrap')||$('#cake-sec');if(!c)return;let n=0,tm=null;c.addEventListener('pointerup',e=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,700);if(n>=3){n=0;for(let i=0;i<4;i++)setTimeout(()=>burstAt(innerWidth*(.2+.6*Math.random()),innerHeight*(.25+.3*Math.random()),20),i*160)}},{passive:true})})();
 </script></body></html>
