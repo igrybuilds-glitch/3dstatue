@@ -1,3 +1,13 @@
 User-agent: *
+Disallow: /3dstatue/sonu-birthday-preview/
+Disallow: /3dstatue/igrybuilds-ultimate-site-preview/
+Disallow: /3dstatue/igrybuilds-super-preview/
+Disallow: /3dstatue/igrybuilds-preview/
+Disallow: /3dstatue/igrybuilds-preview-deep29/
+Disallow: /3dstatue/igrybuilds-agent-meeting-preview/
+Disallow: /3dstatue/igrybuilds-free-tools-preview/
+Disallow: /3dstatue/igrybuilds-prototype-v8/
+Disallow: /3dstatue/igrybuilds-prototype-v9/
+Disallow: /3dstatue/igrybuilds-ultimate-hero-preview/
 Allow: /
 Sitemap: https://igrybuilds-glitch.github.io/3dstatue/sitemap.xml
