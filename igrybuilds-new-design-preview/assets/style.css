@@ -140,3 +140,68 @@ footer{background:#14100C;color:rgba(246,241,233,.75);border-top:0}
 footer a:hover{color:#fff}
 @media(max-width:720px){.page-hero{min-height:82svh}.prose{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){.bg-layer,.hero-glow{animation:none!important}}
+
+/* ===== v2 22Dec night: scroll backgrounds, slide transitions, contrast, polish ===== */
+:root{--ink2:#463D33;--dawn:linear-gradient(92deg,#A94E14,#BC3524 55%,#71264A)}
+body{font-size:17.5px}
+.label{color:#55483A;font-weight:600}
+.prose{color:#2A211A}.lede{color:#463D33}.row p,.step p,details p{color:#463D33}
+.bg-darkwave .label,.proof .label{color:rgba(246,241,233,.82)}
+.bg-darkwave .prose,.bg-darkwave .prose p,.bg-darkwave .prose li,.proof p{color:rgba(246,241,233,.92)}
+footer{color:rgba(246,241,233,.88)}
+/* scrims so text never merges with animated/video backgrounds */
+.hero::after{background:linear-gradient(90deg,rgba(16,12,8,.72),rgba(16,12,8,.28) 55%,transparent 80%),linear-gradient(180deg,rgba(16,12,8,.42),transparent 34%,transparent 46%,rgba(16,12,8,.82))}
+.page-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,12,8,.68),rgba(16,12,8,.22) 58%,transparent 82%),linear-gradient(180deg,rgba(16,12,8,.38),transparent 36%,transparent 48%,rgba(16,12,8,.78))}
+.hero h1,.page-hero h1,.proof-big,.final h2{text-shadow:0 2px 28px rgba(0,0,0,.28)}
+.hero-sub,.page-hero .hero-sub{color:#FBF6EC;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hero .label,.page-hero .label{color:rgba(251,246,236,.92)}
+.bg-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(246,241,233,.22),transparent 30%,transparent 70%,rgba(246,241,233,.28))}
+.bg-darkwave .bg-scrim,.proof .bg-scrim,footer .bg-scrim{background:linear-gradient(180deg,rgba(16,12,8,.34),transparent 32%,transparent 68%,rgba(16,12,8,.42))}
+/* scroll-driven layers (JS scrub; no infinite CSS animation = off-screen free) */
+.bg-dawnflow .bg-layer,.bg-currents .bg-layer,.bg-darkwave .bg-layer,.hero-glow{animation:none}
+.bg-deep{position:absolute;inset:-24% -10%;z-index:0;pointer-events:none;will-change:transform;background:radial-gradient(42% 38% at 78% 18%,rgba(188,53,36,.13),transparent 65%),radial-gradient(38% 34% at 14% 84%,rgba(20,90,90,.12),transparent 65%)}
+.bg-darkwave .bg-deep,.proof .bg-deep{background:radial-gradient(45% 40% at 80% 15%,rgba(217,79,61,.22),transparent 65%),radial-gradient(40% 36% at 12% 88%,rgba(20,110,110,.28),transparent 65%)}
+.bg-orb{position:absolute;width:52vmax;height:52vmax;border-radius:50%;z-index:0;pointer-events:none;will-change:transform,opacity;filter:blur(2px);background:radial-gradient(circle,rgba(217,120,60,.20),rgba(188,53,36,.08) 45%,transparent 68%)}
+.bg-darkwave .bg-orb,.proof .bg-orb{background:radial-gradient(circle,rgba(232,130,70,.30),rgba(188,53,36,.12) 45%,transparent 68%)}
+.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:.34}
+.bg-dawnflow .bg-video,.bg-sand .bg-video,.bg-currents .bg-video,.bg-ivory .bg-video{opacity:.16;mix-blend-mode:multiply}
+/* slide-like section stacking */
+main section,body>section{border-radius:28px 28px 0 0;box-shadow:0 -18px 44px rgba(23,19,16,.10)}
+section+section,header+section{margin-top:-28px}
+.page-hero{border-radius:0 0 28px 28px}
+footer{border-radius:28px 28px 0 0;margin-top:-28px;position:relative;z-index:3}
+/* typography + rhythm */
+h2{font-size:clamp(2.4rem,6vw,4.9rem)}
+.sec-head .label{padding-top:14px;white-space:nowrap}
+.content:nth-of-type(even) .sec-head h2{margin-left:clamp(0px,4vw,56px)}
+.prose.lead p:first-child{font-size:clamp(1.45rem,2.9vw,2rem)}
+.prose h3{margin-top:44px}
+summary{transition:color .3s}summary:hover{color:#A93A24}
+.row h3{transition:transform .45s var(--ease)}.row:hover h3{transform:translateX(10px)}
+.row .go{transition:transform .45s var(--ease),color .3s}.row:hover .go{transform:translateX(6px)}
+.step .n{font-size:56px}
+.proof-big{font-size:clamp(2.2rem,5.8vw,4.7rem)}
+.final h2{font-size:clamp(3rem,8.6vw,7.2rem)}
+.cta{will-change:transform}
+a:focus-visible,summary:focus-visible{outline:2px solid #BC3524;outline-offset:4px}
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:var(--dawn);pointer-events:none}
+nav{transition:padding .4s var(--ease)}nav.scrolled .wrap{padding-top:12px;padding-bottom:12px}
+::selection{background:#BC3524}
+@media(max-width:720px){main section,body>section{border-radius:20px 20px 0 0}section+section,header+section{margin-top:-20px}.bg-orb{width:80vmax;height:80vmax}}
+@media(prefers-reduced-motion:reduce){.bg-orb,.bg-deep{display:none}#scrollProgress{display:none}}
+
+/* ===== v3 100x visible motion (founder: static/bakwas) ===== */
+.bg-dawnflow .bg-layer{animation:dawnDrift 9s ease-in-out infinite alternate}
+.bg-darkwave .bg-layer{animation:dawnDrift 10s ease-in-out infinite alternate}
+.hero-glow{animation:glowPulse 6s ease-in-out infinite alternate}
+.bg-orb{animation:orbFloat 11s ease-in-out infinite alternate}
+@keyframes orbFloat{from{margin-top:0}to{margin-top:-6vmax}}
+.bg-deep{animation:deepDrift 14s ease-in-out infinite alternate}
+@keyframes deepDrift{from{background-position:0% 0%}to{background-position:60% 40%}}
+section::after,footer::after{animation:grainShift 1.2s steps(4) infinite}
+@keyframes grainShift{0%{transform:translate(0,0)}25%{transform:translate(-14px,9px)}50%{transform:translate(11px,-13px)}75%{transform:translate(-8px,-6px)}100%{transform:translate(0,0)}}
+.reveal{transform:translateY(56px)}
+.marquee-track{font-size:clamp(24px,3.6vw,38px)}
+.bg-video{opacity:.5}
+.page-hero .bg-video{opacity:.55}
+@media(prefers-reduced-motion:reduce){.bg-layer,.hero-glow,.bg-orb,.bg-deep,section::after,footer::after{animation:none!important}.reveal{transform:none}}
