@@ -1,16 +1,15 @@
 (function(){
 "use strict";
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-/* Hero film: drop-in Flow clip. Tries hero-flow/hero.mp4 next to preview; poster stays if absent. */
+/* Hero film: Flow ping-pong loop. Mobile gets 9:16 crop, desktop webm/mp4. Poster paints first. */
 var video=document.getElementById("heroVideo"),poster=document.getElementById("heroPoster");
 if(video&&!reduced){
-  var src="hero-flow/hero.mp4";
-  fetch(src,{method:"HEAD"}).then(function(r){
-    if(!r.ok)return;
-    video.src=src;video.hidden=false;
-    video.addEventListener("canplay",function(){if(poster)poster.style.display="none";video.play().catch(function(){});},{once:true});
-    new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){video.play().catch(function(){});}else{video.pause();}});},{threshold:.15}).observe(video);
-  }).catch(function(){});
+  var mobile=window.matchMedia("(max-width:720px)").matches;
+  if(mobile){video.poster="hero-flow/hero-poster-mobile.jpg";video.src="hero-flow/hero-mobile.mp4";}
+  else if(video.canPlayType("video/webm")){video.src="hero-flow/hero.webm";}
+  else{video.src="hero-flow/hero.mp4";}
+  video.addEventListener("canplay",function(){if(poster)poster.style.display="none";video.play().catch(function(){});},{once:true});
+  new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){video.play().catch(function(){});}else{video.pause();}});},{threshold:.15}).observe(video);
 }
 if(reduced||!window.gsap){document.querySelectorAll(".reveal,.line-mask>span").forEach(function(el){el.style.opacity=1;el.style.transform="none";});return;}
 gsap.registerPlugin(ScrollTrigger);
