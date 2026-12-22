@@ -1,12 +1,31 @@
 (function(){
 "use strict";
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var mobile=window.matchMedia("(max-width:720px)").matches;
+var base=(document.currentScript?document.currentScript.src:"").replace(/assets\/app\.js.*$/,"");
+if(!base){var _sc=document.querySelector('script[src*="assets/app.js"]');if(_sc)base=_sc.src.replace(/assets\/app\.js.*$/,"");}
+window.__BASE__=base;
+/* Flow section clips (22 Dec night): rotating section backgrounds */
+var FLOW={
+  waves:{dark:1},dawn:{dark:0},rising:{dark:1},corridor:{dark:1}
+};
+Object.keys(FLOW).forEach(function(k){
+  FLOW[k].src=base+"section-flow/"+k+(mobile?"-mobile":"")+".mp4";
+  FLOW[k].poster=base+"section-flow/"+k+"-poster"+(mobile?"-mobile":"")+".jpg";
+});
+var darkRotate=["waves","rising","corridor"],darkIdx=0;
+function flowFor(sec){
+  if(sec.classList.contains("page-hero"))return "corridor";
+  if(sec.classList.contains("proof"))return "waves";
+  if(sec.classList.contains("final"))return "rising";
+  if(sec.tagName==="FOOTER")return "corridor";
+  if(sec.classList.contains("bg-darkwave"))return darkRotate[darkIdx++%darkRotate.length];
+  if(sec.classList.contains("bg-dawnflow")||sec.classList.contains("bg-sand"))return "dawn";
+  return null;
+}
 /* Hero film (homepage): poster first, mobile crop, off-screen pause */
 var video=document.getElementById("heroVideo"),poster=document.getElementById("heroPoster");
 if(video&&!reduced){
-  var mobile=window.matchMedia("(max-width:720px)").matches;
-  var base=(document.currentScript?document.currentScript.src:"").replace(/assets\/app\.js.*$/,"");
-  window.__BASE__=base;
   if(mobile){video.poster=base+"hero-flow/hero-poster-mobile.jpg";video.src=base+"hero-flow/hero-mobile.mp4";}
   else if(video.canPlayType("video/webm")){video.src=base+"hero-flow/hero.webm";}
   else{video.src=base+"hero-flow/hero.mp4";}
@@ -16,6 +35,15 @@ if(video&&!reduced){
 }
 if(reduced||!window.gsap){
   document.querySelectorAll(".reveal,.line-mask>span").forEach(function(el){el.style.opacity=1;el.style.transform="none";});
+  /* reduced-motion: poster-only Flow backgrounds, no video decode */
+  document.querySelectorAll("section,footer,.page-hero").forEach(function(sec){
+    if(!sec.querySelector(".bg-layer"))return;
+    var key=flowFor(sec);if(!key)return;
+    var d=document.createElement("div");d.className="bg-poster flow-"+key;d.setAttribute("aria-hidden","true");
+    d.style.backgroundImage="url("+FLOW[key].poster+")";
+    if(FLOW[key].dark&&(sec.classList.contains("final")))sec.classList.add("has-flow-dark");
+    sec.insertBefore(d,sec.firstChild);
+  });
   return;
 }
 gsap.registerPlugin(ScrollTrigger);
@@ -45,8 +73,7 @@ document.querySelectorAll(".reveal").forEach(function(el){
    Layers per section: bg-layer (slow) + bg-deep (slower) + bg-orb (fast glow)
    + bg-scrim (contrast) + optional Flow bg-video slot. All scrubbed by scroll;
    nothing animates off-screen (no infinite CSS animations). */
-var __b=window.__BASE__||(function(){var sc=document.querySelector('script[src$="assets/app.js"]');return sc?sc.src.replace(/assets\/app\.js.*$/,""):"";})();
-var flowBg=window.__FLOW_BG__||{dark:__b+"hero-flow/hero.mp4",light:null,poster:__b+"hero-flow/hero-poster.jpg"}; /* {dark:"path.mp4",light:"path.mp4",poster:"..."} drop-in */
+var __b=base;
 document.querySelectorAll("section, footer, .page-hero").forEach(function(sec,i){
   if(!sec.querySelector(".bg-layer"))return;
   var deep=document.createElement("div");deep.className="bg-deep";deep.setAttribute("aria-hidden","true");
@@ -65,20 +92,19 @@ document.querySelectorAll("section, footer, .page-hero").forEach(function(sec,i)
   if(sec.classList.contains("bg-currents")){
     gsap.fromTo(deep,{xPercent:-3},{xPercent:3,ease:"none",scrollTrigger:st});
   }
-  /* Flow clip slot: lazy, poster-first, off-screen pause, scrub scale */
-  if(flowBg&&(flowBg.dark||flowBg.light)){
-    var dark=sec.classList.contains("bg-darkwave")||sec.classList.contains("proof")||sec.tagName==="FOOTER";
-    var src=dark?flowBg.dark:flowBg.light;
-    if(src){
-      var v=document.createElement("video");v.className="bg-video";v.muted=true;v.loop=true;v.playsInline=true;
-      v.preload="none";if(flowBg.poster)v.poster=flowBg.poster;v.dataset.src=src;v.setAttribute("aria-hidden","true");
-      sec.insertBefore(v,sec.firstChild);
-      gsap.fromTo(v,{scale:1.14,yPercent:-4},{scale:1.04,yPercent:4,ease:"none",scrollTrigger:st});
-      new IntersectionObserver(function(es){es.forEach(function(e){
-        if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(function(){});}
-        else v.pause();
-      });},{rootMargin:"120px"}).observe(sec);
-    }
+  /* Flow section clip: rotating mapping, lazy, poster-first, off-screen pause */
+  var fkey=flowFor(sec);
+  if(fkey){
+    var clip=FLOW[fkey];
+    if(clip.dark&&sec.classList.contains("final"))sec.classList.add("has-flow-dark");
+    var v=document.createElement("video");v.className="bg-video flow-"+fkey;v.muted=true;v.loop=true;v.playsInline=true;
+    v.preload="none";v.poster=clip.poster;v.dataset.src=clip.src;v.setAttribute("aria-hidden","true");
+    sec.insertBefore(v,sec.firstChild);
+    gsap.fromTo(v,{scale:1.16,yPercent:-5},{scale:1.05,yPercent:5,ease:"none",scrollTrigger:st});
+    (function(vid){new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){if(!vid.src)vid.src=vid.dataset.src;vid.play().catch(function(){});}
+      else vid.pause();
+    });},{rootMargin:"160px"}).observe(sec);})(v);
   }
   /* Slide transition: section masks/rises in like next slide, content settles */
   if(sec.tagName==="SECTION"){
@@ -89,6 +115,63 @@ document.querySelectorAll("section, footer, .page-hero").forEach(function(sec,i)
       scrollTrigger:{trigger:sec,start:"top bottom",end:"top 45%",scrub:true}});
   }
 });
+/* ===== Stitch pass: registration marks, counters, ledger, FAQ rail, footer wordmark, blog contents ===== */
+(function(){
+  var COORD="27°13'N 74°37'E";
+  document.querySelectorAll(".hero .label,.page-hero .label").forEach(function(l){
+    if(l.textContent.indexOf("°")===-1)l.textContent+="  ·  "+COORD+"  ·  REG-IGRY-2026";
+  });
+  document.querySelectorAll("section").forEach(function(sec,i){
+    var head=sec.querySelector(".sec-head");
+    if(head&&!head.querySelector(".reg-mark")){
+      var r=document.createElement("span");r.className="reg-mark";
+      r.textContent="REF "+String(i+1).padStart(2,"0")+" / "+COORD;
+      head.appendChild(r);
+    }
+  });
+  document.querySelectorAll(".hero-inner").forEach(function(inner){
+    if(inner.querySelector(".hero-foot"))return;
+    var f=document.createElement("div");f.className="hero-foot";
+    f.innerHTML="<span>Founder-led · Manmohan Sharma · Ratangarh, Churu</span><span class='cue'>Scroll ↓</span>";
+    inner.appendChild(f);
+  });
+  /* proof ledger — exact proof line only, no other client named */
+  var proof=document.querySelector(".proof .wrap");
+  if(proof&&!proof.querySelector(".ledger")){
+    var led=document.createElement("div");led.className="ledger";
+    led.innerHTML="<div class='ledger-row'><span class='k'>Client</span><span class='v'>Design Plus, Ajmer</span></div>"+
+      "<div class='ledger-row'><span class='k'>Result</span><span class='v'>Our client ranks #1 in Ajmer on multiple keywords.</span></div>"+
+      "<div class='ledger-row'><span class='k'>Register</span><span class='v'>"+COORD+" · REG-IGRY-2026</span></div>";
+    proof.appendChild(led);
+  }
+  document.querySelectorAll("details").forEach(function(d,i){
+    if(d.querySelector(".qnum"))return;
+    var q=document.createElement("span");q.className="qnum";q.textContent="Q"+String(i+1).padStart(2,"0");
+    d.insertBefore(q,d.firstChild);
+  });
+  var foot=document.querySelector("footer .wrap");
+  if(foot&&!foot.querySelector(".footer-wordmark")){
+    var w=document.createElement("div");w.className="footer-wordmark";w.setAttribute("aria-hidden","true");
+    w.innerHTML="IGRY<em>builds</em>";
+    var row=document.createElement("div");row.className="foot-row";
+    while(foot.firstChild)row.appendChild(foot.firstChild);
+    foot.appendChild(w);foot.appendChild(row);
+  }
+  /* blog article: contents rail from headings */
+  if(/\/blog\/[^/]+\//.test(location.pathname)){
+    var prose=document.querySelector(".prose");
+    if(prose&&!document.querySelector(".contents")){
+      var heads=prose.querySelectorAll("h3");
+      if(heads.length>1){
+        var nav=document.createElement("nav");nav.className="contents";
+        var html="<span class='label'>Contents · "+COORD+"</span>";
+        heads.forEach(function(h,i){h.id=h.id||("s"+(i+1));html+="<a href='#"+h.id+"'>"+String(i+1).padStart(2,"0")+" — "+h.textContent+"</a>";});
+        nav.innerHTML=html;
+        prose.parentNode.insertBefore(nav,prose);
+      }
+    }
+  }
+})();
 /* Magnetic CTA (fine pointers only) */
 if(window.matchMedia("(pointer:fine)").matches){
   document.querySelectorAll(".cta").forEach(function(el){
