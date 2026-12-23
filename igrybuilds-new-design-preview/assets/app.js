@@ -5,7 +5,7 @@ var mobile=window.matchMedia("(max-width:720px)").matches;
 var base=(document.currentScript?document.currentScript.src:"").replace(/assets\/app\.js.*$/,"");
 if(!base){var _sc=document.querySelector('script[src*="assets/app.js"]');if(_sc)base=_sc.src.replace(/assets\/app\.js.*$/,"");}
 window.__BASE__=base;
-/* Flow section clips (22 Dec night): rotating section backgrounds */
+/* Jolly section clips (23 Dec, v=jolly5): rotating section backgrounds */
 var FLOW={
   waves:{dark:1},dawn:{dark:0},rising:{dark:1},corridor:{dark:1}
 };
@@ -27,7 +27,6 @@ function flowFor(sec){
 var video=document.getElementById("heroVideo"),poster=document.getElementById("heroPoster");
 if(video&&!reduced){
   if(mobile){video.poster=base+"hero-flow/hero-poster-mobile.jpg";video.src=base+"hero-flow/hero-mobile.mp4";}
-  else if(video.canPlayType("video/webm")){video.src=base+"hero-flow/hero.webm";}
   else{video.src=base+"hero-flow/hero.mp4";}
   video.muted=true;video.autoplay=true;video.load();
   video.addEventListener("canplay",function(){if(poster)poster.style.display="none";video.play().catch(function(){});},{once:true});
@@ -35,7 +34,7 @@ if(video&&!reduced){
 }
 if(reduced||!window.gsap){
   document.querySelectorAll(".reveal,.line-mask>span").forEach(function(el){el.style.opacity=1;el.style.transform="none";});
-  /* reduced-motion: poster-only Flow backgrounds, no video decode */
+  /* reduced-motion: poster-only clip backgrounds, no video decode */
   document.querySelectorAll("section,footer,.page-hero").forEach(function(sec){
     if(!sec.querySelector(".bg-layer"))return;
     var key=flowFor(sec);if(!key)return;
@@ -71,7 +70,7 @@ document.querySelectorAll(".reveal").forEach(function(el){
 });
 /* ===== Scroll-driven backgrounds + slide transitions, every section/page =====
    Layers per section: bg-layer (slow) + bg-deep (slower) + bg-orb (fast glow)
-   + bg-scrim (contrast) + optional Flow bg-video slot. All scrubbed by scroll;
+   + bg-scrim (contrast) + optional Jolly bg-video slot. All scrubbed by scroll;
    nothing animates off-screen (no infinite CSS animations). */
 var __b=base;
 document.querySelectorAll("section, footer, .page-hero").forEach(function(sec,i){
@@ -92,7 +91,7 @@ document.querySelectorAll("section, footer, .page-hero").forEach(function(sec,i)
   if(sec.classList.contains("bg-currents")){
     gsap.fromTo(deep,{xPercent:-3},{xPercent:3,ease:"none",scrollTrigger:st});
   }
-  /* Flow section clip: rotating mapping, lazy, poster-first, off-screen pause */
+  /* Jolly section clip: rotating mapping, lazy, poster-first, off-screen pause */
   var fkey=flowFor(sec);
   if(fkey){
     var clip=FLOW[fkey];
