@@ -266,3 +266,65 @@ footer .foot-row{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-betw
 .contents a:hover{color:#A93A24}
 .prose blockquote{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:26px 0;margin:36px 0;font-family:"Fraunces",serif;font-style:italic;font-size:clamp(1.4rem,3vw,2rem);line-height:1.3}
 @media(prefers-reduced-motion:reduce){.hero-foot .cue{animation:none}}
+
+/* ===== v7 CRAZY hand-crafted pass 23 Dec (founder: vibecoded nahi, crazy level) =====
+   Concept: dawn register — an editorial ledger that moves like film.
+   Deliberate asymmetry, ghost outline type, pinned hero film, velocity life. */
+html{scrollbar-width:thin;scrollbar-color:#BC3524 #171310}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#171310}
+::-webkit-scrollbar-thumb{background:linear-gradient(#C96F2E,#8E3B63)}
+/* opening curtain — one ceremony, under a second */
+#curtain{position:fixed;inset:0;z-index:90;background:#100D0A;color:#F6F1E9;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#curtain .c-word{font-family:"Fraunces",serif;font-size:clamp(2rem,7vw,4.6rem);letter-spacing:-.03em;overflow:hidden}
+#curtain .c-word span{display:inline-block}
+#curtain .c-word em{font-style:italic;background:var(--dawn);-webkit-background-clip:text;background-clip:text;color:transparent}
+#curtain .c-reg{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;opacity:.6}
+/* ghost outline word drifting behind sections — print-register character */
+.ghost{position:absolute;z-index:0;pointer-events:none;font-family:"Fraunces",serif;font-style:italic;font-weight:500;
+ font-size:clamp(6rem,22vw,19rem);line-height:.85;letter-spacing:-.04em;white-space:nowrap;color:transparent;
+ -webkit-text-stroke:1px rgba(23,19,16,.14);will-change:transform}
+.bg-darkwave .ghost,.proof .ghost,footer .ghost,section.final.has-flow-dark .ghost{-webkit-text-stroke:1px rgba(246,241,233,.16)}
+/* hero: bigger, hung off-grid, living gradient word */
+.hero h1{font-size:clamp(3.6rem,12.5vw,10.5rem);max-width:9.5ch}
+.hero .hero-inner{padding-bottom:clamp(28px,5vh,56px)}
+h1 .it,h2 .it,.proof-big .it{background-size:220% 100%;animation:dawnText 7s ease-in-out infinite alternate}
+@keyframes dawnText{from{background-position:0% 50%}to{background-position:100% 50%}}
+.hero .label{border-left:2px solid #D94F3D;padding-left:14px}
+.ch{display:inline-block;will-change:transform}
+.wd{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.wd>span{display:inline-block;will-change:transform}
+/* asymmetric editorial offsets — no two sections sit the same */
+section:nth-of-type(odd) .sec-head{padding-right:clamp(0px,6vw,88px)}
+section:nth-of-type(even) .sec-head{padding-left:clamp(0px,6vw,88px)}
+.index .row:nth-child(even){padding-left:clamp(8px,4vw,56px)}
+.index .row:nth-child(3n){padding-left:clamp(8px,2vw,28px)}
+.steps .step:nth-child(2){transform:translateY(26px)}
+.steps .step:nth-child(4){transform:translateY(26px)}
+@media(max-width:860px){.steps .step:nth-child(2),.steps .step:nth-child(4){transform:none}}
+.proof-big{margin-left:clamp(0px,5vw,72px)}
+.proof .ledger{margin-left:clamp(0px,5vw,72px)}
+.final h2{font-size:clamp(3.4rem,10vw,8.6rem)}
+/* rows: ink flood becomes dawn flood on the VVIP row only */
+.index .row:first-child::before{background:linear-gradient(92deg,#7A2E12,#BC3524 55%,#71264A)}
+.row .num{font-size:13px}
+.row:hover .num{color:#E8A06A}
+/* marquee: outline alternate, film-strip feel */
+.marquee{background:#100D0A;color:#F6F1E9;border-bottom:0;transform:rotate(-.6deg) scale(1.02)}
+.marquee-track{font-size:clamp(26px,4.2vw,46px)}
+.marquee-track i{color:#E8A06A}
+/* clip presence up — videos are the background, not a hint */
+.bg-video{opacity:.58}
+.page-hero .bg-video{opacity:.66}
+.proof .bg-video{opacity:.62}
+.bg-dawnflow .bg-video,.bg-sand .bg-video{opacity:.24}
+footer .bg-video{opacity:.4}
+/* prose drop-cap on lead — magazine hand */
+.prose.lead p:first-child::first-letter{font-family:"Fraunces",serif;font-style:italic;font-size:2.6em;float:left;line-height:.82;padding:6px 12px 0 0;color:#A93A24}
+/* cursor companion (fine pointers only, JS-gated) */
+#cursorDot{position:fixed;z-index:80;width:34px;height:34px;border:1px solid rgba(217,120,60,.85);border-radius:50%;
+ pointer-events:none;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),background .3s}
+#cursorDot.big{width:72px;height:72px;background:rgba(217,79,61,.12)}
+@media(pointer:coarse){#cursorDot{display:none}}
+/* velocity skew targets */
+.skewable{will-change:transform}
+@media(prefers-reduced-motion:reduce){#curtain{display:none}.ghost{display:none}h1 .it,h2 .it{animation:none}}

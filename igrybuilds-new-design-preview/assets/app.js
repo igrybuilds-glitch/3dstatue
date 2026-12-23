@@ -55,11 +55,17 @@ if(window.Lenis){
 /* Hero entrance */
 gsap.to(".line-mask>span",{y:0,duration:1.05,ease:"expo.out",stagger:.12,delay:.15});
 gsap.fromTo(".hero-sub,.hero-row,.hero-meta",{opacity:0,y:16},{opacity:1,y:0,duration:.9,ease:"expo.out",stagger:.1,delay:.65});
-gsap.to("#heroMedia",{yPercent:22,scale:1.28,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+/* v7 pinned hero film: scroll drives the camera into the dawn */
+if(document.querySelector(".hero")){
+  var heroTl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"+=115%",scrub:true,pin:true,anticipatePin:1}});
+  heroTl.fromTo("#heroMedia",{scale:1,yPercent:0},{scale:1.42,yPercent:9,ease:"none"},0)
+        .to(".hero .hero-inner",{yPercent:-34,opacity:0,ease:"none"},0)
+        .to(".hero .label",{x:-60,opacity:0,ease:"none"},0);
+}
 /* Page-hero: glow drifts/scales with scroll, content eases up (slide-out) */
 gsap.to(".hero-glow",{yPercent:30,xPercent:-10,scale:1.3,opacity:.85,ease:"none",scrollTrigger:{trigger:".page-hero",start:"top top",end:"bottom top",scrub:true}});
 gsap.to(".page-hero .hero-inner",{yPercent:-22,opacity:.1,ease:"none",scrollTrigger:{trigger:".page-hero",start:"top top",end:"bottom top",scrub:true}});
-gsap.to(".hero .hero-inner",{yPercent:-12,opacity:.2,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+/* hero-inner exit handled by pinned timeline */
 /* Scroll progress hairline + nav shrink */
 var prog=document.createElement("div");prog.id="scrollProgress";document.body.appendChild(prog);
 gsap.to(prog,{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
@@ -100,10 +106,12 @@ document.querySelectorAll("section, footer, .page-hero").forEach(function(sec,i)
     v.preload="none";v.poster=clip.poster;v.dataset.src=clip.src;v.setAttribute("aria-hidden","true");
     sec.insertBefore(v,sec.firstChild);
     gsap.fromTo(v,{scale:1.16,yPercent:-5},{scale:1.05,yPercent:5,ease:"none",scrollTrigger:st});
-    (function(vid){new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){if(!vid.src)vid.src=vid.dataset.src;vid.play().catch(function(){});}
-      else vid.pause();
-    });},{rootMargin:"160px"}).observe(sec);})(v);
+    (function(vid,secEl){window.__bgVideos=window.__bgVideos||[];var rec={v:vid,ratio:0};window.__bgVideos.push(rec);
+      new IntersectionObserver(function(es){es.forEach(function(e){rec.ratio=e.intersectionRatio;
+        /* single-decoder rule: only the most-visible clip plays */
+        var best=null;window.__bgVideos.forEach(function(r){if(r.ratio>0.12&&(!best||r.ratio>best.ratio))best=r;});
+        window.__bgVideos.forEach(function(r){if(r===best){if(!r.v.src)r.v.src=r.v.dataset.src;r.v.play().catch(function(){});}else r.v.pause();});
+      });},{rootMargin:"80px",threshold:[0,.12,.35,.6,.9]}).observe(secEl);})(v,sec);
   }
   /* Slide transition: section masks/rises in like next slide, content settles */
   if(sec.tagName==="SECTION"){
@@ -204,4 +212,91 @@ document.querySelectorAll(".step .n").forEach(function(n){
   gsap.fromTo(n,{scale:.6,opacity:0},{scale:1,opacity:1,duration:.7,ease:"back.out(1.6)",
     scrollTrigger:{trigger:n,start:"top 88%"}});
 });
+})();
+
+/* ===== v7 CRAZY hand-crafted layer 23 Dec ===== */
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced||!window.gsap||!window.ScrollTrigger)return;
+gsap.registerPlugin(ScrollTrigger);
+/* opening curtain ceremony */
+var curtain=document.createElement("div");curtain.id="curtain";curtain.setAttribute("aria-hidden","true");
+curtain.innerHTML="<div class='c-word'><span>IGRY</span><em>builds</em></div><div class='c-reg'>Ratangarh · Churu · 27°13'N 74°37'E</div>";
+document.body.appendChild(curtain);
+gsap.fromTo("#curtain .c-word span,#curtain .c-word em",{yPercent:115},{yPercent:0,duration:.75,ease:"expo.out",stagger:.08});
+gsap.to(curtain,{yPercent:-100,duration:.85,ease:"expo.inOut",delay:.72,onComplete:function(){curtain.remove();}});
+/* char-split hero headline (keeps italic gradient word intact per-char) */
+document.querySelectorAll(".line-mask>span").forEach(function(line){
+  var walk=function(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        var frag=document.createDocumentFragment();
+        n.textContent.split("").forEach(function(c){
+          var s=document.createElement("span");s.className="ch";s.textContent=c===" "?"\u00A0":c;frag.appendChild(s);
+        });
+        node.replaceChild(frag,n);
+      }else if(n.nodeType===1)walk(n);
+    });
+  };
+  walk(line);
+});
+gsap.fromTo(".hero h1 .ch,.page-hero h1 .ch",{yPercent:118,rotate:4},{yPercent:0,rotate:0,duration:1.15,ease:"expo.out",stagger:.028,delay:.55});
+/* word-mask reveal on every h2, scrubbed so scroll itself unveils */
+document.querySelectorAll("h2").forEach(function(h){
+  if(h.querySelector(".wd"))return;
+  var walk=function(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3&&n.textContent.trim()){
+        var frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function(w){
+          if(!w)return;
+          if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(" "));return;}
+          var outer=document.createElement("span");outer.className="wd";
+          var inner=document.createElement("span");inner.textContent=w;outer.appendChild(inner);frag.appendChild(outer);
+        });
+        node.replaceChild(frag,n);
+      }else if(n.nodeType===1&&n.tagName!=="BR")walk(n);
+    });
+  };
+  walk(h);
+  gsap.fromTo(h.querySelectorAll(".wd>span"),{yPercent:112},{yPercent:0,ease:"none",stagger:.06,
+    scrollTrigger:{trigger:h,start:"top 94%",end:"top 58%",scrub:true}});
+});
+/* ghost outline words drifting opposite the scroll */
+var ghosts=["grow.","rank.","automate.","consult.","dawn","ledger","Churu","Rajasthan"];
+document.querySelectorAll("section,footer").forEach(function(sec,i){
+  if(sec.querySelector(".ghost"))return;
+  var g=document.createElement("div");g.className="ghost";g.setAttribute("aria-hidden","true");
+  g.textContent=ghosts[i%ghosts.length];
+  g.style.top=(i%2? "auto":"-2%");g.style.bottom=(i%2? "-4%":"auto");
+  g.style.left=(i%2? "-4%":"34%");
+  sec.insertBefore(g,sec.firstChild);
+  gsap.fromTo(g,{xPercent:i%2?10:-14},{xPercent:i%2?-14:10,ease:"none",
+    scrollTrigger:{trigger:sec,start:"top bottom",end:"bottom top",scrub:true}});
+});
+/* scroll velocity skew — the page leans into speed, settles at rest */
+var skewTargets=document.querySelectorAll(".marquee-track,.index,.steps,.proof-big");
+skewTargets.forEach(function(el){el.classList.add("skewable");});
+var skewTo=Array.prototype.map.call(skewTargets,function(el){return gsap.quickTo(el,"skewY",{duration:.5,ease:"expo.out"});});
+ScrollTrigger.create({onUpdate:function(self){
+  var s=gsap.utils.clamp(-3.2,3.2,self.getVelocity()/-420);
+  skewTo.forEach(function(fn){fn(s);});
+}});
+/* proof statement slides in from the margin, scrubbed */
+gsap.fromTo(".proof-big",{x:-70},{x:0,ease:"none",scrollTrigger:{trigger:".proof",start:"top 88%",end:"top 38%",scrub:true}});
+/* final headline scales up into place like a closing title card */
+gsap.fromTo(".final h2",{scale:.82,opacity:.25},{scale:1,opacity:1,ease:"none",
+  scrollTrigger:{trigger:".final",start:"top 92%",end:"top 42%",scrub:true}});
+/* cursor companion, desktop only */
+if(window.matchMedia("(pointer:fine)").matches){
+  var dot=document.createElement("div");dot.id="cursorDot";dot.setAttribute("aria-hidden","true");
+  document.body.appendChild(dot);
+  var dx=gsap.quickTo(dot,"left",{duration:.32,ease:"expo.out"}),dy=gsap.quickTo(dot,"top",{duration:.32,ease:"expo.out"});
+  window.addEventListener("pointermove",function(e){dx(e.clientX);dy(e.clientY);},{passive:true});
+  document.querySelectorAll("a,summary,.row").forEach(function(el){
+    el.addEventListener("pointerenter",function(){dot.classList.add("big");});
+    el.addEventListener("pointerleave",function(){dot.classList.remove("big");});
+  });
+}
 })();
