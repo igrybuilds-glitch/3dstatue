@@ -26,3 +26,17 @@ document.querySelectorAll('.svc,.card').forEach(el=>{
  el.addEventListener('pointerleave',()=>{if(window.gsap)gsap.to(el,{rotateX:0,rotateY:0,duration:.7,ease:'elastic.out(1,.5)'});});
 });
 // word-safe split fix
+// React Bits Aurora + Silk (canvas, brand recolour) + RotatingText + Magnet
+(function(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.hero').forEach(h=>{const c=document.createElement('canvas');c.className='aurora';h.appendChild(c);const x=c.getContext('2d');let t=0;
+  const draw=()=>{c.width=h.clientWidth;c.height=h.clientHeight;x.clearRect(0,0,c.width,c.height);
+   for(let i=0;i<3;i++){const g=x.createLinearGradient(0,0,c.width,c.height);g.addColorStop(0,'rgba(232,163,61,0)');g.addColorStop(.5,i?'rgba(188,85,72,.35)':'rgba(232,163,61,.45)');g.addColorStop(1,'rgba(20,33,61,0)');x.fillStyle=g;x.beginPath();
+    for(let px=0;px<=c.width;px+=24){const py=c.height*(.25+.18*i)+Math.sin(px*.008+t+i*2)*46;x.lineTo(px,py)}x.lineTo(c.width,c.height);x.lineTo(0,c.height);x.fill()}
+   t+=.012;if(!reduced)requestAnimationFrame(draw)};draw();});
+ document.querySelectorAll('.final').forEach(h=>{const c=document.createElement('canvas');c.className='silk';h.prepend(c);const x=c.getContext('2d');let t=0;
+  const draw=()=>{c.width=h.clientWidth;c.height=h.clientHeight;for(let i=0;i<26;i++){x.strokeStyle=`rgba(255,255,255,${.05+.04*Math.sin(t+i)})`;x.beginPath();for(let px=0;px<=c.width;px+=20){x.lineTo(px,i*18+Math.sin(px*.01+t+i)*14)}x.stroke()}t+=.02;if(!reduced)requestAnimationFrame(draw)};draw();});
+ const words=['hotels','jewellers','wedding studios','architects','resorts'];let wi=0;
+ document.querySelectorAll('.rotator').forEach(el=>setInterval(()=>{wi=(wi+1)%words.length;if(window.gsap)gsap.fromTo(el,{y:14,opacity:0,rotateX:-70},{y:0,opacity:1,rotateX:0,duration:.55,ease:'back.out(2)'});el.textContent=words[wi]},2200));
+ document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();if(window.gsap)gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});
+  b.addEventListener('pointerleave',()=>window.gsap&&gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}));});
+})();
