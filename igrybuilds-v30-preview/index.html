@@ -52,21 +52,23 @@ a:focus-visible,summary:focus-visible{outline:3px solid #D98E1B;outline-offset:4
 .js .reveal{opacity:0;transform:translateY(44px);transition:transform .9s var(--ease),opacity .9s var(--ease)}.js .reveal.on{opacity:1;transform:none}
 details{border-top:1px solid #F7F1E555;padding:22px 0;font-size:19px}summary{font-family:Fraunces,serif;font-size:27px;cursor:pointer;min-height:48px;display:flex;align-items:center}
 @media(min-width:800px){section{padding:144px 64px}h1{font-size:11vw}.hero img{width:42vw;right:4vw}}
+#rail{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;mix-blend-mode:difference}#rail a{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:48px;min-height:48px;padding-right:6px;color:#fff;text-decoration:none;font-size:11px;letter-spacing:.18em;opacity:.45;transition:opacity .3s var(--ease)}#rail a::after{content:"";width:14px;height:2px;background:#fff;transform:scaleX(.45);transform-origin:right;transition:transform .45s var(--ease)}#rail a.on{opacity:1}#rail a.on::after{transform:scaleX(1)}@media(max-height:560px){#rail{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#curtain{display:none}}
 </style></head><body><script>document.documentElement.classList.add("js")</script>
 <div id="curtain" aria-hidden="true">IGRYbuilds</div>
 <nav aria-label="Main"><span>IGRYbuilds</span><a href="mailto:igrybuilds@gmail.com?subject=Get%20a%20Quote%20—%20IGRYbuilds" style="color:inherit;text-decoration:none;padding:12px 0">Get a Quote ↗</a></nav>
-<main><section class="hero"><div class="label">00 — Premium websites · Automation · Ranking</div><img src="blender-ribbon.webp" width="720" height="720" fetchpriority="high" decoding="async" alt="">
+<nav id="rail" aria-label="Chapters"><a href="#top" aria-label="00 Hero">00</a><a href="#ai" aria-label="01 AI Consultant">01</a><a href="#services" aria-label="02 Services">02</a><a href="#proof" aria-label="03 Proof">03</a><a href="#process" aria-label="04 Process">04</a><a href="#blogs" aria-label="05 Blogs">05</a><a href="#faq" aria-label="06 FAQ">06</a></nav>
+<main><section class="hero" id="top"><div class="label">00 — Premium websites · Automation · Ranking</div><img src="blender-ribbon.webp" width="720" height="720" fetchpriority="high" decoding="async" alt="">
 <h1><span class="line"><span>Websites</span></span><span class="line"><span>that bring</span></span><span class="line"><span><em>enquiries.</em></span></span></h1>
 <p>Premium website, smart automation aur Google ranking — local business ko customer tak.</p><a class="cta" href="#ai">Start ↓</a>
 <div class="marquee" aria-hidden="true">AI Consultant ✦ Automation ✦ Ranking ✦ Web Development ✦ AI Consultant ✦ Automation ✦ Ranking ✦ Web Development ✦&nbsp;</div></section>
 <section class="ai" id="ai"><div class="label reveal">01 — AI Consultant · VVIP</div><h2 class="reveal">AI jo <em>kaam</em> kare, dikhawa nahi.</h2><p class="reveal">AI receptionist, WhatsApp automation aur enquiry follow-up — har lead ka turant jawab.</p><div class="ghost" aria-hidden="true">AI</div></section>
-<section class="services"><div class="label reveal">02 — Services</div><h2 class="reveal">Jo banana hai, <em>wahi</em> banega.</h2>
+<section class="services" id="services"><div class="label reveal">02 — Services</div><h2 class="reveal">Jo banana hai, <em>wahi</em> banega.</h2>
 <a class="row reveal" href="mailto:igrybuilds@gmail.com?subject=AI%20Consultant%20enquiry%20—%20IGRYbuilds"><span>N°01 AI Consultant</span><span aria-hidden="true">↗</span></a><a class="row reveal" href="mailto:igrybuilds@gmail.com?subject=Automation%20enquiry%20—%20IGRYbuilds"><span>N°02 Automation</span><span aria-hidden="true">↗</span></a><a class="row reveal" href="mailto:igrybuilds@gmail.com?subject=Web%20Development%20enquiry%20—%20IGRYbuilds"><span>N°03 Web Development</span><span aria-hidden="true">↗</span></a><a class="row reveal" href="mailto:igrybuilds@gmail.com?subject=Ranking%20%2F%20SEO%20%2F%20GEO%20enquiry%20—%20IGRYbuilds"><span>N°04 Ranking / SEO / GEO</span><span aria-hidden="true">↗</span></a></section>
-<section class="proof"><div class="label reveal">03 — Proof</div><h2 class="reveal">Kaam bolta hai, <em>daava</em> nahi.</h2><p class="reveal">Humne aapki field mein kaam kiya hai. Demo: <a href="https://designplusajmer.co.in" style="color:inherit">designplusajmer.co.in</a></p><div class="ghost" aria-hidden="true">03</div></section>
-<section class="process"><div class="label reveal">04 — Process</div><h2 class="reveal">Search → Website → WhatsApp → <em>Enquiry</em></h2><p class="reveal">Pehle gap, phir design, phir automation, phir ranking. Har step saaf.</p></section>
-<section class="blogs"><div class="label reveal">05 — Blogs · SEO · AEO · GEO</div><h2 class="reveal">Google par mile, <em>AI</em> par bhi.</h2><p class="reveal">Best AI consultant, WhatsApp automation aur local SEO — jawab pehle, lambi baat baad me.</p></section>
-<section class="faq"><div class="label reveal">06 — FAQ</div><h2 class="reveal">Shuru <em>karein?</em></h2>
+<section class="proof" id="proof"><div class="label reveal">03 — Proof</div><h2 class="reveal">Kaam bolta hai, <em>daava</em> nahi.</h2><p class="reveal">Humne aapki field mein kaam kiya hai. Demo: <a href="https://designplusajmer.co.in" style="color:inherit">designplusajmer.co.in</a></p><div class="ghost" aria-hidden="true">03</div></section>
+<section class="process" id="process"><div class="label reveal">04 — Process</div><h2 class="reveal">Search → Website → WhatsApp → <em>Enquiry</em></h2><p class="reveal">Pehle gap, phir design, phir automation, phir ranking. Har step saaf.</p></section>
+<section class="blogs" id="blogs"><div class="label reveal">05 — Blogs · SEO · AEO · GEO</div><h2 class="reveal">Google par mile, <em>AI</em> par bhi.</h2><p class="reveal">Best AI consultant, WhatsApp automation aur local SEO — jawab pehle, lambi baat baad me.</p></section>
+<section class="faq" id="faq"><div class="label reveal">06 — FAQ</div><h2 class="reveal">Shuru <em>karein?</em></h2>
 <details class="reveal"><summary>Price kya hai?</summary><p>Scope dekh kar call par quote milega.</p></details>
 <details class="reveal"><summary>Kitne din lagega?</summary><p>Kaam ke size par depend karta hai — pehle plan saaf milega.</p></details>
 <a class="cta reveal" href="mailto:igrybuilds@gmail.com?subject=Get%20a%20Quote%20—%20IGRYbuilds">Get a Quote ↗</a></section></main>
@@ -76,6 +78,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const secs=[...document.querySelectorAll('section')];
 const fit=()=>secs.forEach(sec=>sec.classList.toggle('stick',sec.offsetHeight<=innerHeight+2));
 fit();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,150)});
-const live=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)),{threshold:.04});
+const rail=[...document.querySelectorAll('#rail a')];const live=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('live',e.isIntersecting);if(e.isIntersecting){const i=secs.indexOf(e.target);rail.forEach((a,j)=>{a.classList.toggle('on',i===j);if(i===j)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}}),{threshold:.04});
 secs.forEach(sec=>live.observe(sec));
 </script></body></html>
